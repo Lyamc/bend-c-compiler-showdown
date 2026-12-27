@@ -1,0 +1,35 @@
+# Compiled binaries and intermediates
+*.exe
+*.o
+*.obj
+*.dll
+*.lib
+*.a
+*.so
+*.pdb
+*.ilk
+*.exp
+*.tmp
+*.zip
+
+# Generated C and benchmark working directories
+*.c
+*.s
+measured/
+artifacts/
+ftlc-cache/
+tcc-full/
+tcc-winapi/
+ftlc/
+tcc/
+
+# Local environment and secrets
+msvc-env.json
+*env*.json
+.env
+.env.*
+
+# Python and logs
+__pycache__/
+*.py[cod]
+*.log

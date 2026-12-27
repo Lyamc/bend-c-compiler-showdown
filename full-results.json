@@ -1,0 +1,5829 @@
+[
+  {
+    "program": "hello",
+    "config": "clang-O3",
+    "command": [
+      "C:\\tools\\llvm\\bin\\clang.EXE",
+      "-std=c11",
+      "-O3",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\hello-clang-O3\\hello.c",
+      "-Wl,/STACK:268435456",
+      "-o",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\hello-clang-O3\\hello.exe"
+    ],
+    "compile": {
+      "wall": 1.104054850002285,
+      "cpu": 1.03125,
+      "cpu_core_pct": 93.93575121009158,
+      "cpu_machine_pct": 2.935492225315362,
+      "peak_ws": 99110912.0,
+      "max_process_peak_ws": 85993472.0,
+      "peak_commit": 163864576.0,
+      "memory": 99110912.0,
+      "processes": 3,
+      "observed": 3,
+      "process_names": [
+        "clang.exe",
+        "lld-link.exe"
+      ]
+    },
+    "compile_samples": [
+      {
+        "code": 0,
+        "wall": 1.1957230999832973,
+        "cpu": 1.046875,
+        "cpu_core_pct": 87.55162462066873,
+        "cpu_machine_pct": 2.735988269395898,
+        "peak_ws": 98668544,
+        "max_process_peak_ws": 85921792,
+        "peak_commit": 163868672,
+        "processes": 3,
+        "observed": 3,
+        "process_names": [
+          "clang.exe",
+          "clang.exe",
+          "lld-link.exe"
+        ],
+        "out": "",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 1.012386600021273,
+        "cpu": 1.015625,
+        "cpu_core_pct": 100.31987779951444,
+        "cpu_machine_pct": 3.1349961812348264,
+        "peak_ws": 99553280,
+        "max_process_peak_ws": 86065152,
+        "peak_commit": 163860480,
+        "processes": 3,
+        "observed": 3,
+        "process_names": [
+          "clang.exe",
+          "clang.exe",
+          "lld-link.exe"
+        ],
+        "out": "",
+        "err": ""
+      }
+    ],
+    "assets": {
+      "hello.c": 118128,
+      "tmp\\hello-a6ea83.o": 45144,
+      "tmp\\hello-a6ea83-4c82f335.o.tmp": 0,
+      "hello.exe.tmp145d899": 194560
+    },
+    "generated_c": 118128,
+    "intermediate_bytes": 239704,
+    "build_assets": 357832,
+    "deps": {
+      "imports": [
+        "WS2_32.dll",
+        "KERNEL32.dll"
+      ],
+      "delay": [],
+      "stack": 268435456,
+      "runtime_dlls": {},
+      "system_dlls": [
+        "WS2_32.dll",
+        "KERNEL32.dll"
+      ],
+      "binary": 194560,
+      "with_redistributable": 194560,
+      "with_all_runtimes": 194560
+    },
+    "retained": {
+      "hello.c": 118128
+    },
+    "output": "Hello, world!",
+    "status": "ok",
+    "execution": {
+      "wall": 0.02252030000090599,
+      "cpu": 0.015625,
+      "cpu_core_pct": 69.38184659783133,
+      "cpu_machine_pct": 2.168182706182229,
+      "peak_ws": 14942208,
+      "max_process_peak_ws": 14995456,
+      "peak_commit": 9371648,
+      "memory": 14995456,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "hello.exe"
+      ]
+    },
+    "execution_samples": [
+      {
+        "code": 0,
+        "wall": 0.022015800001099706,
+        "cpu": 0.015625,
+        "cpu_core_pct": 70.97175664395353,
+        "cpu_machine_pct": 2.2178673951235477,
+        "peak_ws": 14942208,
+        "max_process_peak_ws": 14991360,
+        "peak_commit": 9367552,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "hello.exe"
+        ],
+        "out": "Hello, world!\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.02252030000090599,
+        "cpu": 0.015625,
+        "cpu_core_pct": 69.38184659783133,
+        "cpu_machine_pct": 2.168182706182229,
+        "peak_ws": 14594048,
+        "max_process_peak_ws": 14999552,
+        "peak_commit": 9375744,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "hello.exe"
+        ],
+        "out": "Hello, world!\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.02362110000103712,
+        "cpu": 0.015625,
+        "cpu_core_pct": 66.14848588471308,
+        "cpu_machine_pct": 2.067140183897284,
+        "peak_ws": 14995456,
+        "max_process_peak_ws": 14995456,
+        "peak_commit": 9371648,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "hello.exe"
+        ],
+        "out": "Hello, world!\n",
+        "err": ""
+      }
+    ],
+    "match": true,
+    "asset_check_exit": 0,
+    "saved_artifacts": {
+      "hello.bc": 89872,
+      "hello.c": 118128,
+      "hello.i": 1721569,
+      "hello.o": 45144,
+      "hello.s": 218888
+    },
+    "saved_artifacts_exit": 0
+  },
+  {
+    "program": "hello",
+    "config": "gcc-O3",
+    "command": [
+      "C:\\msys64\\ucrt64\\bin\\gcc.exe",
+      "-std=c11",
+      "-O3",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\hello-gcc-O3\\hello.c",
+      "-Wl,--stack,268435456",
+      "-lws2_32",
+      "-luser32",
+      "-lgdi32",
+      "-lwinmm",
+      "-lbcrypt",
+      "-o",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\hello-gcc-O3\\hello.exe"
+    ],
+    "compile": {
+      "wall": 1.8040373499970883,
+      "cpu": 1.703125,
+      "cpu_core_pct": 94.6527181829054,
+      "cpu_machine_pct": 2.957897443215794,
+      "peak_ws": 280958976.0,
+      "max_process_peak_ws": 275083264.0,
+      "peak_commit": 260321280.0,
+      "memory": 280958976.0,
+      "processes": 5,
+      "observed": 5,
+      "process_names": [
+        "as.exe",
+        "cc1.exe",
+        "collect2.exe",
+        "gcc.exe",
+        "ld.exe"
+      ]
+    },
+    "compile_samples": [
+      {
+        "code": 0,
+        "wall": 1.6940138000063598,
+        "cpu": 1.671875,
+        "cpu_core_pct": 98.69311572277175,
+        "cpu_machine_pct": 3.084159866336617,
+        "peak_ws": 280907776,
+        "max_process_peak_ws": 274993152,
+        "peak_commit": 260259840,
+        "processes": 5,
+        "observed": 5,
+        "process_names": [
+          "gcc.exe",
+          "cc1.exe",
+          "as.exe",
+          "collect2.exe",
+          "ld.exe"
+        ],
+        "out": "",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 1.9140608999878168,
+        "cpu": 1.734375,
+        "cpu_core_pct": 90.61232064303907,
+        "cpu_machine_pct": 2.831635020094971,
+        "peak_ws": 281010176,
+        "max_process_peak_ws": 275173376,
+        "peak_commit": 260382720,
+        "processes": 5,
+        "observed": 5,
+        "process_names": [
+          "gcc.exe",
+          "cc1.exe",
+          "as.exe",
+          "collect2.exe",
+          "ld.exe"
+        ],
+        "out": "",
+        "err": ""
+      }
+    ],
+    "assets": {
+      "hello.c": 118128,
+      "tmp\\ccPDZ7xw.s": 122817,
+      "tmp\\ccnztdVq.o": 38336,
+      "tmp\\cc1VNVxu.res": 0,
+      "tmp\\ccONQXai.cdtor.o": 0,
+      "tmp\\ccVhrRbe.cdtor.c": 0
+    },
+    "generated_c": 118128,
+    "intermediate_bytes": 161153,
+    "build_assets": 279281,
+    "deps": {
+      "imports": [
+        "KERNEL32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-private-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "libwinpthread-1.dll",
+        "WS2_32.dll"
+      ],
+      "delay": [],
+      "stack": 268435456,
+      "runtime_dlls": {
+        "ucrtbase.dll": {
+          "path": "C:\\WINDOWS\\System32\\ucrtbase.dll",
+          "size": 1399664,
+          "category": "ucrt"
+        },
+        "libwinpthread-1.dll": {
+          "path": "C:\\msys64\\ucrt64\\bin\\libwinpthread-1.dll",
+          "size": 63678,
+          "category": "redistributable"
+        }
+      },
+      "system_dlls": [
+        "KERNEL32.dll",
+        "WS2_32.dll"
+      ],
+      "binary": 185266,
+      "with_redistributable": 248944,
+      "with_all_runtimes": 1648608
+    },
+    "retained": {
+      "hello.c": 118128
+    },
+    "output": "Hello, world!",
+    "status": "ok",
+    "execution": {
+      "wall": 0.023864800052251667,
+      "cpu": 0.015625,
+      "cpu_core_pct": 66.3543939706911,
+      "cpu_machine_pct": 2.073574811584097,
+      "peak_ws": 14843904,
+      "max_process_peak_ws": 15138816,
+      "peak_commit": 9351168,
+      "memory": 15138816,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "hello.exe"
+      ]
+    },
+    "execution_samples": [
+      {
+        "code": 0,
+        "wall": 0.023864800052251667,
+        "cpu": 0.03125,
+        "cpu_core_pct": 130.94599548950143,
+        "cpu_machine_pct": 4.09206235904692,
+        "peak_ws": 14450688,
+        "max_process_peak_ws": 15138816,
+        "peak_commit": 9351168,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "hello.exe"
+        ],
+        "out": "Hello, world!\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.023547800024971366,
+        "cpu": 0.015625,
+        "cpu_core_pct": 66.3543939706911,
+        "cpu_machine_pct": 2.073574811584097,
+        "peak_ws": 15142912,
+        "max_process_peak_ws": 15142912,
+        "peak_commit": 9375744,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "hello.exe"
+        ],
+        "out": "Hello, world!\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.026758400024846196,
+        "cpu": 0.015625,
+        "cpu_core_pct": 58.39287844374697,
+        "cpu_machine_pct": 1.824777451367093,
+        "peak_ws": 14843904,
+        "max_process_peak_ws": 15122432,
+        "peak_commit": 9351168,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "hello.exe"
+        ],
+        "out": "Hello, world!\n",
+        "err": ""
+      }
+    ],
+    "match": true,
+    "asset_check_exit": 0,
+    "saved_artifacts": {
+      "hello.c": 118128,
+      "hello.i": 3718857,
+      "hello.o": 38336,
+      "hello.s": 122817
+    },
+    "saved_artifacts_exit": 0
+  },
+  {
+    "program": "hello",
+    "config": "msvc-O2",
+    "command": [
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe",
+      "/nologo",
+      "/std:c11",
+      "/experimental:c11atomics",
+      "/O2",
+      "/TC",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\hello-msvc-O2\\hello.c",
+      "/FoC:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\hello-msvc-O2\\hello.obj",
+      "/FeC:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\hello-msvc-O2\\hello.exe",
+      "/fp:precise",
+      "/wd4068",
+      "/link",
+      "/STACK:268435456",
+      "ws2_32.lib",
+      "user32.lib",
+      "gdi32.lib",
+      "winmm.lib",
+      "bcrypt.lib"
+    ],
+    "compile": {
+      "wall": 0.690673750010319,
+      "cpu": 1.0546875,
+      "cpu_core_pct": 152.68672826998673,
+      "cpu_machine_pct": 4.771460258437085,
+      "peak_ws": 81311744.0,
+      "max_process_peak_ws": 52660224.0,
+      "peak_commit": 76580864.0,
+      "memory": 81311744.0,
+      "processes": 2,
+      "observed": 2,
+      "process_names": [
+        "cl.exe",
+        "link.exe"
+      ]
+    },
+    "compile_samples": [
+      {
+        "code": 0,
+        "wall": 0.6808852000394836,
+        "cpu": 1.03125,
+        "cpu_core_pct": 151.45725005334222,
+        "cpu_machine_pct": 4.733039064166944,
+        "peak_ws": 81666048,
+        "max_process_peak_ws": 52920320,
+        "peak_commit": 79769600,
+        "processes": 2,
+        "observed": 2,
+        "process_names": [
+          "cl.exe",
+          "link.exe"
+        ],
+        "out": "hello.c\r\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.7004622999811545,
+        "cpu": 1.078125,
+        "cpu_core_pct": 153.91620648663124,
+        "cpu_machine_pct": 4.809881452707226,
+        "peak_ws": 80957440,
+        "max_process_peak_ws": 52400128,
+        "peak_commit": 73392128,
+        "processes": 2,
+        "observed": 2,
+        "process_names": [
+          "cl.exe",
+          "link.exe"
+        ],
+        "out": "hello.c\r\n",
+        "err": ""
+      }
+    ],
+    "assets": {
+      "hello.c": 123410,
+      "hello.obj": 126134,
+      "tmp\\_CL_53d164e3c2d9b5d0c7f7e969440d097clk": 530,
+      "tmp\\lnk{C94AF0F4-B241-4277-9FD7-531727720940}.tmp": 1048576
+    },
+    "generated_c": 123410,
+    "intermediate_bytes": 1175240,
+    "build_assets": 1298650,
+    "deps": {
+      "imports": [
+        "WS2_32.dll",
+        "KERNEL32.dll"
+      ],
+      "delay": [],
+      "stack": 268435456,
+      "runtime_dlls": {},
+      "system_dlls": [
+        "WS2_32.dll",
+        "KERNEL32.dll"
+      ],
+      "binary": 197632,
+      "with_redistributable": 197632,
+      "with_all_runtimes": 197632
+    },
+    "retained": {
+      "hello.c": 123410,
+      "hello.obj": 126134
+    },
+    "output": "Hello, world!",
+    "status": "ok",
+    "execution": {
+      "wall": 0.021273499995004386,
+      "cpu": 0.015625,
+      "cpu_core_pct": 73.44818672841417,
+      "cpu_machine_pct": 2.295255835262943,
+      "peak_ws": 14974976,
+      "max_process_peak_ws": 14999552,
+      "peak_commit": 9367552,
+      "memory": 14999552,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "hello.exe"
+      ]
+    },
+    "execution_samples": [
+      {
+        "code": 0,
+        "wall": 0.02098840003600344,
+        "cpu": 0.03125,
+        "cpu_core_pct": 148.8917685311593,
+        "cpu_machine_pct": 4.652867766598728,
+        "peak_ws": 14848000,
+        "max_process_peak_ws": 14999552,
+        "peak_commit": 9367552,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "hello.exe"
+        ],
+        "out": "Hello, world!\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.0215825000195764,
+        "cpu": 0.015625,
+        "cpu_core_pct": 72.39661756435699,
+        "cpu_machine_pct": 2.262394298886156,
+        "peak_ws": 14974976,
+        "max_process_peak_ws": 14979072,
+        "peak_commit": 9334784,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "hello.exe"
+        ],
+        "out": "Hello, world!\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.021273499995004386,
+        "cpu": 0.015625,
+        "cpu_core_pct": 73.44818672841417,
+        "cpu_machine_pct": 2.295255835262943,
+        "peak_ws": 14995456,
+        "max_process_peak_ws": 15003648,
+        "peak_commit": 9383936,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "hello.exe"
+        ],
+        "out": "Hello, world!\n",
+        "err": ""
+      }
+    ],
+    "match": true,
+    "asset_check_exit": 0,
+    "saved_artifacts": {
+      "hello.c": 123410,
+      "hello.obj": 126134
+    },
+    "saved_artifacts_exit": 0
+  },
+  {
+    "program": "hello",
+    "config": "ftlc-O3",
+    "command": [
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\ftlc.exe",
+      "-std=c11",
+      "-O3",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\hello-ftlc-O3\\hello.c",
+      "--cache=off",
+      "-o",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\hello-ftlc-O3\\hello.exe"
+    ],
+    "compile": {
+      "wall": 0.05808210003306158,
+      "cpu": 0.1875,
+      "cpu_core_pct": 324.1894272002922,
+      "cpu_machine_pct": 10.13091960000913,
+      "peak_ws": 50388992.0,
+      "max_process_peak_ws": 50485248.0,
+      "peak_commit": 381036544.0,
+      "memory": 50485248.0,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "ftlc.exe"
+      ]
+    },
+    "compile_samples": [
+      {
+        "code": 0,
+        "wall": 0.06015210004989058,
+        "cpu": 0.171875,
+        "cpu_core_pct": 285.7339974123026,
+        "cpu_machine_pct": 8.929187419134456,
+        "peak_ws": 50335744,
+        "max_process_peak_ws": 50528256,
+        "peak_commit": 380997632,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "ftlc.exe"
+        ],
+        "out": "",
+        "err": "C:/Users/Lyam/AppData/Local/Temp/bend-compiler-bench/measured/hello-ftlc-O3/hello.c:2495:8: warning: unused variable 'step' [-Wunused-variable]\n 2495 \u2502   u32  step = 0;\n      \u2502        ^^^^\n\n1 warning\n"
+      },
+      {
+        "code": 0,
+        "wall": 0.05601210001623258,
+        "cpu": 0.203125,
+        "cpu_core_pct": 362.6448569882818,
+        "cpu_machine_pct": 11.332651780883806,
+        "peak_ws": 50442240,
+        "max_process_peak_ws": 50442240,
+        "peak_commit": 381075456,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "ftlc.exe"
+        ],
+        "out": "",
+        "err": "C:/Users/Lyam/AppData/Local/Temp/bend-compiler-bench/measured/hello-ftlc-O3/hello.c:2495:8: warning: unused variable 'step' [-Wunused-variable]\n 2495 \u2502   u32  step = 0;\n      \u2502        ^^^^\n\n1 warning\n"
+      }
+    ],
+    "assets": {
+      "hello.c": 118128,
+      ".ftlc-out.26064.0": 165376
+    },
+    "generated_c": 118128,
+    "intermediate_bytes": 165376,
+    "build_assets": 283504,
+    "deps": {
+      "imports": [
+        "KERNEL32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "ADVAPI32.dll"
+      ],
+      "delay": [],
+      "stack": 8388608,
+      "runtime_dlls": {},
+      "system_dlls": [
+        "KERNEL32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "ADVAPI32.dll"
+      ],
+      "binary": 165376,
+      "with_redistributable": 165376,
+      "with_all_runtimes": 165376
+    },
+    "retained": {
+      "hello.c": 118128
+    },
+    "output": "Hello, world!",
+    "status": "ok",
+    "execution": {
+      "wall": 0.007982200011610985,
+      "cpu": 0.0,
+      "cpu_core_pct": 0.0,
+      "cpu_machine_pct": 0.0,
+      "peak_ws": 4673536,
+      "max_process_peak_ws": 4681728,
+      "peak_commit": 22913024,
+      "memory": 4681728,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "hello.exe"
+      ]
+    },
+    "execution_samples": [
+      {
+        "code": 0,
+        "wall": 0.007982200011610985,
+        "cpu": 0.0,
+        "cpu_core_pct": 0.0,
+        "cpu_machine_pct": 0.0,
+        "peak_ws": 4673536,
+        "max_process_peak_ws": 4681728,
+        "peak_commit": 22913024,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "hello.exe"
+        ],
+        "out": "Hello, world!\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.008016399980988353,
+        "cpu": 0.015625,
+        "cpu_core_pct": 194.91292895883635,
+        "cpu_machine_pct": 6.091029029963636,
+        "peak_ws": 4681728,
+        "max_process_peak_ws": 4681728,
+        "peak_commit": 22908928,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "hello.exe"
+        ],
+        "out": "Hello, world!\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.0064907000050880015,
+        "cpu": 0.0,
+        "cpu_core_pct": 0.0,
+        "cpu_machine_pct": 0.0,
+        "peak_ws": 3989504,
+        "max_process_peak_ws": 4702208,
+        "peak_commit": 23015424,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "hello.exe"
+        ],
+        "out": "Hello, world!\n",
+        "err": ""
+      }
+    ],
+    "match": true,
+    "asset_check_exit": 0,
+    "saved_artifacts": {
+      "hello.c": 118128,
+      "hello.o": 130888
+    },
+    "saved_artifacts_exit": 0
+  },
+  {
+    "program": "hello",
+    "config": "clang-O0",
+    "command": [
+      "C:\\tools\\llvm\\bin\\clang.EXE",
+      "-std=c11",
+      "-O0",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\hello-clang-O0\\hello.c",
+      "-Wl,/STACK:268435456",
+      "-o",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\hello-clang-O0\\hello.exe"
+    ],
+    "compile": {
+      "wall": 0.8734392500191461,
+      "cpu": 0.796875,
+      "cpu_core_pct": 91.2510494673136,
+      "cpu_machine_pct": 2.85159529585355,
+      "peak_ws": 88692736.0,
+      "max_process_peak_ws": 75112448.0,
+      "peak_commit": 163837952.0,
+      "memory": 88692736.0,
+      "processes": 3,
+      "observed": 3,
+      "process_names": [
+        "clang.exe",
+        "lld-link.exe"
+      ]
+    },
+    "compile_samples": [
+      {
+        "code": 0,
+        "wall": 0.8502330000046641,
+        "cpu": 0.78125,
+        "cpu_core_pct": 91.88657697310201,
+        "cpu_machine_pct": 2.871455530409438,
+        "peak_ws": 88498176,
+        "max_process_peak_ws": 75145216,
+        "peak_commit": 163844096,
+        "processes": 3,
+        "observed": 3,
+        "process_names": [
+          "clang.exe",
+          "clang.exe",
+          "lld-link.exe"
+        ],
+        "out": "",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.8966455000336282,
+        "cpu": 0.8125,
+        "cpu_core_pct": 90.61552196152522,
+        "cpu_machine_pct": 2.831735061297663,
+        "peak_ws": 88887296,
+        "max_process_peak_ws": 75079680,
+        "peak_commit": 163831808,
+        "processes": 3,
+        "observed": 3,
+        "process_names": [
+          "clang.exe",
+          "clang.exe",
+          "lld-link.exe"
+        ],
+        "out": "",
+        "err": ""
+      }
+    ],
+    "assets": {
+      "hello.c": 118128,
+      "tmp\\hello-f84766.o": 75489,
+      "tmp\\hello-f84766-c2c08a26.o.tmp": 0,
+      "hello.exe.tmp5732eab": 1,
+      "hello.exe.tmp04fd78c": 214016
+    },
+    "generated_c": 118128,
+    "intermediate_bytes": 289506,
+    "build_assets": 407634,
+    "deps": {
+      "imports": [
+        "WS2_32.dll",
+        "KERNEL32.dll"
+      ],
+      "delay": [],
+      "stack": 268435456,
+      "runtime_dlls": {},
+      "system_dlls": [
+        "WS2_32.dll",
+        "KERNEL32.dll"
+      ],
+      "binary": 214016,
+      "with_redistributable": 214016,
+      "with_all_runtimes": 214016
+    },
+    "retained": {
+      "hello.c": 118128
+    },
+    "output": "Hello, world!",
+    "status": "ok",
+    "execution": {
+      "wall": 0.02117349999025464,
+      "cpu": 0.015625,
+      "cpu_core_pct": 73.79507406518334,
+      "cpu_machine_pct": 2.3060960645369795,
+      "peak_ws": 15011840,
+      "max_process_peak_ws": 15011840,
+      "peak_commit": 9367552,
+      "memory": 15011840,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "hello.exe"
+      ]
+    },
+    "execution_samples": [
+      {
+        "code": 0,
+        "wall": 0.019217000051867217,
+        "cpu": 0.015625,
+        "cpu_core_pct": 81.30821646369199,
+        "cpu_machine_pct": 2.5408817644903747,
+        "peak_ws": 15011840,
+        "max_process_peak_ws": 15011840,
+        "peak_commit": 9359360,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "hello.exe"
+        ],
+        "out": "Hello, world!\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.02512220002245158,
+        "cpu": 0.015625,
+        "cpu_core_pct": 62.19598596474839,
+        "cpu_machine_pct": 1.9436245613983871,
+        "peak_ws": 15011840,
+        "max_process_peak_ws": 15011840,
+        "peak_commit": 9375744,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "hello.exe"
+        ],
+        "out": "Hello, world!\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.02117349999025464,
+        "cpu": 0.015625,
+        "cpu_core_pct": 73.79507406518334,
+        "cpu_machine_pct": 2.3060960645369795,
+        "peak_ws": 14307328,
+        "max_process_peak_ws": 15007744,
+        "peak_commit": 9367552,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "hello.exe"
+        ],
+        "out": "Hello, world!\n",
+        "err": ""
+      }
+    ],
+    "match": true,
+    "asset_check_exit": 0,
+    "saved_artifacts": {
+      "hello.bc": 76568,
+      "hello.c": 118128,
+      "hello.i": 1721569,
+      "hello.o": 75489,
+      "hello.s": 345516
+    },
+    "saved_artifacts_exit": 0
+  },
+  {
+    "program": "hello",
+    "config": "gcc-O0",
+    "command": [
+      "C:\\msys64\\ucrt64\\bin\\gcc.exe",
+      "-std=c11",
+      "-O0",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\hello-gcc-O0\\hello.c",
+      "-Wl,--stack,268435456",
+      "-lws2_32",
+      "-luser32",
+      "-lgdi32",
+      "-lwinmm",
+      "-lbcrypt",
+      "-o",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\hello-gcc-O0\\hello.exe"
+    ],
+    "compile": {
+      "wall": 1.3168523499916773,
+      "cpu": 1.1875,
+      "cpu_core_pct": 90.18032757329593,
+      "cpu_machine_pct": 2.8181352366654977,
+      "peak_ws": 263690240.0,
+      "max_process_peak_ws": 257878016.0,
+      "peak_commit": 248754176.0,
+      "memory": 263690240.0,
+      "processes": 5,
+      "observed": 5,
+      "process_names": [
+        "as.exe",
+        "cc1.exe",
+        "collect2.exe",
+        "gcc.exe",
+        "ld.exe"
+      ]
+    },
+    "compile_samples": [
+      {
+        "code": 0,
+        "wall": 1.315173799986951,
+        "cpu": 1.21875,
+        "cpu_core_pct": 92.66836063888228,
+        "cpu_machine_pct": 2.895886269965071,
+        "peak_ws": 263491584,
+        "max_process_peak_ws": 257826816,
+        "peak_commit": 248696832,
+        "processes": 5,
+        "observed": 5,
+        "process_names": [
+          "gcc.exe",
+          "cc1.exe",
+          "as.exe",
+          "collect2.exe",
+          "ld.exe"
+        ],
+        "out": "",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 1.3185308999964036,
+        "cpu": 1.15625,
+        "cpu_core_pct": 87.69229450770959,
+        "cpu_machine_pct": 2.7403842033659247,
+        "peak_ws": 263888896,
+        "max_process_peak_ws": 257929216,
+        "peak_commit": 248811520,
+        "processes": 5,
+        "observed": 5,
+        "process_names": [
+          "gcc.exe",
+          "cc1.exe",
+          "as.exe",
+          "collect2.exe",
+          "ld.exe"
+        ],
+        "out": "",
+        "err": ""
+      }
+    ],
+    "assets": {
+      "hello.c": 118128,
+      "tmp\\ccmJacY7.s": 267751,
+      "tmp\\ccJPN2LX.o": 77865,
+      "tmp\\cco5oSvV.res": 0,
+      "tmp\\cc3ydPwg.cdtor.c": 0,
+      "tmp\\ccIC3oOq.cdtor.o": 0
+    },
+    "generated_c": 118128,
+    "intermediate_bytes": 345616,
+    "build_assets": 463744,
+    "deps": {
+      "imports": [
+        "bcrypt.dll",
+        "KERNEL32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-private-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "libwinpthread-1.dll",
+        "WS2_32.dll"
+      ],
+      "delay": [],
+      "stack": 268435456,
+      "runtime_dlls": {
+        "ucrtbase.dll": {
+          "path": "C:\\WINDOWS\\System32\\ucrtbase.dll",
+          "size": 1399664,
+          "category": "ucrt"
+        },
+        "libwinpthread-1.dll": {
+          "path": "C:\\msys64\\ucrt64\\bin\\libwinpthread-1.dll",
+          "size": 63678,
+          "category": "redistributable"
+        }
+      },
+      "system_dlls": [
+        "bcrypt.dll",
+        "KERNEL32.dll",
+        "WS2_32.dll"
+      ],
+      "binary": 233251,
+      "with_redistributable": 296929,
+      "with_all_runtimes": 1696593
+    },
+    "retained": {
+      "hello.c": 118128
+    },
+    "output": "Hello, world!",
+    "status": "ok",
+    "execution": {
+      "wall": 0.024672399973496795,
+      "cpu": 0.015625,
+      "cpu_core_pct": 66.52446388116458,
+      "cpu_machine_pct": 2.078889496286393,
+      "peak_ws": 15241216,
+      "max_process_peak_ws": 15241216,
+      "peak_commit": 9388032,
+      "memory": 15241216,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "hello.exe"
+      ]
+    },
+    "execution_samples": [
+      {
+        "code": 0,
+        "wall": 0.024672399973496795,
+        "cpu": 0.0,
+        "cpu_core_pct": 0.0,
+        "cpu_machine_pct": 0.0,
+        "peak_ws": 15245312,
+        "max_process_peak_ws": 15245312,
+        "peak_commit": 9392128,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "hello.exe"
+        ],
+        "out": "Hello, world!\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.05771309998817742,
+        "cpu": 0.046875,
+        "cpu_core_pct": 81.22072806624907,
+        "cpu_machine_pct": 2.5381477520702833,
+        "peak_ws": 15241216,
+        "max_process_peak_ws": 15241216,
+        "peak_commit": 9388032,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "hello.exe"
+        ],
+        "out": "Hello, world!\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.023487600032240152,
+        "cpu": 0.015625,
+        "cpu_core_pct": 66.52446388116458,
+        "cpu_machine_pct": 2.078889496286393,
+        "peak_ws": 15237120,
+        "max_process_peak_ws": 15237120,
+        "peak_commit": 9379840,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "hello.exe"
+        ],
+        "out": "Hello, world!\n",
+        "err": ""
+      }
+    ],
+    "match": true,
+    "asset_check_exit": 0,
+    "saved_artifacts": {
+      "hello.c": 118128,
+      "hello.i": 3184317,
+      "hello.o": 77881,
+      "hello.s": 267945
+    },
+    "saved_artifacts_exit": 0
+  },
+  {
+    "program": "hello",
+    "config": "msvc-Od",
+    "command": [
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe",
+      "/nologo",
+      "/std:c11",
+      "/experimental:c11atomics",
+      "/Od",
+      "/TC",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\hello-msvc-Od\\hello.c",
+      "/FoC:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\hello-msvc-Od\\hello.obj",
+      "/FeC:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\hello-msvc-Od\\hello.exe",
+      "/fp:precise",
+      "/wd4068",
+      "/link",
+      "/STACK:268435456",
+      "ws2_32.lib",
+      "user32.lib",
+      "gdi32.lib",
+      "winmm.lib",
+      "bcrypt.lib"
+    ],
+    "compile": {
+      "wall": 0.41932315001031384,
+      "cpu": 0.3984375,
+      "cpu_core_pct": 95.64608029102436,
+      "cpu_machine_pct": 2.9889400090945113,
+      "peak_ws": 56565760.0,
+      "max_process_peak_ws": 35342336.0,
+      "peak_commit": 56758272.0,
+      "memory": 56565760.0,
+      "processes": 2,
+      "observed": 2,
+      "process_names": [
+        "cl.exe",
+        "link.exe"
+      ]
+    },
+    "compile_samples": [
+      {
+        "code": 0,
+        "wall": 0.45759950001956895,
+        "cpu": 0.40625,
+        "cpu_core_pct": 88.77850609159908,
+        "cpu_machine_pct": 2.7743283153624714,
+        "peak_ws": 56598528,
+        "max_process_peak_ws": 35352576,
+        "peak_commit": 58884096,
+        "processes": 2,
+        "observed": 2,
+        "process_names": [
+          "cl.exe",
+          "link.exe"
+        ],
+        "out": "hello.c\r\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.3810468000010587,
+        "cpu": 0.390625,
+        "cpu_core_pct": 102.51365449044964,
+        "cpu_machine_pct": 3.203551702826551,
+        "peak_ws": 56532992,
+        "max_process_peak_ws": 35332096,
+        "peak_commit": 54632448,
+        "processes": 2,
+        "observed": 2,
+        "process_names": [
+          "cl.exe",
+          "link.exe"
+        ],
+        "out": "hello.c\r\n",
+        "err": ""
+      }
+    ],
+    "assets": {
+      "hello.c": 123410,
+      "hello.obj": 84316,
+      "tmp\\_CL_dc65f925b307e42d0a5e0e99c9ef4d2blk": 530,
+      "tmp\\lnk{2C151AC0-1C29-491A-96F8-A9116F25B174}.tmp": 1048576
+    },
+    "generated_c": 123410,
+    "intermediate_bytes": 1133422,
+    "build_assets": 1256832,
+    "deps": {
+      "imports": [
+        "WS2_32.dll",
+        "KERNEL32.dll"
+      ],
+      "delay": [],
+      "stack": 268435456,
+      "runtime_dlls": {},
+      "system_dlls": [
+        "WS2_32.dll",
+        "KERNEL32.dll"
+      ],
+      "binary": 212992,
+      "with_redistributable": 212992,
+      "with_all_runtimes": 212992
+    },
+    "retained": {
+      "hello.c": 123410,
+      "hello.obj": 84316
+    },
+    "output": "Hello, world!",
+    "status": "ok",
+    "execution": {
+      "wall": 0.022901800053659827,
+      "cpu": 0.015625,
+      "cpu_core_pct": 68.2260781396659,
+      "cpu_machine_pct": 2.1320649418645594,
+      "peak_ws": 15024128,
+      "max_process_peak_ws": 15024128,
+      "peak_commit": 9375744,
+      "memory": 15024128,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "hello.exe"
+      ]
+    },
+    "execution_samples": [
+      {
+        "code": 0,
+        "wall": 0.02161950001027435,
+        "cpu": 0.015625,
+        "cpu_core_pct": 72.27271672598556,
+        "cpu_machine_pct": 2.2585223976870488,
+        "peak_ws": 15044608,
+        "max_process_peak_ws": 15044608,
+        "peak_commit": 9400320,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "hello.exe"
+        ],
+        "out": "Hello, world!\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.022901800053659827,
+        "cpu": 0.015625,
+        "cpu_core_pct": 68.2260781396659,
+        "cpu_machine_pct": 2.1320649418645594,
+        "peak_ws": 15024128,
+        "max_process_peak_ws": 15024128,
+        "peak_commit": 9375744,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "hello.exe"
+        ],
+        "out": "Hello, world!\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.026809200004208833,
+        "cpu": 0.0,
+        "cpu_core_pct": 0.0,
+        "cpu_machine_pct": 0.0,
+        "peak_ws": 15024128,
+        "max_process_peak_ws": 15024128,
+        "peak_commit": 9371648,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "hello.exe"
+        ],
+        "out": "Hello, world!\n",
+        "err": ""
+      }
+    ],
+    "match": true,
+    "asset_check_exit": 0,
+    "saved_artifacts": {
+      "hello.c": 123410,
+      "hello.obj": 84316
+    },
+    "saved_artifacts_exit": 0
+  },
+  {
+    "program": "hello",
+    "config": "ftlc-O0",
+    "command": [
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\ftlc.exe",
+      "-std=c11",
+      "-O0",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\hello-ftlc-O0\\hello.c",
+      "--cache=off",
+      "-o",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\hello-ftlc-O0\\hello.exe"
+    ],
+    "compile": {
+      "wall": 0.06545769999502227,
+      "cpu": 0.0546875,
+      "cpu_core_pct": 87.13289468609202,
+      "cpu_machine_pct": 2.7229029589403755,
+      "peak_ws": 35043328.0,
+      "max_process_peak_ws": 35502080.0,
+      "peak_commit": 381038592.0,
+      "memory": 35502080.0,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "ftlc.exe"
+      ]
+    },
+    "compile_samples": [
+      {
+        "code": 0,
+        "wall": 0.060005899984389544,
+        "cpu": 0.078125,
+        "cpu_core_pct": 130.19553080667754,
+        "cpu_machine_pct": 4.068610337708673,
+        "peak_ws": 35553280,
+        "max_process_peak_ws": 35602432,
+        "peak_commit": 381075456,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "ftlc.exe"
+        ],
+        "out": "",
+        "err": "C:/Users/Lyam/AppData/Local/Temp/bend-compiler-bench/measured/hello-ftlc-O0/hello.c:2495:8: warning: unused variable 'step' [-Wunused-variable]\n 2495 \u2502   u32  step = 0;\n      \u2502        ^^^^\n\n1 warning\n"
+      },
+      {
+        "code": 0,
+        "wall": 0.07090950000565499,
+        "cpu": 0.03125,
+        "cpu_core_pct": 44.0702585655065,
+        "cpu_machine_pct": 1.377195580172078,
+        "peak_ws": 34533376,
+        "max_process_peak_ws": 35401728,
+        "peak_commit": 381001728,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "ftlc.exe"
+        ],
+        "out": "",
+        "err": "C:/Users/Lyam/AppData/Local/Temp/bend-compiler-bench/measured/hello-ftlc-O0/hello.c:2495:8: warning: unused variable 'step' [-Wunused-variable]\n 2495 \u2502   u32  step = 0;\n      \u2502        ^^^^\n\n1 warning\n"
+      }
+    ],
+    "assets": {
+      "hello.c": 118128,
+      ".ftlc-out.22444.0": 188928
+    },
+    "generated_c": 118128,
+    "intermediate_bytes": 188928,
+    "build_assets": 307056,
+    "deps": {
+      "imports": [
+        "KERNEL32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "ADVAPI32.dll"
+      ],
+      "delay": [],
+      "stack": 8388608,
+      "runtime_dlls": {},
+      "system_dlls": [
+        "KERNEL32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "ADVAPI32.dll"
+      ],
+      "binary": 188928,
+      "with_redistributable": 188928,
+      "with_all_runtimes": 188928
+    },
+    "retained": {
+      "hello.c": 118128
+    },
+    "output": "Hello, world!",
+    "status": "ok",
+    "execution": {
+      "wall": 0.005158599989954382,
+      "cpu": 0.0,
+      "cpu_core_pct": 0.0,
+      "cpu_machine_pct": 0.0,
+      "peak_ws": 4382720,
+      "max_process_peak_ws": 4714496,
+      "peak_commit": 22921216,
+      "memory": 4714496,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "hello.exe"
+      ]
+    },
+    "execution_samples": [
+      {
+        "code": 0,
+        "wall": 0.00684499996714294,
+        "cpu": 0.0,
+        "cpu_core_pct": 0.0,
+        "cpu_machine_pct": 0.0,
+        "peak_ws": 4382720,
+        "max_process_peak_ws": 4714496,
+        "peak_commit": 22917120,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "hello.exe"
+        ],
+        "out": "Hello, world!\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.0041384000214748085,
+        "cpu": 0.0,
+        "cpu_core_pct": 0.0,
+        "cpu_machine_pct": 0.0,
+        "peak_ws": 3510272,
+        "max_process_peak_ws": 4714496,
+        "peak_commit": 22921216,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "hello.exe"
+        ],
+        "out": "Hello, world!\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.005158599989954382,
+        "cpu": 0.015625,
+        "cpu_core_pct": 302.8922581791067,
+        "cpu_machine_pct": 9.465383068097085,
+        "peak_ws": 4714496,
+        "max_process_peak_ws": 4722688,
+        "peak_commit": 23011328,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "hello.exe"
+        ],
+        "out": "Hello, world!\n",
+        "err": ""
+      }
+    ],
+    "match": true,
+    "asset_check_exit": 0,
+    "saved_artifacts": {
+      "hello.c": 118128,
+      "hello.o": 130888
+    },
+    "saved_artifacts_exit": 0
+  },
+  {
+    "program": "bitonic",
+    "config": "clang-O3",
+    "command": [
+      "C:\\tools\\llvm\\bin\\clang.EXE",
+      "-std=c11",
+      "-O3",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\bitonic-clang-O3\\bitonic.c",
+      "-Wl,/STACK:268435456",
+      "-o",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\bitonic-clang-O3\\bitonic.exe"
+    ],
+    "compile": {
+      "wall": 1.4848758500011172,
+      "cpu": 1.359375,
+      "cpu_core_pct": 91.64921586634316,
+      "cpu_machine_pct": 2.8640379958232236,
+      "peak_ws": 103303168.0,
+      "max_process_peak_ws": 89659392.0,
+      "peak_commit": 163811328.0,
+      "memory": 103303168.0,
+      "processes": 3,
+      "observed": 3,
+      "process_names": [
+        "clang.exe",
+        "lld-link.exe"
+      ]
+    },
+    "compile_samples": [
+      {
+        "code": 0,
+        "wall": 1.4590045000077225,
+        "cpu": 1.421875,
+        "cpu_core_pct": 97.4551483557778,
+        "cpu_machine_pct": 3.045473386118056,
+        "peak_ws": 103297024,
+        "max_process_peak_ws": 89686016,
+        "peak_commit": 163827712,
+        "processes": 3,
+        "observed": 3,
+        "process_names": [
+          "clang.exe",
+          "clang.exe",
+          "lld-link.exe"
+        ],
+        "out": "",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 1.510747199994512,
+        "cpu": 1.296875,
+        "cpu_core_pct": 85.84328337690853,
+        "cpu_machine_pct": 2.6826026055283916,
+        "peak_ws": 103309312,
+        "max_process_peak_ws": 89632768,
+        "peak_commit": 163794944,
+        "processes": 3,
+        "observed": 3,
+        "process_names": [
+          "clang.exe",
+          "clang.exe",
+          "lld-link.exe"
+        ],
+        "out": "",
+        "err": ""
+      }
+    ],
+    "assets": {
+      "bitonic.c": 143359,
+      "tmp\\bitonic-45f182.o": 57661,
+      "tmp\\bitonic-45f182-04c9ed62.o.tmp": 0,
+      "bitonic.exe.tmp3947f1d": 0,
+      "bitonic.exe.tmp4a08545": 205824
+    },
+    "generated_c": 143359,
+    "intermediate_bytes": 263485,
+    "build_assets": 406844,
+    "deps": {
+      "imports": [
+        "WS2_32.dll",
+        "KERNEL32.dll"
+      ],
+      "delay": [],
+      "stack": 268435456,
+      "runtime_dlls": {},
+      "system_dlls": [
+        "WS2_32.dll",
+        "KERNEL32.dll"
+      ],
+      "binary": 205824,
+      "with_redistributable": 205824,
+      "with_all_runtimes": 205824
+    },
+    "retained": {
+      "bitonic.c": 143359
+    },
+    "output": "3114826323",
+    "status": "ok",
+    "execution": {
+      "wall": 0.0615010000183247,
+      "cpu": 0.265625,
+      "cpu_core_pct": 431.90354615511126,
+      "cpu_machine_pct": 13.496985817347227,
+      "peak_ws": 20279296,
+      "max_process_peak_ws": 20549632,
+      "peak_commit": 15654912,
+      "memory": 20549632,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "bitonic.exe"
+      ]
+    },
+    "execution_samples": [
+      {
+        "code": 0,
+        "wall": 0.0615010000183247,
+        "cpu": 0.265625,
+        "cpu_core_pct": 431.90354615511126,
+        "cpu_machine_pct": 13.496985817347227,
+        "peak_ws": 20279296,
+        "max_process_peak_ws": 20549632,
+        "peak_commit": 15654912,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "bitonic.exe"
+        ],
+        "out": "3114826323\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.06294420000631362,
+        "cpu": 0.34375,
+        "cpu_core_pct": 546.1186256486224,
+        "cpu_machine_pct": 17.06620705151945,
+        "peak_ws": 20623360,
+        "max_process_peak_ws": 20774912,
+        "peak_commit": 15982592,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "bitonic.exe"
+        ],
+        "out": "3114826323\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.058460300031583756,
+        "cpu": 0.25,
+        "cpu_core_pct": 427.6406379456401,
+        "cpu_machine_pct": 13.363769935801253,
+        "peak_ws": 20135936,
+        "max_process_peak_ws": 20303872,
+        "peak_commit": 15454208,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "bitonic.exe"
+        ],
+        "out": "3114826323\n",
+        "err": ""
+      }
+    ],
+    "match": true,
+    "asset_check_exit": 0,
+    "saved_artifacts": {
+      "bitonic.bc": 119000,
+      "bitonic.c": 143359,
+      "bitonic.i": 1757452,
+      "bitonic.o": 57661,
+      "bitonic.s": 319354
+    },
+    "saved_artifacts_exit": 0
+  },
+  {
+    "program": "bitonic",
+    "config": "gcc-O3",
+    "command": [
+      "C:\\msys64\\ucrt64\\bin\\gcc.exe",
+      "-std=c11",
+      "-O3",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\bitonic-gcc-O3\\bitonic.c",
+      "-Wl,--stack,268435456",
+      "-lws2_32",
+      "-luser32",
+      "-lgdi32",
+      "-lwinmm",
+      "-lbcrypt",
+      "-o",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\bitonic-gcc-O3\\bitonic.exe"
+    ],
+    "compile": {
+      "wall": 2.2148213000327814,
+      "cpu": 2.0,
+      "cpu_core_pct": 90.2935564498843,
+      "cpu_machine_pct": 2.8216736390588846,
+      "peak_ws": 294656000.0,
+      "max_process_peak_ws": 288747520.0,
+      "peak_commit": 276316160.0,
+      "memory": 294656000.0,
+      "processes": 5,
+      "observed": 5,
+      "process_names": [
+        "as.exe",
+        "cc1.exe",
+        "collect2.exe",
+        "gcc.exe",
+        "ld.exe"
+      ]
+    },
+    "compile_samples": [
+      {
+        "code": 0,
+        "wall": 2.2239391000475734,
+        "cpu": 2.046875,
+        "cpu_core_pct": 92.03826669337367,
+        "cpu_machine_pct": 2.8761958341679272,
+        "peak_ws": 294670336,
+        "max_process_peak_ws": 288690176,
+        "peak_commit": 276324352,
+        "processes": 5,
+        "observed": 5,
+        "process_names": [
+          "gcc.exe",
+          "cc1.exe",
+          "as.exe",
+          "collect2.exe",
+          "ld.exe"
+        ],
+        "out": "",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 2.2057035000179894,
+        "cpu": 1.953125,
+        "cpu_core_pct": 88.54884620639494,
+        "cpu_machine_pct": 2.767151443949842,
+        "peak_ws": 294641664,
+        "max_process_peak_ws": 288804864,
+        "peak_commit": 276307968,
+        "processes": 5,
+        "observed": 5,
+        "process_names": [
+          "gcc.exe",
+          "cc1.exe",
+          "as.exe",
+          "collect2.exe",
+          "ld.exe"
+        ],
+        "out": "",
+        "err": ""
+      }
+    ],
+    "assets": {
+      "bitonic.c": 143359,
+      "tmp\\ccYkEBye.s": 170473,
+      "tmp\\ccrYOyxk.o": 50983,
+      "tmp\\ccFtHwSp.res": 0,
+      "tmp\\cc2Np8xq.cdtor.c": 0,
+      "tmp\\cc8wcWTG.cdtor.o": 0
+    },
+    "generated_c": 143359,
+    "intermediate_bytes": 221456,
+    "build_assets": 364815,
+    "deps": {
+      "imports": [
+        "KERNEL32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-private-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "libwinpthread-1.dll",
+        "WS2_32.dll"
+      ],
+      "delay": [],
+      "stack": 268435456,
+      "runtime_dlls": {
+        "ucrtbase.dll": {
+          "path": "C:\\WINDOWS\\System32\\ucrtbase.dll",
+          "size": 1399664,
+          "category": "ucrt"
+        },
+        "libwinpthread-1.dll": {
+          "path": "C:\\msys64\\ucrt64\\bin\\libwinpthread-1.dll",
+          "size": 63678,
+          "category": "redistributable"
+        }
+      },
+      "system_dlls": [
+        "KERNEL32.dll",
+        "WS2_32.dll"
+      ],
+      "binary": 196549,
+      "with_redistributable": 260227,
+      "with_all_runtimes": 1659891
+    },
+    "retained": {
+      "bitonic.c": 143359
+    },
+    "output": "3114826323",
+    "status": "ok",
+    "execution": {
+      "wall": 0.06952180003281683,
+      "cpu": 0.3125,
+      "cpu_core_pct": 433.5424509859256,
+      "cpu_machine_pct": 13.548201593310175,
+      "peak_ws": 21479424,
+      "max_process_peak_ws": 21606400,
+      "peak_commit": 16642048,
+      "memory": 21606400,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "bitonic.exe"
+      ]
+    },
+    "execution_samples": [
+      {
+        "code": 0,
+        "wall": 0.06579039996722713,
+        "cpu": 0.359375,
+        "cpu_core_pct": 546.2423091803961,
+        "cpu_machine_pct": 17.070072161887378,
+        "peak_ws": 21479424,
+        "max_process_peak_ws": 21606400,
+        "peak_commit": 16642048,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "bitonic.exe"
+        ],
+        "out": "3114826323\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.06952180003281683,
+        "cpu": 0.203125,
+        "cpu_core_pct": 292.17454079744425,
+        "cpu_machine_pct": 9.130454399920133,
+        "peak_ws": 21815296,
+        "max_process_peak_ws": 21815296,
+        "peak_commit": 16822272,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "bitonic.exe"
+        ],
+        "out": "3114826323\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.07208060001721606,
+        "cpu": 0.3125,
+        "cpu_core_pct": 433.5424509859256,
+        "cpu_machine_pct": 13.548201593310175,
+        "peak_ws": 21348352,
+        "max_process_peak_ws": 21348352,
+        "peak_commit": 16482304,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "bitonic.exe"
+        ],
+        "out": "3114826323\n",
+        "err": ""
+      }
+    ],
+    "match": true,
+    "asset_check_exit": 0,
+    "saved_artifacts": {
+      "bitonic.c": 143359,
+      "bitonic.i": 3761117,
+      "bitonic.o": 50983,
+      "bitonic.s": 170473
+    },
+    "saved_artifacts_exit": 0
+  },
+  {
+    "program": "bitonic",
+    "config": "msvc-O2",
+    "command": [
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe",
+      "/nologo",
+      "/std:c11",
+      "/experimental:c11atomics",
+      "/O2",
+      "/TC",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\bitonic-msvc-O2\\bitonic.c",
+      "/FoC:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\bitonic-msvc-O2\\bitonic.obj",
+      "/FeC:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\bitonic-msvc-O2\\bitonic.exe",
+      "/fp:precise",
+      "/wd4068",
+      "/link",
+      "/STACK:268435456",
+      "ws2_32.lib",
+      "user32.lib",
+      "gdi32.lib",
+      "winmm.lib",
+      "bcrypt.lib"
+    ],
+    "compile": {
+      "wall": 0.9013431500061415,
+      "cpu": 1.203125,
+      "cpu_core_pct": 133.57216574454998,
+      "cpu_machine_pct": 4.174130179517187,
+      "peak_ws": 92151808.0,
+      "max_process_peak_ws": 63379456.0,
+      "peak_commit": 92039168.0,
+      "memory": 92151808.0,
+      "processes": 2,
+      "observed": 2,
+      "process_names": [
+        "cl.exe",
+        "link.exe"
+      ]
+    },
+    "compile_samples": [
+      {
+        "code": 0,
+        "wall": 0.8712749000405893,
+        "cpu": 1.1875,
+        "cpu_core_pct": 136.2945265546705,
+        "cpu_machine_pct": 4.2592039548334535,
+        "peak_ws": 92217344,
+        "max_process_peak_ws": 63442944,
+        "peak_commit": 90898432,
+        "processes": 2,
+        "observed": 2,
+        "process_names": [
+          "cl.exe",
+          "link.exe"
+        ],
+        "out": "bitonic.c\r\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.9314113999716938,
+        "cpu": 1.21875,
+        "cpu_core_pct": 130.84980493442947,
+        "cpu_machine_pct": 4.089056404200921,
+        "peak_ws": 92086272,
+        "max_process_peak_ws": 63315968,
+        "peak_commit": 93179904,
+        "processes": 2,
+        "observed": 2,
+        "process_names": [
+          "cl.exe",
+          "link.exe"
+        ],
+        "out": "bitonic.c\r\n",
+        "err": ""
+      }
+    ],
+    "assets": {
+      "bitonic.c": 149592,
+      "bitonic.obj": 137915,
+      "tmp\\_CL_b13cfbf02896017f20fa9e2406b3c0cclk": 546,
+      "tmp\\lnk{75626A31-27B7-46C7-8E85-CB90D88077D3}.tmp": 1048576
+    },
+    "generated_c": 149592,
+    "intermediate_bytes": 1187037,
+    "build_assets": 1336629,
+    "deps": {
+      "imports": [
+        "WS2_32.dll",
+        "KERNEL32.dll"
+      ],
+      "delay": [],
+      "stack": 268435456,
+      "runtime_dlls": {},
+      "system_dlls": [
+        "WS2_32.dll",
+        "KERNEL32.dll"
+      ],
+      "binary": 203776,
+      "with_redistributable": 203776,
+      "with_all_runtimes": 203776
+    },
+    "retained": {
+      "bitonic.c": 149592,
+      "bitonic.obj": 137915
+    },
+    "output": "3114826323",
+    "status": "ok",
+    "execution": {
+      "wall": 0.079272500006482,
+      "cpu": 0.375,
+      "cpu_core_pct": 486.56244313789176,
+      "cpu_machine_pct": 15.205076348059118,
+      "peak_ws": 21164032,
+      "max_process_peak_ws": 21164032,
+      "peak_commit": 16510976,
+      "memory": 21164032,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "bitonic.exe"
+      ]
+    },
+    "execution_samples": [
+      {
+        "code": 0,
+        "wall": 0.079272500006482,
+        "cpu": 0.21875,
+        "cpu_core_pct": 275.94689202701204,
+        "cpu_machine_pct": 8.623340375844126,
+        "peak_ws": 21164032,
+        "max_process_peak_ws": 21164032,
+        "peak_commit": 16510976,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "bitonic.exe"
+        ],
+        "out": "3114826323\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.07707129995105788,
+        "cpu": 0.375,
+        "cpu_core_pct": 486.56244313789176,
+        "cpu_machine_pct": 15.205076348059118,
+        "peak_ws": 21409792,
+        "max_process_peak_ws": 21409792,
+        "peak_commit": 16678912,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "bitonic.exe"
+        ],
+        "out": "3114826323\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.0795829999842681,
+        "cpu": 0.390625,
+        "cpu_core_pct": 490.839752305415,
+        "cpu_machine_pct": 15.338742259544219,
+        "peak_ws": 21049344,
+        "max_process_peak_ws": 21049344,
+        "peak_commit": 16318464,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "bitonic.exe"
+        ],
+        "out": "3114826323\n",
+        "err": ""
+      }
+    ],
+    "match": true,
+    "asset_check_exit": 0,
+    "saved_artifacts": {
+      "bitonic.c": 149592,
+      "bitonic.obj": 137915
+    },
+    "saved_artifacts_exit": 0
+  },
+  {
+    "program": "bitonic",
+    "config": "ftlc-O3",
+    "command": [
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\ftlc.exe",
+      "-std=c11",
+      "-O3",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\bitonic-ftlc-O3\\bitonic.c",
+      "--cache=off",
+      "-o",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\bitonic-ftlc-O3\\bitonic.exe"
+    ],
+    "compile": {
+      "wall": 0.059538799978327006,
+      "cpu": 0.21875,
+      "cpu_core_pct": 367.5285826965515,
+      "cpu_machine_pct": 11.485268209267234,
+      "peak_ws": 53868544.0,
+      "max_process_peak_ws": 53872640.0,
+      "peak_commit": 381345792.0,
+      "memory": 53872640.0,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "ftlc.exe"
+      ]
+    },
+    "compile_samples": [
+      {
+        "code": 0,
+        "wall": 0.06061960000079125,
+        "cpu": 0.21875,
+        "cpu_core_pct": 360.85688456727644,
+        "cpu_machine_pct": 11.276777642727389,
+        "peak_ws": 54272000,
+        "max_process_peak_ws": 54280192,
+        "peak_commit": 381390848,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "ftlc.exe"
+        ],
+        "out": "",
+        "err": "C:/Users/Lyam/AppData/Local/Temp/bend-compiler-bench/measured/bitonic-ftlc-O3/bitonic.c:2523:8: warning: unused variable 'step' [-Wunused-variable]\n 2523 \u2502   u32  step = 0;\n      \u2502        ^^^^\n\n1 warning\n"
+      },
+      {
+        "code": 0,
+        "wall": 0.05845799995586276,
+        "cpu": 0.21875,
+        "cpu_core_pct": 374.20028082582655,
+        "cpu_machine_pct": 11.69375877580708,
+        "peak_ws": 53465088,
+        "max_process_peak_ws": 53465088,
+        "peak_commit": 381300736,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "ftlc.exe"
+        ],
+        "out": "",
+        "err": "C:/Users/Lyam/AppData/Local/Temp/bend-compiler-bench/measured/bitonic-ftlc-O3/bitonic.c:2523:8: warning: unused variable 'step' [-Wunused-variable]\n 2523 \u2502   u32  step = 0;\n      \u2502        ^^^^\n\n1 warning\n"
+      }
+    ],
+    "assets": {
+      "bitonic.c": 143359
+    },
+    "generated_c": 143359,
+    "intermediate_bytes": 0,
+    "build_assets": 143359,
+    "deps": {
+      "imports": [
+        "KERNEL32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "ADVAPI32.dll"
+      ],
+      "delay": [],
+      "stack": 8388608,
+      "runtime_dlls": {},
+      "system_dlls": [
+        "KERNEL32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "ADVAPI32.dll"
+      ],
+      "binary": 177664,
+      "with_redistributable": 177664,
+      "with_all_runtimes": 177664
+    },
+    "retained": {
+      "bitonic.c": 143359
+    },
+    "output": "",
+    "status": "runtime failed",
+    "error": "bend: fault sig=11 addr=0x6c91ff8 pc=(nil) lr=(nil) sp=(nil)",
+    "exit": 3221225477,
+    "failed_run": {
+      "code": 3221225477,
+      "wall": 0.08949809998739511,
+      "cpu": 0.609375,
+      "cpu_core_pct": 680.8803763273457,
+      "cpu_machine_pct": 21.277511760229554,
+      "peak_ws": 60985344,
+      "max_process_peak_ws": 60993536,
+      "peak_commit": 80269312,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "bitonic.exe"
+      ],
+      "out": "",
+      "err": "bend: fault sig=11 addr=0x6c91ff8 pc=(nil) lr=(nil) sp=(nil)\n"
+    },
+    "match": false,
+    "asset_check_exit": 0,
+    "saved_artifacts": {
+      "bitonic.c": 143359,
+      "bitonic.o": 156224
+    },
+    "saved_artifacts_exit": 0
+  },
+  {
+    "program": "bitonic",
+    "config": "clang-O0",
+    "command": [
+      "C:\\tools\\llvm\\bin\\clang.EXE",
+      "-std=c11",
+      "-O0",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\bitonic-clang-O0\\bitonic.c",
+      "-Wl,/STACK:268435456",
+      "-o",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\bitonic-clang-O0\\bitonic.exe"
+    ],
+    "compile": {
+      "wall": 0.9799937000207137,
+      "cpu": 0.8203125,
+      "cpu_core_pct": 83.81914739671006,
+      "cpu_machine_pct": 2.6193483561471895,
+      "peak_ws": 90359808.0,
+      "max_process_peak_ws": 77271040.0,
+      "peak_commit": 166584320.0,
+      "memory": 90359808.0,
+      "processes": 3,
+      "observed": 3,
+      "process_names": [
+        "clang.exe",
+        "lld-link.exe"
+      ]
+    },
+    "compile_samples": [
+      {
+        "code": 0,
+        "wall": 0.9137899000197649,
+        "cpu": 0.78125,
+        "cpu_core_pct": 85.49558273549553,
+        "cpu_machine_pct": 2.6717369604842354,
+        "peak_ws": 90042368,
+        "max_process_peak_ws": 77291520,
+        "peak_commit": 163971072,
+        "processes": 3,
+        "observed": 3,
+        "process_names": [
+          "clang.exe",
+          "clang.exe",
+          "lld-link.exe"
+        ],
+        "out": "",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 1.0461975000216626,
+        "cpu": 0.859375,
+        "cpu_core_pct": 82.14271205792461,
+        "cpu_machine_pct": 2.566959751810144,
+        "peak_ws": 90677248,
+        "max_process_peak_ws": 77250560,
+        "peak_commit": 169197568,
+        "processes": 3,
+        "observed": 3,
+        "process_names": [
+          "clang.exe",
+          "clang.exe",
+          "lld-link.exe"
+        ],
+        "out": "",
+        "err": ""
+      }
+    ],
+    "assets": {
+      "bitonic.c": 143359,
+      "tmp\\bitonic-1e7a97.o": 96767,
+      "tmp\\bitonic-1e7a97-3eceb52d.o.tmp": 81920,
+      "bitonic.exe.tmp1313a76": 0,
+      "bitonic.exe.tmp416dba4": 232960
+    },
+    "generated_c": 143359,
+    "intermediate_bytes": 411647,
+    "build_assets": 555006,
+    "deps": {
+      "imports": [
+        "WS2_32.dll",
+        "KERNEL32.dll"
+      ],
+      "delay": [],
+      "stack": 268435456,
+      "runtime_dlls": {},
+      "system_dlls": [
+        "WS2_32.dll",
+        "KERNEL32.dll"
+      ],
+      "binary": 232960,
+      "with_redistributable": 232960,
+      "with_all_runtimes": 232960
+    },
+    "retained": {
+      "bitonic.c": 143359
+    },
+    "output": "3114826323",
+    "status": "ok",
+    "execution": {
+      "wall": 0.12406430003466085,
+      "cpu": 0.609375,
+      "cpu_core_pct": 477.731349506401,
+      "cpu_machine_pct": 14.929104672075031,
+      "peak_ws": 21114880,
+      "max_process_peak_ws": 21123072,
+      "peak_commit": 16388096,
+      "memory": 21123072,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "bitonic.exe"
+      ]
+    },
+    "execution_samples": [
+      {
+        "code": 0,
+        "wall": 0.11899470002390444,
+        "cpu": 0.609375,
+        "cpu_core_pct": 512.1026397625984,
+        "cpu_machine_pct": 16.0032074925812,
+        "peak_ws": 21286912,
+        "max_process_peak_ws": 21286912,
+        "peak_commit": 16547840,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "bitonic.exe"
+        ],
+        "out": "3114826323\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.12755599996307865,
+        "cpu": 0.609375,
+        "cpu_core_pct": 477.731349506401,
+        "cpu_machine_pct": 14.929104672075031,
+        "peak_ws": 21114880,
+        "max_process_peak_ws": 21123072,
+        "peak_commit": 16388096,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "bitonic.exe"
+        ],
+        "out": "3114826323\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.12406430003466085,
+        "cpu": 0.5,
+        "cpu_core_pct": 403.01682261562024,
+        "cpu_machine_pct": 12.594275706738133,
+        "peak_ws": 20733952,
+        "max_process_peak_ws": 21053440,
+        "peak_commit": 16195584,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "bitonic.exe"
+        ],
+        "out": "3114826323\n",
+        "err": ""
+      }
+    ],
+    "match": true,
+    "asset_check_exit": 0,
+    "saved_artifacts": {
+      "bitonic.bc": 96260,
+      "bitonic.c": 143359,
+      "bitonic.i": 1757452,
+      "bitonic.o": 96767,
+      "bitonic.s": 455631
+    },
+    "saved_artifacts_exit": 0
+  },
+  {
+    "program": "bitonic",
+    "config": "gcc-O0",
+    "command": [
+      "C:\\msys64\\ucrt64\\bin\\gcc.exe",
+      "-std=c11",
+      "-O0",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\bitonic-gcc-O0\\bitonic.c",
+      "-Wl,--stack,268435456",
+      "-lws2_32",
+      "-luser32",
+      "-lgdi32",
+      "-lwinmm",
+      "-lbcrypt",
+      "-o",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\bitonic-gcc-O0\\bitonic.exe"
+    ],
+    "compile": {
+      "wall": 1.4003131499921437,
+      "cpu": 1.265625,
+      "cpu_core_pct": 90.3650080516505,
+      "cpu_machine_pct": 2.8239065016140783,
+      "peak_ws": 268361728.0,
+      "max_process_peak_ws": 262400000.0,
+      "peak_commit": 252764160.0,
+      "memory": 268361728.0,
+      "processes": 5,
+      "observed": 5,
+      "process_names": [
+        "as.exe",
+        "cc1.exe",
+        "collect2.exe",
+        "gcc.exe",
+        "ld.exe"
+      ]
+    },
+    "compile_samples": [
+      {
+        "code": 0,
+        "wall": 1.3920778000028804,
+        "cpu": 1.21875,
+        "cpu_core_pct": 87.54898612688733,
+        "cpu_machine_pct": 2.735905816465229,
+        "peak_ws": 268206080,
+        "max_process_peak_ws": 262361088,
+        "peak_commit": 252788736,
+        "processes": 5,
+        "observed": 5,
+        "process_names": [
+          "gcc.exe",
+          "cc1.exe",
+          "as.exe",
+          "collect2.exe",
+          "ld.exe"
+        ],
+        "out": "",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 1.408548499981407,
+        "cpu": 1.3125,
+        "cpu_core_pct": 93.18102997641367,
+        "cpu_machine_pct": 2.911907186762927,
+        "peak_ws": 268517376,
+        "max_process_peak_ws": 262438912,
+        "peak_commit": 252739584,
+        "processes": 5,
+        "observed": 5,
+        "process_names": [
+          "gcc.exe",
+          "cc1.exe",
+          "as.exe",
+          "collect2.exe",
+          "ld.exe"
+        ],
+        "out": "",
+        "err": ""
+      }
+    ],
+    "assets": {
+      "bitonic.c": 143359,
+      "tmp\\ccc2S4AB.s": 346122,
+      "tmp\\ccZRKqaX.o": 96933,
+      "tmp\\ccaY6mJs.res": 0,
+      "tmp\\cc5fXSWO.cdtor.c": 0,
+      "tmp\\ccY24oHt.cdtor.o": 0
+    },
+    "generated_c": 143359,
+    "intermediate_bytes": 443055,
+    "build_assets": 586414,
+    "deps": {
+      "imports": [
+        "bcrypt.dll",
+        "KERNEL32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-private-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "libwinpthread-1.dll",
+        "WS2_32.dll"
+      ],
+      "delay": [],
+      "stack": 268435456,
+      "runtime_dlls": {
+        "ucrtbase.dll": {
+          "path": "C:\\WINDOWS\\System32\\ucrtbase.dll",
+          "size": 1399664,
+          "category": "ucrt"
+        },
+        "libwinpthread-1.dll": {
+          "path": "C:\\msys64\\ucrt64\\bin\\libwinpthread-1.dll",
+          "size": 63678,
+          "category": "redistributable"
+        }
+      },
+      "system_dlls": [
+        "bcrypt.dll",
+        "KERNEL32.dll",
+        "WS2_32.dll"
+      ],
+      "binary": 252075,
+      "with_redistributable": 315753,
+      "with_all_runtimes": 1715417
+    },
+    "retained": {
+      "bitonic.c": 143359
+    },
+    "output": "3114826323",
+    "status": "ok",
+    "execution": {
+      "wall": 0.16348320001270622,
+      "cpu": 0.828125,
+      "cpu_core_pct": 506.55052013640335,
+      "cpu_machine_pct": 15.829703754262605,
+      "peak_ws": 21303296,
+      "max_process_peak_ws": 21458944,
+      "peak_commit": 16326656,
+      "memory": 21458944,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "bitonic.exe"
+      ]
+    },
+    "execution_samples": [
+      {
+        "code": 0,
+        "wall": 0.1766510999877937,
+        "cpu": 0.84375,
+        "cpu_core_pct": 477.6364257331552,
+        "cpu_machine_pct": 14.9261383041611,
+        "peak_ws": 21917696,
+        "max_process_peak_ws": 21921792,
+        "peak_commit": 16916480,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "bitonic.exe"
+        ],
+        "out": "3114826323\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.16300180001417175,
+        "cpu": 0.828125,
+        "cpu_core_pct": 508.0465368652376,
+        "cpu_machine_pct": 15.876454277038675,
+        "peak_ws": 21221376,
+        "max_process_peak_ws": 21221376,
+        "peak_commit": 16281600,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "bitonic.exe"
+        ],
+        "out": "3114826323\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.16348320001270622,
+        "cpu": 0.828125,
+        "cpu_core_pct": 506.55052013640335,
+        "cpu_machine_pct": 15.829703754262605,
+        "peak_ws": 21303296,
+        "max_process_peak_ws": 21458944,
+        "peak_commit": 16326656,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "bitonic.exe"
+        ],
+        "out": "3114826323\n",
+        "err": ""
+      }
+    ],
+    "match": true,
+    "asset_check_exit": 0,
+    "saved_artifacts": {
+      "bitonic.c": 143359,
+      "bitonic.i": 3226577,
+      "bitonic.o": 97029,
+      "bitonic.s": 346821
+    },
+    "saved_artifacts_exit": 0
+  },
+  {
+    "program": "bitonic",
+    "config": "msvc-Od",
+    "command": [
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe",
+      "/nologo",
+      "/std:c11",
+      "/experimental:c11atomics",
+      "/Od",
+      "/TC",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\bitonic-msvc-Od\\bitonic.c",
+      "/FoC:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\bitonic-msvc-Od\\bitonic.obj",
+      "/FeC:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\bitonic-msvc-Od\\bitonic.exe",
+      "/fp:precise",
+      "/wd4068",
+      "/link",
+      "/STACK:268435456",
+      "ws2_32.lib",
+      "user32.lib",
+      "gdi32.lib",
+      "winmm.lib",
+      "bcrypt.lib"
+    ],
+    "compile": {
+      "wall": 0.4376217999961227,
+      "cpu": 0.4921875,
+      "cpu_core_pct": 112.43113859847367,
+      "cpu_machine_pct": 3.513473081202302,
+      "peak_ws": 61437952.0,
+      "max_process_peak_ws": 36087808.0,
+      "peak_commit": 61396992.0,
+      "memory": 61437952.0,
+      "processes": 2,
+      "observed": 2,
+      "process_names": [
+        "cl.exe",
+        "link.exe"
+      ]
+    },
+    "compile_samples": [
+      {
+        "code": 0,
+        "wall": 0.4413607000024058,
+        "cpu": 0.515625,
+        "cpu_core_pct": 116.82621492969116,
+        "cpu_machine_pct": 3.650819216552849,
+        "peak_ws": 61870080,
+        "max_process_peak_ws": 35979264,
+        "peak_commit": 63684608,
+        "processes": 2,
+        "observed": 2,
+        "process_names": [
+          "cl.exe",
+          "link.exe"
+        ],
+        "out": "bitonic.c\r\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.43388289998983964,
+        "cpu": 0.46875,
+        "cpu_core_pct": 108.03606226725617,
+        "cpu_machine_pct": 3.3761269458517553,
+        "peak_ws": 61005824,
+        "max_process_peak_ws": 36196352,
+        "peak_commit": 59109376,
+        "processes": 2,
+        "observed": 2,
+        "process_names": [
+          "cl.exe",
+          "link.exe"
+        ],
+        "out": "bitonic.c\r\n",
+        "err": ""
+      }
+    ],
+    "assets": {
+      "bitonic.c": 149592,
+      "bitonic.obj": 110102,
+      "tmp\\_CL_ae806f52eee2d12c660f6c371ec1a2a9lk": 546,
+      "tmp\\lnk{23167994-05CC-4D60-AF2A-F623D6D07446}.tmp": 1048576
+    },
+    "generated_c": 149592,
+    "intermediate_bytes": 1159224,
+    "build_assets": 1308816,
+    "deps": {
+      "imports": [
+        "WS2_32.dll",
+        "KERNEL32.dll"
+      ],
+      "delay": [],
+      "stack": 268435456,
+      "runtime_dlls": {},
+      "system_dlls": [
+        "WS2_32.dll",
+        "KERNEL32.dll"
+      ],
+      "binary": 235008,
+      "with_redistributable": 235008,
+      "with_all_runtimes": 235008
+    },
+    "retained": {
+      "bitonic.c": 149592,
+      "bitonic.obj": 110102
+    },
+    "output": "3114826323",
+    "status": "ok",
+    "execution": {
+      "wall": 0.15351620002184063,
+      "cpu": 0.921875,
+      "cpu_core_pct": 546.322195986296,
+      "cpu_machine_pct": 17.07256862457175,
+      "peak_ws": 20406272,
+      "max_process_peak_ws": 20877312,
+      "peak_commit": 16023552,
+      "memory": 20877312,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "bitonic.exe"
+      ]
+    },
+    "execution_samples": [
+      {
+        "code": 0,
+        "wall": 0.15345059998799115,
+        "cpu": 0.625,
+        "cpu_core_pct": 407.29720186751416,
+        "cpu_machine_pct": 12.728037558359818,
+        "peak_ws": 20406272,
+        "max_process_peak_ws": 20914176,
+        "peak_commit": 16117760,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "bitonic.exe"
+        ],
+        "out": "3114826323\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.16874200000893325,
+        "cpu": 0.921875,
+        "cpu_core_pct": 546.322195986296,
+        "cpu_machine_pct": 17.07256862457175,
+        "peak_ws": 20721664,
+        "max_process_peak_ws": 20877312,
+        "peak_commit": 16023552,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "bitonic.exe"
+        ],
+        "out": "3114826323\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.15351620002184063,
+        "cpu": 1.0,
+        "cpu_core_pct": 651.3970511631546,
+        "cpu_machine_pct": 20.356157848848582,
+        "peak_ws": 20336640,
+        "max_process_peak_ws": 20336640,
+        "peak_commit": 15478784,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "bitonic.exe"
+        ],
+        "out": "3114826323\n",
+        "err": ""
+      }
+    ],
+    "match": true,
+    "asset_check_exit": 0,
+    "saved_artifacts": {
+      "bitonic.c": 149592,
+      "bitonic.obj": 110102
+    },
+    "saved_artifacts_exit": 0
+  },
+  {
+    "program": "bitonic",
+    "config": "ftlc-O0",
+    "command": [
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\ftlc.exe",
+      "-std=c11",
+      "-O0",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\bitonic-ftlc-O0\\bitonic.c",
+      "--cache=off",
+      "-o",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\bitonic-ftlc-O0\\bitonic.exe"
+    ],
+    "compile": {
+      "wall": 0.04366110000410117,
+      "cpu": 0.03125,
+      "cpu_core_pct": 71.58091729680993,
+      "cpu_machine_pct": 2.2369036655253103,
+      "peak_ws": 37455872.0,
+      "max_process_peak_ws": 38612992.0,
+      "peak_commit": 381345792.0,
+      "memory": 38612992.0,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "ftlc.exe"
+      ]
+    },
+    "compile_samples": [
+      {
+        "code": 0,
+        "wall": 0.043232199968770146,
+        "cpu": 0.03125,
+        "cpu_core_pct": 72.28408460030768,
+        "cpu_machine_pct": 2.258877643759615,
+        "peak_ws": 37253120,
+        "max_process_peak_ws": 38555648,
+        "peak_commit": 381390848,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "ftlc.exe"
+        ],
+        "out": "",
+        "err": "C:/Users/Lyam/AppData/Local/Temp/bend-compiler-bench/measured/bitonic-ftlc-O0/bitonic.c:2523:8: warning: unused variable 'step' [-Wunused-variable]\n 2523 \u2502   u32  step = 0;\n      \u2502        ^^^^\n\n1 warning\n"
+      },
+      {
+        "code": 0,
+        "wall": 0.0440900000394322,
+        "cpu": 0.03125,
+        "cpu_core_pct": 70.8777499933122,
+        "cpu_machine_pct": 2.214929687291006,
+        "peak_ws": 37658624,
+        "max_process_peak_ws": 38670336,
+        "peak_commit": 381300736,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "ftlc.exe"
+        ],
+        "out": "",
+        "err": "C:/Users/Lyam/AppData/Local/Temp/bend-compiler-bench/measured/bitonic-ftlc-O0/bitonic.c:2523:8: warning: unused variable 'step' [-Wunused-variable]\n 2523 \u2502   u32  step = 0;\n      \u2502        ^^^^\n\n1 warning\n"
+      }
+    ],
+    "assets": {
+      "bitonic.c": 143359
+    },
+    "generated_c": 143359,
+    "intermediate_bytes": 0,
+    "build_assets": 143359,
+    "deps": {
+      "imports": [
+        "KERNEL32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "ADVAPI32.dll"
+      ],
+      "delay": [],
+      "stack": 8388608,
+      "runtime_dlls": {},
+      "system_dlls": [
+        "KERNEL32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "ADVAPI32.dll"
+      ],
+      "binary": 218112,
+      "with_redistributable": 218112,
+      "with_all_runtimes": 218112
+    },
+    "retained": {
+      "bitonic.c": 143359
+    },
+    "output": "",
+    "status": "runtime failed",
+    "error": "bend: fault sig=11 addr=0x4b1fc8 pc=(nil) lr=(nil) sp=(nil)",
+    "exit": 3221225477,
+    "failed_run": {
+      "code": 3221225477,
+      "wall": 0.039971399994101375,
+      "cpu": 0.140625,
+      "cpu_core_pct": 351.8140470955538,
+      "cpu_machine_pct": 10.994188971736056,
+      "peak_ws": 70688768,
+      "max_process_peak_ws": 70688768,
+      "peak_commit": 90337280,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "bitonic.exe"
+      ],
+      "out": "",
+      "err": "bend: fault sig=11 addr=0x4b1fc8 pc=(nil) lr=(nil) sp=(nil)\n"
+    },
+    "match": false,
+    "asset_check_exit": 0,
+    "saved_artifacts": {
+      "bitonic.c": 143359,
+      "bitonic.o": 156224
+    },
+    "saved_artifacts_exit": 0
+  },
+  {
+    "program": "mandelbrot",
+    "config": "clang-O3",
+    "command": [
+      "C:\\tools\\llvm\\bin\\clang.EXE",
+      "-std=c11",
+      "-O3",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\mandelbrot-clang-O3\\mandelbrot.c",
+      "-Wl,/STACK:268435456",
+      "-o",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\mandelbrot-clang-O3\\mandelbrot.exe"
+    ],
+    "compile": {
+      "wall": 2.0052916999848094,
+      "cpu": 1.8359375,
+      "cpu_core_pct": 91.57737036955214,
+      "cpu_machine_pct": 2.8617928240485044,
+      "peak_ws": 103278592.0,
+      "max_process_peak_ws": 90249216.0,
+      "peak_commit": 163997696.0,
+      "memory": 103278592.0,
+      "processes": 3,
+      "observed": 3,
+      "process_names": [
+        "clang.exe",
+        "lld-link.exe"
+      ]
+    },
+    "compile_samples": [
+      {
+        "code": 0,
+        "wall": 1.9691434999695048,
+        "cpu": 1.828125,
+        "cpu_core_pct": 92.83858693022177,
+        "cpu_machine_pct": 2.90120584156943,
+        "peak_ws": 103018496,
+        "max_process_peak_ws": 90226688,
+        "peak_commit": 163975168,
+        "processes": 3,
+        "observed": 3,
+        "process_names": [
+          "clang.exe",
+          "clang.exe",
+          "lld-link.exe"
+        ],
+        "out": "",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 2.041439900000114,
+        "cpu": 1.84375,
+        "cpu_core_pct": 90.3161538088825,
+        "cpu_machine_pct": 2.8223798065275782,
+        "peak_ws": 103538688,
+        "max_process_peak_ws": 90271744,
+        "peak_commit": 164020224,
+        "processes": 3,
+        "observed": 3,
+        "process_names": [
+          "clang.exe",
+          "clang.exe",
+          "lld-link.exe"
+        ],
+        "out": "",
+        "err": ""
+      }
+    ],
+    "assets": {
+      "mandelbrot.c": 146321,
+      "tmp\\mandelbrot-1b1d6a.o": 56708,
+      "tmp\\mandelbrot-1b1d6a-1e00f9b6.o.tmp": 0,
+      "mandelbrot.exe.tmp0b86729": 0,
+      "mandelbrot.exe.tmp0e9c97a": 204800
+    },
+    "generated_c": 146321,
+    "intermediate_bytes": 261508,
+    "build_assets": 407829,
+    "deps": {
+      "imports": [
+        "WS2_32.dll",
+        "KERNEL32.dll"
+      ],
+      "delay": [],
+      "stack": 268435456,
+      "runtime_dlls": {},
+      "system_dlls": [
+        "WS2_32.dll",
+        "KERNEL32.dll"
+      ],
+      "binary": 204800,
+      "with_redistributable": 204800,
+      "with_all_runtimes": 204800
+    },
+    "retained": {
+      "mandelbrot.c": 146321
+    },
+    "output": "481032205",
+    "status": "ok",
+    "execution": {
+      "wall": 0.03494360001059249,
+      "cpu": 0.09375,
+      "cpu_core_pct": 268.9135892918434,
+      "cpu_machine_pct": 8.403549665370106,
+      "peak_ws": 15511552,
+      "max_process_peak_ws": 15511552,
+      "peak_commit": 10911744,
+      "memory": 15511552,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "mandelbrot.exe"
+      ]
+    },
+    "execution_samples": [
+      {
+        "code": 0,
+        "wall": 0.03494360001059249,
+        "cpu": 0.140625,
+        "cpu_core_pct": 402.4342081450457,
+        "cpu_machine_pct": 12.576069004532679,
+        "peak_ws": 15446016,
+        "max_process_peak_ws": 15454208,
+        "peak_commit": 10854400,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "mandelbrot.exe"
+        ],
+        "out": "481032205\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.03486249997513369,
+        "cpu": 0.09375,
+        "cpu_core_pct": 268.9135892918434,
+        "cpu_machine_pct": 8.403549665370106,
+        "peak_ws": 15523840,
+        "max_process_peak_ws": 15523840,
+        "peak_commit": 10928128,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "mandelbrot.exe"
+        ],
+        "out": "481032205\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.04177820001496002,
+        "cpu": 0.0625,
+        "cpu_core_pct": 149.5995518658532,
+        "cpu_machine_pct": 4.674985995807912,
+        "peak_ws": 15511552,
+        "max_process_peak_ws": 15511552,
+        "peak_commit": 10911744,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "mandelbrot.exe"
+        ],
+        "out": "481032205\n",
+        "err": ""
+      }
+    ],
+    "loaded_dlls": {
+      "ntdll.dll": "C:\\Windows\\System32\\ntdll.dll",
+      "kernelbase.dll": "C:\\Windows\\System32\\KernelBase.dll",
+      "ucrtbase.dll": "C:\\Windows\\System32\\ucrtbase.dll",
+      "rpcrt4.dll": "C:\\Windows\\System32\\rpcrt4.dll",
+      "kernel32.dll": "C:\\Windows\\System32\\kernel32.dll",
+      "ws2_32.dll": "C:\\Windows\\System32\\ws2_32.dll",
+      "nvrtc64_130_0.dll": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.3\\bin\\x64\\nvrtc64_130_0.dll",
+      "win32u.dll": "C:\\Windows\\System32\\win32u.dll",
+      "msvcp_win.dll": "C:\\Windows\\System32\\msvcp_win.dll",
+      "gdi32full.dll": "C:\\Windows\\System32\\gdi32full.dll",
+      "user32.dll": "C:\\Windows\\System32\\user32.dll",
+      "gdi32.dll": "C:\\Windows\\System32\\gdi32.dll",
+      "advapi32.dll": "C:\\Windows\\System32\\advapi32.dll",
+      "msvcrt.dll": "C:\\Windows\\System32\\msvcrt.dll",
+      "ole32.dll": "C:\\Windows\\System32\\ole32.dll",
+      "combase.dll": "C:\\Windows\\System32\\combase.dll",
+      "sechost.dll": "C:\\Windows\\System32\\sechost.dll",
+      "shell32.dll": "C:\\Windows\\System32\\shell32.dll",
+      "imm32.dll": "C:\\Windows\\System32\\imm32.dll",
+      "mswsock.dll": "C:\\Windows\\System32\\mswsock.dll",
+      "kernel.appcore.dll": "C:\\Windows\\System32\\kernel.appcore.dll"
+    },
+    "match": true,
+    "asset_check_exit": 0,
+    "saved_artifacts": {
+      "mandelbrot.bc": 124724,
+      "mandelbrot.c": 146321,
+      "mandelbrot.i": 1757962,
+      "mandelbrot.o": 56708,
+      "mandelbrot.s": 313131
+    },
+    "saved_artifacts_exit": 0
+  },
+  {
+    "program": "mandelbrot",
+    "config": "gcc-O3",
+    "command": [
+      "C:\\msys64\\ucrt64\\bin\\gcc.exe",
+      "-std=c11",
+      "-O3",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\mandelbrot-gcc-O3\\mandelbrot.c",
+      "-Wl,--stack,268435456",
+      "-lws2_32",
+      "-luser32",
+      "-lgdi32",
+      "-lwinmm",
+      "-lbcrypt",
+      "-o",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\mandelbrot-gcc-O3\\mandelbrot.exe"
+    ],
+    "compile": {
+      "wall": 2.319349850033177,
+      "cpu": 2.0703125,
+      "cpu_core_pct": 89.25449966211563,
+      "cpu_machine_pct": 2.7892031144411136,
+      "peak_ws": 295342080.0,
+      "max_process_peak_ws": 289286144.0,
+      "peak_commit": 276779008.0,
+      "memory": 295342080.0,
+      "processes": 5,
+      "observed": 5,
+      "process_names": [
+        "as.exe",
+        "cc1.exe",
+        "collect2.exe",
+        "gcc.exe",
+        "ld.exe"
+      ]
+    },
+    "compile_samples": [
+      {
+        "code": 0,
+        "wall": 2.313964000029955,
+        "cpu": 1.984375,
+        "cpu_core_pct": 85.7565199793217,
+        "cpu_machine_pct": 2.679891249353803,
+        "peak_ws": 295378944,
+        "max_process_peak_ws": 289304576,
+        "peak_commit": 276807680,
+        "processes": 5,
+        "observed": 5,
+        "process_names": [
+          "gcc.exe",
+          "cc1.exe",
+          "as.exe",
+          "collect2.exe",
+          "ld.exe"
+        ],
+        "out": "",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 2.324735700036399,
+        "cpu": 2.15625,
+        "cpu_core_pct": 92.75247934490957,
+        "cpu_machine_pct": 2.898514979528424,
+        "peak_ws": 295305216,
+        "max_process_peak_ws": 289267712,
+        "peak_commit": 276750336,
+        "processes": 5,
+        "observed": 5,
+        "process_names": [
+          "gcc.exe",
+          "cc1.exe",
+          "as.exe",
+          "collect2.exe",
+          "ld.exe"
+        ],
+        "out": "",
+        "err": ""
+      }
+    ],
+    "assets": {
+      "mandelbrot.c": 146321,
+      "tmp\\cceVS4Cp.s": 164488,
+      "tmp\\cccmFt5G.o": 48544,
+      "tmp\\ccIIGNw8.res": 0,
+      "tmp\\cc48PHCQ.cdtor.c": 0,
+      "tmp\\ccqoddTw.cdtor.o": 0
+    },
+    "generated_c": 146321,
+    "intermediate_bytes": 213032,
+    "build_assets": 359353,
+    "deps": {
+      "imports": [
+        "KERNEL32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-private-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "libwinpthread-1.dll",
+        "WS2_32.dll"
+      ],
+      "delay": [],
+      "stack": 268435456,
+      "runtime_dlls": {
+        "ucrtbase.dll": {
+          "path": "C:\\WINDOWS\\System32\\ucrtbase.dll",
+          "size": 1399664,
+          "category": "ucrt"
+        },
+        "libwinpthread-1.dll": {
+          "path": "C:\\msys64\\ucrt64\\bin\\libwinpthread-1.dll",
+          "size": 63678,
+          "category": "redistributable"
+        }
+      },
+      "system_dlls": [
+        "KERNEL32.dll",
+        "WS2_32.dll"
+      ],
+      "binary": 194450,
+      "with_redistributable": 258128,
+      "with_all_runtimes": 1657792
+    },
+    "retained": {
+      "mandelbrot.c": 146321
+    },
+    "output": "481032205",
+    "status": "ok",
+    "execution": {
+      "wall": 0.03599299996858463,
+      "cpu": 0.046875,
+      "cpu_core_pct": 112.5779940515086,
+      "cpu_machine_pct": 3.5180623141096437,
+      "peak_ws": 15630336,
+      "max_process_peak_ws": 15634432,
+      "peak_commit": 10899456,
+      "memory": 15634432,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "mandelbrot.exe"
+      ]
+    },
+    "execution_samples": [
+      {
+        "code": 0,
+        "wall": 0.04163779999362305,
+        "cpu": 0.046875,
+        "cpu_core_pct": 112.5779940515086,
+        "cpu_machine_pct": 3.5180623141096437,
+        "peak_ws": 15646720,
+        "max_process_peak_ws": 15646720,
+        "peak_commit": 10903552,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "mandelbrot.exe"
+        ],
+        "out": "481032205\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.03599299996858463,
+        "cpu": 0.125,
+        "cpu_core_pct": 347.2897510879959,
+        "cpu_machine_pct": 10.852804721499872,
+        "peak_ws": 15101952,
+        "max_process_peak_ws": 15572992,
+        "peak_commit": 10825728,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "mandelbrot.exe"
+        ],
+        "out": "481032205\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.03391450003255159,
+        "cpu": 0.015625,
+        "cpu_core_pct": 46.07173918236423,
+        "cpu_machine_pct": 1.4397418494488823,
+        "peak_ws": 15630336,
+        "max_process_peak_ws": 15634432,
+        "peak_commit": 10899456,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "mandelbrot.exe"
+        ],
+        "out": "481032205\n",
+        "err": ""
+      }
+    ],
+    "loaded_dlls": {
+      "ntdll.dll": "C:\\Windows\\System32\\ntdll.dll",
+      "kernelbase.dll": "C:\\Windows\\System32\\KernelBase.dll",
+      "ucrtbase.dll": "C:\\Windows\\System32\\ucrtbase.dll",
+      "rpcrt4.dll": "C:\\Windows\\System32\\rpcrt4.dll",
+      "kernel32.dll": "C:\\Windows\\System32\\kernel32.dll",
+      "ws2_32.dll": "C:\\Windows\\System32\\ws2_32.dll",
+      "nvrtc64_130_0.dll": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.3\\bin\\x64\\nvrtc64_130_0.dll",
+      "libwinpthread-1.dll": "C:\\msys64\\ucrt64\\bin\\libwinpthread-1.dll",
+      "cryptbase.dll": "C:\\Windows\\System32\\cryptbase.dll",
+      "win32u.dll": "C:\\Windows\\System32\\win32u.dll",
+      "bcryptprimitives.dll": "C:\\Windows\\System32\\bcryptprimitives.dll",
+      "msvcp_win.dll": "C:\\Windows\\System32\\msvcp_win.dll",
+      "gdi32full.dll": "C:\\Windows\\System32\\gdi32full.dll",
+      "user32.dll": "C:\\Windows\\System32\\user32.dll",
+      "gdi32.dll": "C:\\Windows\\System32\\gdi32.dll",
+      "advapi32.dll": "C:\\Windows\\System32\\advapi32.dll",
+      "msvcrt.dll": "C:\\Windows\\System32\\msvcrt.dll",
+      "ole32.dll": "C:\\Windows\\System32\\ole32.dll",
+      "combase.dll": "C:\\Windows\\System32\\combase.dll",
+      "sechost.dll": "C:\\Windows\\System32\\sechost.dll",
+      "shell32.dll": "C:\\Windows\\System32\\shell32.dll",
+      "imm32.dll": "C:\\Windows\\System32\\imm32.dll",
+      "mswsock.dll": "C:\\Windows\\System32\\mswsock.dll",
+      "kernel.appcore.dll": "C:\\Windows\\System32\\kernel.appcore.dll"
+    },
+    "match": true,
+    "asset_check_exit": 0,
+    "saved_artifacts": {
+      "mandelbrot.c": 146321,
+      "mandelbrot.i": 3769867,
+      "mandelbrot.o": 48544,
+      "mandelbrot.s": 164488
+    },
+    "saved_artifacts_exit": 0
+  },
+  {
+    "program": "mandelbrot",
+    "config": "msvc-O2",
+    "command": [
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe",
+      "/nologo",
+      "/std:c11",
+      "/experimental:c11atomics",
+      "/O2",
+      "/TC",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\mandelbrot-msvc-O2\\mandelbrot.c",
+      "/FoC:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\mandelbrot-msvc-O2\\mandelbrot.obj",
+      "/FeC:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\mandelbrot-msvc-O2\\mandelbrot.exe",
+      "/fp:precise",
+      "/wd4068",
+      "/link",
+      "/STACK:268435456",
+      "ws2_32.lib",
+      "user32.lib",
+      "gdi32.lib",
+      "winmm.lib",
+      "bcrypt.lib"
+    ],
+    "compile": {
+      "wall": 0.8849411999981385,
+      "cpu": 1.1640625,
+      "cpu_core_pct": 131.59169924597862,
+      "cpu_machine_pct": 4.112240601436832,
+      "peak_ws": 91662336.0,
+      "max_process_peak_ws": 62892032.0,
+      "peak_commit": 93407232.0,
+      "memory": 91662336.0,
+      "processes": 2,
+      "observed": 2,
+      "process_names": [
+        "cl.exe",
+        "link.exe"
+      ]
+    },
+    "compile_samples": [
+      {
+        "code": 0,
+        "wall": 0.8643889999948442,
+        "cpu": 1.15625,
+        "cpu_core_pct": 133.76500626533849,
+        "cpu_machine_pct": 4.180156445791828,
+        "peak_ws": 91811840,
+        "max_process_peak_ws": 63045632,
+        "peak_commit": 97017856,
+        "processes": 2,
+        "observed": 2,
+        "process_names": [
+          "cl.exe",
+          "link.exe"
+        ],
+        "out": "mandelbrot.c\r\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.9054934000014327,
+        "cpu": 1.171875,
+        "cpu_core_pct": 129.41839222661875,
+        "cpu_machine_pct": 4.044324757081836,
+        "peak_ws": 91512832,
+        "max_process_peak_ws": 62738432,
+        "peak_commit": 89796608,
+        "processes": 2,
+        "observed": 2,
+        "process_names": [
+          "cl.exe",
+          "link.exe"
+        ],
+        "out": "mandelbrot.c\r\n",
+        "err": ""
+      }
+    ],
+    "assets": {
+      "mandelbrot.c": 152604,
+      "mandelbrot.obj": 138700,
+      "tmp\\_CL_8cf61767619a39ad8266b03a85210231lk": 570,
+      "tmp\\lnk{5F76F743-F635-4EDD-AAD3-E77E42CB69C7}.tmp": 1048576
+    },
+    "generated_c": 152604,
+    "intermediate_bytes": 1187846,
+    "build_assets": 1340450,
+    "deps": {
+      "imports": [
+        "WS2_32.dll",
+        "KERNEL32.dll"
+      ],
+      "delay": [],
+      "stack": 268435456,
+      "runtime_dlls": {},
+      "system_dlls": [
+        "WS2_32.dll",
+        "KERNEL32.dll"
+      ],
+      "binary": 204288,
+      "with_redistributable": 204288,
+      "with_all_runtimes": 204288
+    },
+    "retained": {
+      "mandelbrot.c": 152604,
+      "mandelbrot.obj": 138700
+    },
+    "output": "481032205",
+    "status": "ok",
+    "execution": {
+      "wall": 0.03340590000152588,
+      "cpu": 0.125,
+      "cpu_core_pct": 401.947354396995,
+      "cpu_machine_pct": 12.560854824906095,
+      "peak_ws": 15527936,
+      "max_process_peak_ws": 15532032,
+      "peak_commit": 10928128,
+      "memory": 15532032,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "mandelbrot.exe"
+      ]
+    },
+    "execution_samples": [
+      {
+        "code": 0,
+        "wall": 0.031098600011318922,
+        "cpu": 0.125,
+        "cpu_core_pct": 401.947354396995,
+        "cpu_machine_pct": 12.560854824906095,
+        "peak_ws": 15536128,
+        "max_process_peak_ws": 15536128,
+        "peak_commit": 10924032,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "mandelbrot.exe"
+        ],
+        "out": "481032205\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.03625289996853098,
+        "cpu": 0.109375,
+        "cpu_core_pct": 301.7000021927681,
+        "cpu_machine_pct": 9.428125068524004,
+        "peak_ws": 15527936,
+        "max_process_peak_ws": 15527936,
+        "peak_commit": 10928128,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "mandelbrot.exe"
+        ],
+        "out": "481032205\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.03340590000152588,
+        "cpu": 0.140625,
+        "cpu_core_pct": 420.9585731669456,
+        "cpu_machine_pct": 13.15495541146705,
+        "peak_ws": 15527936,
+        "max_process_peak_ws": 15532032,
+        "peak_commit": 10940416,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "mandelbrot.exe"
+        ],
+        "out": "481032205\n",
+        "err": ""
+      }
+    ],
+    "loaded_dlls": {
+      "ntdll.dll": "C:\\Windows\\System32\\ntdll.dll",
+      "kernelbase.dll": "C:\\Windows\\System32\\KernelBase.dll",
+      "ucrtbase.dll": "C:\\Windows\\System32\\ucrtbase.dll",
+      "rpcrt4.dll": "C:\\Windows\\System32\\rpcrt4.dll",
+      "kernel32.dll": "C:\\Windows\\System32\\kernel32.dll",
+      "ws2_32.dll": "C:\\Windows\\System32\\ws2_32.dll",
+      "nvrtc64_130_0.dll": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.3\\bin\\x64\\nvrtc64_130_0.dll",
+      "win32u.dll": "C:\\Windows\\System32\\win32u.dll",
+      "msvcp_win.dll": "C:\\Windows\\System32\\msvcp_win.dll",
+      "gdi32full.dll": "C:\\Windows\\System32\\gdi32full.dll",
+      "user32.dll": "C:\\Windows\\System32\\user32.dll",
+      "gdi32.dll": "C:\\Windows\\System32\\gdi32.dll",
+      "advapi32.dll": "C:\\Windows\\System32\\advapi32.dll",
+      "msvcrt.dll": "C:\\Windows\\System32\\msvcrt.dll",
+      "ole32.dll": "C:\\Windows\\System32\\ole32.dll",
+      "combase.dll": "C:\\Windows\\System32\\combase.dll",
+      "sechost.dll": "C:\\Windows\\System32\\sechost.dll",
+      "shell32.dll": "C:\\Windows\\System32\\shell32.dll",
+      "imm32.dll": "C:\\Windows\\System32\\imm32.dll",
+      "mswsock.dll": "C:\\Windows\\System32\\mswsock.dll"
+    },
+    "match": true,
+    "asset_check_exit": 0,
+    "saved_artifacts": {
+      "mandelbrot.c": 152604,
+      "mandelbrot.obj": 138704
+    },
+    "saved_artifacts_exit": 0
+  },
+  {
+    "program": "mandelbrot",
+    "config": "ftlc-O3",
+    "command": [
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\ftlc.exe",
+      "-std=c11",
+      "-O3",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\mandelbrot-ftlc-O3\\mandelbrot.c",
+      "--cache=off",
+      "-o",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\mandelbrot-ftlc-O3\\mandelbrot.exe"
+    ],
+    "compile": {
+      "wall": 0.06481750000966713,
+      "cpu": 0.1953125,
+      "cpu_core_pct": 298.28278327680005,
+      "cpu_machine_pct": 9.321336977400001,
+      "peak_ws": 54112256.0,
+      "max_process_peak_ws": 54272000.0,
+      "peak_commit": 381425664.0,
+      "memory": 54272000.0,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "ftlc.exe"
+      ]
+    },
+    "compile_samples": [
+      {
+        "code": 0,
+        "wall": 0.07136520004132763,
+        "cpu": 0.234375,
+        "cpu_core_pct": 328.41637081416894,
+        "cpu_machine_pct": 10.26301158794278,
+        "peak_ws": 54255616,
+        "max_process_peak_ws": 54476800,
+        "peak_commit": 381427712,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "ftlc.exe"
+        ],
+        "out": "",
+        "err": "C:/Users/Lyam/AppData/Local/Temp/bend-compiler-bench/measured/mandelbrot-ftlc-O3/mandelbrot.c:2512:8: warning: unused variable 'step' [-Wunused-variable]\n 2512 \u2502   u32  step = 0;\n      \u2502        ^^^^\n\nC:/Users/Lyam/AppData/Local/Temp/bend-compiler-bench/measured/mandelbrot-ftlc-O3/mandelbrot.c:2979:3: warning: unused variable 'wpoll' [-Wunused-variable]\n 2979 \u2502   WL_SPIN\n      \u2502   ^^^^^^^\n\nC:/Users/Lyam/AppData/Local/Temp/bend-compiler-bench/measured/mandelbrot-ftlc-O3/mandelbrot.c:3170:3: warning: unused variable 'wpoll' [-Wunused-variable]\n 3170 \u2502   WL_SPIN\n      \u2502   ^^^^^^^\n\n3 warnings\n"
+      },
+      {
+        "code": 0,
+        "wall": 0.05826979997800663,
+        "cpu": 0.15625,
+        "cpu_core_pct": 268.14919573943115,
+        "cpu_machine_pct": 8.379662366857223,
+        "peak_ws": 53968896,
+        "max_process_peak_ws": 54067200,
+        "peak_commit": 381423616,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "ftlc.exe"
+        ],
+        "out": "",
+        "err": "C:/Users/Lyam/AppData/Local/Temp/bend-compiler-bench/measured/mandelbrot-ftlc-O3/mandelbrot.c:2512:8: warning: unused variable 'step' [-Wunused-variable]\n 2512 \u2502   u32  step = 0;\n      \u2502        ^^^^\n\nC:/Users/Lyam/AppData/Local/Temp/bend-compiler-bench/measured/mandelbrot-ftlc-O3/mandelbrot.c:2979:3: warning: unused variable 'wpoll' [-Wunused-variable]\n 2979 \u2502   WL_SPIN\n      \u2502   ^^^^^^^\n\nC:/Users/Lyam/AppData/Local/Temp/bend-compiler-bench/measured/mandelbrot-ftlc-O3/mandelbrot.c:3170:3: warning: unused variable 'wpoll' [-Wunused-variable]\n 3170 \u2502   WL_SPIN\n      \u2502   ^^^^^^^\n\n3 warnings\n"
+      }
+    ],
+    "assets": {
+      "mandelbrot.c": 146321,
+      ".ftlc-out.1452.0": 179200
+    },
+    "generated_c": 146321,
+    "intermediate_bytes": 179200,
+    "build_assets": 325521,
+    "deps": {
+      "imports": [
+        "KERNEL32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "ADVAPI32.dll"
+      ],
+      "delay": [],
+      "stack": 8388608,
+      "runtime_dlls": {},
+      "system_dlls": [
+        "KERNEL32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "ADVAPI32.dll"
+      ],
+      "binary": 179200,
+      "with_redistributable": 179200,
+      "with_all_runtimes": 179200
+    },
+    "retained": {
+      "mandelbrot.c": 146321
+    },
+    "output": "481032205",
+    "status": "ok",
+    "execution": {
+      "wall": 0.034723399963695556,
+      "cpu": 0.21875,
+      "cpu_core_pct": 611.3374797674119,
+      "cpu_machine_pct": 19.10429624273162,
+      "peak_ws": 21045248,
+      "max_process_peak_ws": 21053440,
+      "peak_commit": 40742912,
+      "memory": 21053440,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "mandelbrot.exe"
+      ]
+    },
+    "execution_samples": [
+      {
+        "code": 0,
+        "wall": 0.03578220005147159,
+        "cpu": 0.21875,
+        "cpu_core_pct": 611.3374797674119,
+        "cpu_machine_pct": 19.10429624273162,
+        "peak_ws": 20926464,
+        "max_process_peak_ws": 21053440,
+        "peak_commit": 40620032,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "mandelbrot.exe"
+        ],
+        "out": "481032205\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.034723399963695556,
+        "cpu": 0.109375,
+        "cpu_core_pct": 314.9893158917477,
+        "cpu_machine_pct": 9.843416121617116,
+        "peak_ws": 21045248,
+        "max_process_peak_ws": 21045248,
+        "peak_commit": 40742912,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "mandelbrot.exe"
+        ],
+        "out": "481032205\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.034485000011045486,
+        "cpu": 0.25,
+        "cpu_core_pct": 724.9528778307248,
+        "cpu_machine_pct": 22.65477743221015,
+        "peak_ws": 21065728,
+        "max_process_peak_ws": 21065728,
+        "peak_commit": 40771584,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "mandelbrot.exe"
+        ],
+        "out": "481032205\n",
+        "err": ""
+      }
+    ],
+    "loaded_dlls": {
+      "ntdll.dll": "C:\\Windows\\System32\\ntdll.dll",
+      "kernelbase.dll": "C:\\Windows\\System32\\KernelBase.dll",
+      "rpcrt4.dll": "C:\\Windows\\System32\\rpcrt4.dll",
+      "advapi32.dll": "C:\\Windows\\System32\\advapi32.dll",
+      "kernel32.dll": "C:\\Windows\\System32\\kernel32.dll",
+      "msvcrt.dll": "C:\\Windows\\System32\\msvcrt.dll",
+      "sechost.dll": "C:\\Windows\\System32\\sechost.dll",
+      "cryptbase.dll": "C:\\Windows\\System32\\cryptbase.dll"
+    },
+    "match": true,
+    "asset_check_exit": 0,
+    "saved_artifacts": {
+      "mandelbrot.c": 146321,
+      "mandelbrot.o": 159304
+    },
+    "saved_artifacts_exit": 0
+  },
+  {
+    "program": "mandelbrot",
+    "config": "clang-O0",
+    "command": [
+      "C:\\tools\\llvm\\bin\\clang.EXE",
+      "-std=c11",
+      "-O0",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\mandelbrot-clang-O0\\mandelbrot.c",
+      "-Wl,/STACK:268435456",
+      "-o",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\mandelbrot-clang-O0\\mandelbrot.exe"
+    ],
+    "compile": {
+      "wall": 0.8994245999783743,
+      "cpu": 0.78125,
+      "cpu_core_pct": 86.72203072596196,
+      "cpu_machine_pct": 2.710063460186311,
+      "peak_ws": 89862144.0,
+      "max_process_peak_ws": 76883968.0,
+      "peak_commit": 166567936.0,
+      "memory": 89862144.0,
+      "processes": 3,
+      "observed": 3,
+      "process_names": [
+        "clang.exe",
+        "lld-link.exe"
+      ]
+    },
+    "compile_samples": [
+      {
+        "code": 0,
+        "wall": 0.9366124999942258,
+        "cpu": 0.84375,
+        "cpu_core_pct": 90.08528073298207,
+        "cpu_machine_pct": 2.8151650229056897,
+        "peak_ws": 89513984,
+        "max_process_peak_ws": 76910592,
+        "peak_commit": 169119744,
+        "processes": 3,
+        "observed": 3,
+        "process_names": [
+          "clang.exe",
+          "clang.exe",
+          "lld-link.exe"
+        ],
+        "out": "",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.8622366999625228,
+        "cpu": 0.71875,
+        "cpu_core_pct": 83.35878071894186,
+        "cpu_machine_pct": 2.604961897466933,
+        "peak_ws": 90210304,
+        "max_process_peak_ws": 76857344,
+        "peak_commit": 164016128,
+        "processes": 3,
+        "observed": 3,
+        "process_names": [
+          "clang.exe",
+          "clang.exe",
+          "lld-link.exe"
+        ],
+        "out": "",
+        "err": ""
+      }
+    ],
+    "assets": {
+      "mandelbrot.c": 146321,
+      "tmp\\mandelbrot-3b3cff.o": 99681,
+      "tmp\\mandelbrot-3b3cff-7baa5e5c.o.tmp": 0,
+      "mandelbrot.exe.tmp7b56762": 0,
+      "mandelbrot.exe.tmp870af91": 236544
+    },
+    "generated_c": 146321,
+    "intermediate_bytes": 336225,
+    "build_assets": 482546,
+    "deps": {
+      "imports": [
+        "WS2_32.dll",
+        "KERNEL32.dll"
+      ],
+      "delay": [],
+      "stack": 268435456,
+      "runtime_dlls": {},
+      "system_dlls": [
+        "WS2_32.dll",
+        "KERNEL32.dll"
+      ],
+      "binary": 236544,
+      "with_redistributable": 236544,
+      "with_all_runtimes": 236544
+    },
+    "retained": {
+      "mandelbrot.c": 146321
+    },
+    "output": "481032205",
+    "status": "ok",
+    "execution": {
+      "wall": 0.17779210000298917,
+      "cpu": 1.140625,
+      "cpu_core_pct": 641.5498776271966,
+      "cpu_machine_pct": 20.048433675849893,
+      "peak_ws": 15544320,
+      "max_process_peak_ws": 15544320,
+      "peak_commit": 10924032,
+      "memory": 15544320,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "mandelbrot.exe"
+      ]
+    },
+    "execution_samples": [
+      {
+        "code": 0,
+        "wall": 0.17347999999765307,
+        "cpu": 1.109375,
+        "cpu_core_pct": 639.4829375230621,
+        "cpu_machine_pct": 19.98384179759569,
+        "peak_ws": 15544320,
+        "max_process_peak_ws": 15544320,
+        "peak_commit": 10924032,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "mandelbrot.exe"
+        ],
+        "out": "481032205\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.17779210000298917,
+        "cpu": 1.140625,
+        "cpu_core_pct": 641.5498776271966,
+        "cpu_machine_pct": 20.048433675849893,
+        "peak_ws": 15540224,
+        "max_process_peak_ws": 15540224,
+        "peak_commit": 10915840,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "mandelbrot.exe"
+        ],
+        "out": "481032205\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.1792577999876812,
+        "cpu": 1.234375,
+        "cpu_core_pct": 688.6032295860083,
+        "cpu_machine_pct": 21.51885092456276,
+        "peak_ws": 15642624,
+        "max_process_peak_ws": 15642624,
+        "peak_commit": 11001856,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "mandelbrot.exe"
+        ],
+        "out": "481032205\n",
+        "err": ""
+      }
+    ],
+    "match": true,
+    "asset_check_exit": 0,
+    "saved_artifacts": {
+      "mandelbrot.bc": 100284,
+      "mandelbrot.c": 146321,
+      "mandelbrot.i": 1757962,
+      "mandelbrot.o": 99681,
+      "mandelbrot.s": 494901
+    },
+    "saved_artifacts_exit": 0
+  },
+  {
+    "program": "mandelbrot",
+    "config": "gcc-O0",
+    "command": [
+      "C:\\msys64\\ucrt64\\bin\\gcc.exe",
+      "-std=c11",
+      "-O0",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\mandelbrot-gcc-O0\\mandelbrot.c",
+      "-Wl,--stack,268435456",
+      "-lws2_32",
+      "-luser32",
+      "-lgdi32",
+      "-lwinmm",
+      "-lbcrypt",
+      "-o",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\mandelbrot-gcc-O0\\mandelbrot.exe"
+    ],
+    "compile": {
+      "wall": 1.3129697499971371,
+      "cpu": 1.2265625,
+      "cpu_core_pct": 93.33865256942954,
+      "cpu_machine_pct": 2.916832892794673,
+      "peak_ws": 268875776.0,
+      "max_process_peak_ws": 263020544.0,
+      "peak_commit": 253251584.0,
+      "memory": 268875776.0,
+      "processes": 5,
+      "observed": 5,
+      "process_names": [
+        "as.exe",
+        "cc1.exe",
+        "collect2.exe",
+        "gcc.exe",
+        "ld.exe"
+      ]
+    },
+    "compile_samples": [
+      {
+        "code": 0,
+        "wall": 1.2201326999929734,
+        "cpu": 1.125,
+        "cpu_core_pct": 92.20308577964337,
+        "cpu_machine_pct": 2.8813464306138554,
+        "peak_ws": 268931072,
+        "max_process_peak_ws": 263008256,
+        "peak_commit": 253227008,
+        "processes": 5,
+        "observed": 5,
+        "process_names": [
+          "gcc.exe",
+          "cc1.exe",
+          "as.exe",
+          "collect2.exe",
+          "ld.exe"
+        ],
+        "out": "",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 1.4058068000013009,
+        "cpu": 1.328125,
+        "cpu_core_pct": 94.47421935921572,
+        "cpu_machine_pct": 2.9523193549754914,
+        "peak_ws": 268820480,
+        "max_process_peak_ws": 263032832,
+        "peak_commit": 253276160,
+        "processes": 5,
+        "observed": 5,
+        "process_names": [
+          "gcc.exe",
+          "cc1.exe",
+          "as.exe",
+          "collect2.exe",
+          "ld.exe"
+        ],
+        "out": "",
+        "err": ""
+      }
+    ],
+    "assets": {
+      "mandelbrot.c": 146321,
+      "tmp\\ccWZbkxP.s": 356601,
+      "tmp\\cctHTJpo.o": 98683,
+      "tmp\\cc0oXWz4.res": 0,
+      "tmp\\ccDDeRCV.cdtor.c": 0,
+      "tmp\\ccY8hc3G.cdtor.o": 0
+    },
+    "generated_c": 146321,
+    "intermediate_bytes": 455284,
+    "build_assets": 601605,
+    "deps": {
+      "imports": [
+        "bcrypt.dll",
+        "KERNEL32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-private-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "libwinpthread-1.dll",
+        "WS2_32.dll"
+      ],
+      "delay": [],
+      "stack": 268435456,
+      "runtime_dlls": {
+        "ucrtbase.dll": {
+          "path": "C:\\WINDOWS\\System32\\ucrtbase.dll",
+          "size": 1399664,
+          "category": "ucrt"
+        },
+        "libwinpthread-1.dll": {
+          "path": "C:\\msys64\\ucrt64\\bin\\libwinpthread-1.dll",
+          "size": 63678,
+          "category": "redistributable"
+        }
+      },
+      "system_dlls": [
+        "bcrypt.dll",
+        "KERNEL32.dll",
+        "WS2_32.dll"
+      ],
+      "binary": 253705,
+      "with_redistributable": 317383,
+      "with_all_runtimes": 1717047
+    },
+    "retained": {
+      "mandelbrot.c": 146321
+    },
+    "output": "481032205",
+    "status": "ok",
+    "execution": {
+      "wall": 0.19947200000751764,
+      "cpu": 1.375,
+      "cpu_core_pct": 688.4707436865053,
+      "cpu_machine_pct": 21.51471074020329,
+      "peak_ws": 15781888,
+      "max_process_peak_ws": 15781888,
+      "peak_commit": 10948608,
+      "memory": 15781888,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "mandelbrot.exe"
+      ]
+    },
+    "execution_samples": [
+      {
+        "code": 0,
+        "wall": 0.19947200000751764,
+        "cpu": 1.390625,
+        "cpu_core_pct": 697.1529838511624,
+        "cpu_machine_pct": 21.786030745348825,
+        "peak_ws": 15765504,
+        "max_process_peak_ws": 15773696,
+        "peak_commit": 10948608,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "mandelbrot.exe"
+        ],
+        "out": "481032205\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.19971800001803786,
+        "cpu": 1.375,
+        "cpu_core_pct": 688.4707436865053,
+        "cpu_machine_pct": 21.51471074020329,
+        "peak_ws": 15781888,
+        "max_process_peak_ws": 15781888,
+        "peak_commit": 10956800,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "mandelbrot.exe"
+        ],
+        "out": "481032205\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.19891489995643497,
+        "cpu": 1.34375,
+        "cpu_core_pct": 675.5401431940489,
+        "cpu_machine_pct": 21.11062947481403,
+        "peak_ws": 15790080,
+        "max_process_peak_ws": 15790080,
+        "peak_commit": 10948608,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "mandelbrot.exe"
+        ],
+        "out": "481032205\n",
+        "err": ""
+      }
+    ],
+    "match": true,
+    "asset_check_exit": 0,
+    "saved_artifacts": {
+      "mandelbrot.c": 146321,
+      "mandelbrot.i": 3235327,
+      "mandelbrot.o": 98843,
+      "mandelbrot.s": 357987
+    },
+    "saved_artifacts_exit": 0
+  },
+  {
+    "program": "mandelbrot",
+    "config": "msvc-Od",
+    "command": [
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe",
+      "/nologo",
+      "/std:c11",
+      "/experimental:c11atomics",
+      "/Od",
+      "/TC",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\mandelbrot-msvc-Od\\mandelbrot.c",
+      "/FoC:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\mandelbrot-msvc-Od\\mandelbrot.obj",
+      "/FeC:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\mandelbrot-msvc-Od\\mandelbrot.exe",
+      "/fp:precise",
+      "/wd4068",
+      "/link",
+      "/STACK:268435456",
+      "ws2_32.lib",
+      "user32.lib",
+      "gdi32.lib",
+      "winmm.lib",
+      "bcrypt.lib"
+    ],
+    "compile": {
+      "wall": 0.4366077000158839,
+      "cpu": 0.3671875,
+      "cpu_core_pct": 84.2572856560142,
+      "cpu_machine_pct": 2.633040176750444,
+      "peak_ws": 61155328.0,
+      "max_process_peak_ws": 35700736.0,
+      "peak_commit": 61106176.0,
+      "memory": 61155328.0,
+      "processes": 2,
+      "observed": 2,
+      "process_names": [
+        "cl.exe",
+        "link.exe"
+      ]
+    },
+    "compile_samples": [
+      {
+        "code": 0,
+        "wall": 0.44330970000009984,
+        "cpu": 0.328125,
+        "cpu_core_pct": 74.01710361851457,
+        "cpu_machine_pct": 2.3130344880785803,
+        "peak_ws": 60977152,
+        "max_process_peak_ws": 35708928,
+        "peak_commit": 59019264,
+        "processes": 2,
+        "observed": 2,
+        "process_names": [
+          "cl.exe",
+          "link.exe"
+        ],
+        "out": "mandelbrot.c\r\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.42990570003166795,
+        "cpu": 0.40625,
+        "cpu_core_pct": 94.49746769351385,
+        "cpu_machine_pct": 2.953045865422308,
+        "peak_ws": 61333504,
+        "max_process_peak_ws": 35692544,
+        "peak_commit": 63193088,
+        "processes": 2,
+        "observed": 2,
+        "process_names": [
+          "cl.exe",
+          "link.exe"
+        ],
+        "out": "mandelbrot.c\r\n",
+        "err": ""
+      }
+    ],
+    "assets": {
+      "mandelbrot.c": 152604,
+      "mandelbrot.obj": 112586,
+      "tmp\\_CL_04b7d0c581afff10de5f78e66a317d87lk": 570,
+      "tmp\\lnk{A77F4C4F-A5C3-48E5-8CC0-4B125F46C7E7}.tmp": 1048576
+    },
+    "generated_c": 152604,
+    "intermediate_bytes": 1161732,
+    "build_assets": 1314336,
+    "deps": {
+      "imports": [
+        "WS2_32.dll",
+        "KERNEL32.dll"
+      ],
+      "delay": [],
+      "stack": 268435456,
+      "runtime_dlls": {},
+      "system_dlls": [
+        "WS2_32.dll",
+        "KERNEL32.dll"
+      ],
+      "binary": 238080,
+      "with_redistributable": 238080,
+      "with_all_runtimes": 238080
+    },
+    "retained": {
+      "mandelbrot.c": 152604,
+      "mandelbrot.obj": 112586
+    },
+    "output": "481032205",
+    "status": "ok",
+    "execution": {
+      "wall": 0.42175149999093264,
+      "cpu": 3.21875,
+      "cpu_core_pct": 769.5997172810241,
+      "cpu_machine_pct": 24.049991165032004,
+      "peak_ws": 15331328,
+      "max_process_peak_ws": 15618048,
+      "peak_commit": 10993664,
+      "memory": 15618048,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "mandelbrot.exe"
+      ]
+    },
+    "execution_samples": [
+      {
+        "code": 0,
+        "wall": 0.4225742000271566,
+        "cpu": 3.265625,
+        "cpu_core_pct": 772.7932750721969,
+        "cpu_machine_pct": 24.149789846006154,
+        "peak_ws": 15052800,
+        "max_process_peak_ws": 15544320,
+        "peak_commit": 10928128,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "mandelbrot.exe"
+        ],
+        "out": "481032205\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.42175149999093264,
+        "cpu": 3.1875,
+        "cpu_core_pct": 755.7768022327198,
+        "cpu_machine_pct": 23.618025069772493,
+        "peak_ws": 15622144,
+        "max_process_peak_ws": 15622144,
+        "peak_commit": 11001856,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "mandelbrot.exe"
+        ],
+        "out": "481032205\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.41823690000455827,
+        "cpu": 3.21875,
+        "cpu_core_pct": 769.5997172810241,
+        "cpu_machine_pct": 24.049991165032004,
+        "peak_ws": 15331328,
+        "max_process_peak_ws": 15618048,
+        "peak_commit": 10993664,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "mandelbrot.exe"
+        ],
+        "out": "481032205\n",
+        "err": ""
+      }
+    ],
+    "match": true,
+    "asset_check_exit": 0,
+    "saved_artifacts": {
+      "mandelbrot.c": 152604,
+      "mandelbrot.obj": 112590
+    },
+    "saved_artifacts_exit": 0
+  },
+  {
+    "program": "mandelbrot",
+    "config": "ftlc-O0",
+    "command": [
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\ftlc.exe",
+      "-std=c11",
+      "-O0",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\mandelbrot-ftlc-O0\\mandelbrot.c",
+      "--cache=off",
+      "-o",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\mandelbrot-ftlc-O0\\mandelbrot.exe"
+    ],
+    "compile": {
+      "wall": 0.03943289999733679,
+      "cpu": 0.0625,
+      "cpu_core_pct": 158.95529749847782,
+      "cpu_machine_pct": 4.967353046827432,
+      "peak_ws": 39127040.0,
+      "max_process_peak_ws": 39127040.0,
+      "peak_commit": 381427712.0,
+      "memory": 39127040.0,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "ftlc.exe"
+      ]
+    },
+    "compile_samples": [
+      {
+        "code": 0,
+        "wall": 0.03899630001978949,
+        "cpu": 0.078125,
+        "cpu_core_pct": 200.33951928863465,
+        "cpu_machine_pct": 6.260609977769833,
+        "peak_ws": 39174144,
+        "max_process_peak_ws": 39174144,
+        "peak_commit": 381423616,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "ftlc.exe"
+        ],
+        "out": "",
+        "err": "C:/Users/Lyam/AppData/Local/Temp/bend-compiler-bench/measured/mandelbrot-ftlc-O0/mandelbrot.c:2512:8: warning: unused variable 'step' [-Wunused-variable]\n 2512 \u2502   u32  step = 0;\n      \u2502        ^^^^\n\nC:/Users/Lyam/AppData/Local/Temp/bend-compiler-bench/measured/mandelbrot-ftlc-O0/mandelbrot.c:2979:3: warning: unused variable 'wpoll' [-Wunused-variable]\n 2979 \u2502   WL_SPIN\n      \u2502   ^^^^^^^\n\nC:/Users/Lyam/AppData/Local/Temp/bend-compiler-bench/measured/mandelbrot-ftlc-O0/mandelbrot.c:3170:3: warning: unused variable 'wpoll' [-Wunused-variable]\n 3170 \u2502   WL_SPIN\n      \u2502   ^^^^^^^\n\n3 warnings\n"
+      },
+      {
+        "code": 0,
+        "wall": 0.03986949997488409,
+        "cpu": 0.046875,
+        "cpu_core_pct": 117.571075708321,
+        "cpu_machine_pct": 3.6740961158850314,
+        "peak_ws": 39079936,
+        "max_process_peak_ws": 39079936,
+        "peak_commit": 381431808,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "ftlc.exe"
+        ],
+        "out": "",
+        "err": "C:/Users/Lyam/AppData/Local/Temp/bend-compiler-bench/measured/mandelbrot-ftlc-O0/mandelbrot.c:2512:8: warning: unused variable 'step' [-Wunused-variable]\n 2512 \u2502   u32  step = 0;\n      \u2502        ^^^^\n\nC:/Users/Lyam/AppData/Local/Temp/bend-compiler-bench/measured/mandelbrot-ftlc-O0/mandelbrot.c:2979:3: warning: unused variable 'wpoll' [-Wunused-variable]\n 2979 \u2502   WL_SPIN\n      \u2502   ^^^^^^^\n\nC:/Users/Lyam/AppData/Local/Temp/bend-compiler-bench/measured/mandelbrot-ftlc-O0/mandelbrot.c:3170:3: warning: unused variable 'wpoll' [-Wunused-variable]\n 3170 \u2502   WL_SPIN\n      \u2502   ^^^^^^^\n\n3 warnings\n"
+      }
+    ],
+    "assets": {
+      "mandelbrot.c": 146321
+    },
+    "generated_c": 146321,
+    "intermediate_bytes": 0,
+    "build_assets": 146321,
+    "deps": {
+      "imports": [
+        "KERNEL32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "ADVAPI32.dll"
+      ],
+      "delay": [],
+      "stack": 8388608,
+      "runtime_dlls": {},
+      "system_dlls": [
+        "KERNEL32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "ADVAPI32.dll"
+      ],
+      "binary": 228352,
+      "with_redistributable": 228352,
+      "with_all_runtimes": 228352
+    },
+    "retained": {
+      "mandelbrot.c": 146321
+    },
+    "output": "481032205",
+    "status": "ok",
+    "execution": {
+      "wall": 0.19653390004532412,
+      "cpu": 1.40625,
+      "cpu_core_pct": 716.9499458698465,
+      "cpu_machine_pct": 22.404685808432703,
+      "peak_ws": 43233280,
+      "max_process_peak_ws": 43331584,
+      "peak_commit": 63033344,
+      "memory": 43331584,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "mandelbrot.exe"
+      ]
+    },
+    "execution_samples": [
+      {
+        "code": 0,
+        "wall": 0.1961433999822475,
+        "cpu": 1.40625,
+        "cpu_core_pct": 716.9499458698465,
+        "cpu_machine_pct": 22.404685808432703,
+        "peak_ws": 43171840,
+        "max_process_peak_ws": 43376640,
+        "peak_commit": 63090688,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "mandelbrot.exe"
+        ],
+        "out": "481032205\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.19812360004289076,
+        "cpu": 1.34375,
+        "cpu_core_pct": 678.238230937202,
+        "cpu_machine_pct": 21.194944716787564,
+        "peak_ws": 43233280,
+        "max_process_peak_ws": 43233280,
+        "peak_commit": 62894080,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "mandelbrot.exe"
+        ],
+        "out": "481032205\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.19653390004532412,
+        "cpu": 1.46875,
+        "cpu_core_pct": 747.3265424750035,
+        "cpu_machine_pct": 23.35395445234386,
+        "peak_ws": 43331584,
+        "max_process_peak_ws": 43331584,
+        "peak_commit": 63033344,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "mandelbrot.exe"
+        ],
+        "out": "481032205\n",
+        "err": ""
+      }
+    ],
+    "match": true,
+    "asset_check_exit": 0,
+    "saved_artifacts": {
+      "mandelbrot.c": 146321,
+      "mandelbrot.o": 159304
+    },
+    "saved_artifacts_exit": 0
+  },
+  {
+    "program": "lexer",
+    "config": "clang-O3",
+    "command": [
+      "C:\\tools\\llvm\\bin\\clang.EXE",
+      "-std=c11",
+      "-O3",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\lexer-clang-O3\\lexer.c",
+      "-Wl,/STACK:268435456",
+      "-o",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\lexer-clang-O3\\lexer.exe"
+    ],
+    "compile": {
+      "wall": 1.2994793000107165,
+      "cpu": 1.2109375,
+      "cpu_core_pct": 93.35415640992335,
+      "cpu_machine_pct": 2.9173173878101046,
+      "peak_ws": 102801408.0,
+      "max_process_peak_ws": 89323520.0,
+      "peak_commit": 169197568.0,
+      "memory": 102801408.0,
+      "processes": 3,
+      "observed": 3,
+      "process_names": [
+        "clang.exe",
+        "lld-link.exe"
+      ]
+    },
+    "compile_samples": [
+      {
+        "code": 0,
+        "wall": 1.4172962000011466,
+        "cpu": 1.296875,
+        "cpu_core_pct": 91.50345566431002,
+        "cpu_machine_pct": 2.8594829895096883,
+        "peak_ws": 102928384,
+        "max_process_peak_ws": 89333760,
+        "peak_commit": 169037824,
+        "processes": 3,
+        "observed": 3,
+        "process_names": [
+          "clang.exe",
+          "clang.exe",
+          "lld-link.exe"
+        ],
+        "out": "",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 1.1816624000202864,
+        "cpu": 1.125,
+        "cpu_core_pct": 95.20485715553667,
+        "cpu_machine_pct": 2.975151786110521,
+        "peak_ws": 102674432,
+        "max_process_peak_ws": 89313280,
+        "peak_commit": 169357312,
+        "processes": 3,
+        "observed": 3,
+        "process_names": [
+          "clang.exe",
+          "clang.exe",
+          "lld-link.exe"
+        ],
+        "out": "",
+        "err": ""
+      }
+    ],
+    "assets": {
+      "lexer.c": 141452,
+      "tmp\\lexer-de04fe.o": 55243,
+      "tmp\\lexer-de04fe-fbf00d41.o.tmp": 55243,
+      "lexer.exe.tmpa4930ca": 0,
+      "lexer.exe.tmp30503c1": 203776
+    },
+    "generated_c": 141452,
+    "intermediate_bytes": 314262,
+    "build_assets": 455714,
+    "deps": {
+      "imports": [
+        "WS2_32.dll",
+        "KERNEL32.dll"
+      ],
+      "delay": [],
+      "stack": 268435456,
+      "runtime_dlls": {},
+      "system_dlls": [
+        "WS2_32.dll",
+        "KERNEL32.dll"
+      ],
+      "binary": 203776,
+      "with_redistributable": 203776,
+      "with_all_runtimes": 203776
+    },
+    "retained": {
+      "lexer.c": 141452
+    },
+    "output": "3724777359",
+    "status": "ok",
+    "execution": {
+      "wall": 0.037214300013147295,
+      "cpu": 0.125,
+      "cpu_core_pct": 335.8923853353126,
+      "cpu_machine_pct": 10.496637041728519,
+      "peak_ws": 15486976,
+      "max_process_peak_ws": 15495168,
+      "peak_commit": 10854400,
+      "memory": 15495168,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "lexer.exe"
+      ]
+    },
+    "execution_samples": [
+      {
+        "code": 0,
+        "wall": 0.0373187999939546,
+        "cpu": 0.09375,
+        "cpu_core_pct": 251.2138654382962,
+        "cpu_machine_pct": 7.850433294946757,
+        "peak_ws": 14761984,
+        "max_process_peak_ws": 15474688,
+        "peak_commit": 10813440,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "lexer.exe"
+        ],
+        "out": "3724777359\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.037214300013147295,
+        "cpu": 0.125,
+        "cpu_core_pct": 335.8923853353126,
+        "cpu_machine_pct": 10.496637041728519,
+        "peak_ws": 15486976,
+        "max_process_peak_ws": 15495168,
+        "peak_commit": 10862592,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "lexer.exe"
+        ],
+        "out": "3724777359\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.03423520002979785,
+        "cpu": 0.15625,
+        "cpu_core_pct": 456.40159795766385,
+        "cpu_machine_pct": 14.262549936176995,
+        "peak_ws": 15507456,
+        "max_process_peak_ws": 15507456,
+        "peak_commit": 10854400,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "lexer.exe"
+        ],
+        "out": "3724777359\n",
+        "err": ""
+      }
+    ],
+    "match": true,
+    "asset_check_exit": 0,
+    "saved_artifacts": {
+      "lexer.bc": 112552,
+      "lexer.c": 141452,
+      "lexer.i": 1757584,
+      "lexer.o": 55243,
+      "lexer.s": 300926
+    },
+    "saved_artifacts_exit": 0
+  },
+  {
+    "program": "lexer",
+    "config": "gcc-O3",
+    "command": [
+      "C:\\msys64\\ucrt64\\bin\\gcc.exe",
+      "-std=c11",
+      "-O3",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\lexer-gcc-O3\\lexer.c",
+      "-Wl,--stack,268435456",
+      "-lws2_32",
+      "-luser32",
+      "-lgdi32",
+      "-lwinmm",
+      "-lbcrypt",
+      "-o",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\lexer-gcc-O3\\lexer.exe"
+    ],
+    "compile": {
+      "wall": 2.2108874500263482,
+      "cpu": 2.0390625,
+      "cpu_core_pct": 92.2238536947616,
+      "cpu_machine_pct": 2.8819954279613,
+      "peak_ws": 294373376.0,
+      "max_process_peak_ws": 288446464.0,
+      "peak_commit": 275838976.0,
+      "memory": 294373376.0,
+      "processes": 5,
+      "observed": 5,
+      "process_names": [
+        "as.exe",
+        "cc1.exe",
+        "collect2.exe",
+        "gcc.exe",
+        "ld.exe"
+      ]
+    },
+    "compile_samples": [
+      {
+        "code": 0,
+        "wall": 2.175004600023385,
+        "cpu": 2.0,
+        "cpu_core_pct": 91.95382851045449,
+        "cpu_machine_pct": 2.8735571409517027,
+        "peak_ws": 294621184,
+        "max_process_peak_ws": 288571392,
+        "peak_commit": 276000768,
+        "processes": 5,
+        "observed": 5,
+        "process_names": [
+          "gcc.exe",
+          "cc1.exe",
+          "as.exe",
+          "collect2.exe",
+          "ld.exe"
+        ],
+        "out": "",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 2.2467703000293113,
+        "cpu": 2.078125,
+        "cpu_core_pct": 92.49387887906872,
+        "cpu_machine_pct": 2.8904337149708974,
+        "peak_ws": 294125568,
+        "max_process_peak_ws": 288321536,
+        "peak_commit": 275677184,
+        "processes": 5,
+        "observed": 5,
+        "process_names": [
+          "gcc.exe",
+          "cc1.exe",
+          "as.exe",
+          "collect2.exe",
+          "ld.exe"
+        ],
+        "out": "",
+        "err": ""
+      }
+    ],
+    "assets": {
+      "lexer.c": 141452,
+      "tmp\\ccPcopXT.s": 160053,
+      "tmp\\ccGwIy5l.o": 47839,
+      "tmp\\ccfFLXZS.res": 0,
+      "tmp\\ccGBLaoE.cdtor.o": 0,
+      "tmp\\ccV2HxiU.cdtor.c": 0
+    },
+    "generated_c": 141452,
+    "intermediate_bytes": 207892,
+    "build_assets": 349344,
+    "deps": {
+      "imports": [
+        "KERNEL32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-private-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "libwinpthread-1.dll",
+        "WS2_32.dll"
+      ],
+      "delay": [],
+      "stack": 268435456,
+      "runtime_dlls": {
+        "ucrtbase.dll": {
+          "path": "C:\\WINDOWS\\System32\\ucrtbase.dll",
+          "size": 1399664,
+          "category": "ucrt"
+        },
+        "libwinpthread-1.dll": {
+          "path": "C:\\msys64\\ucrt64\\bin\\libwinpthread-1.dll",
+          "size": 63678,
+          "category": "redistributable"
+        }
+      },
+      "system_dlls": [
+        "KERNEL32.dll",
+        "WS2_32.dll"
+      ],
+      "binary": 193609,
+      "with_redistributable": 257287,
+      "with_all_runtimes": 1656951
+    },
+    "retained": {
+      "lexer.c": 141452
+    },
+    "output": "3724777359",
+    "status": "ok",
+    "execution": {
+      "wall": 0.035877900023479015,
+      "cpu": 0.03125,
+      "cpu_core_pct": 91.5941486562779,
+      "cpu_machine_pct": 2.862317145508684,
+      "peak_ws": 15425536,
+      "max_process_peak_ws": 15634432,
+      "peak_commit": 10821632,
+      "memory": 15634432,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "lexer.exe"
+      ]
+    },
+    "execution_samples": [
+      {
+        "code": 0,
+        "wall": 0.035877900023479015,
+        "cpu": 0.140625,
+        "cpu_core_pct": 391.95437834425366,
+        "cpu_machine_pct": 12.248574323257927,
+        "peak_ws": 15425536,
+        "max_process_peak_ws": 15646720,
+        "peak_commit": 10850304,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "lexer.exe"
+        ],
+        "out": "3724777359\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.03411789995152503,
+        "cpu": 0.03125,
+        "cpu_core_pct": 91.5941486562779,
+        "cpu_machine_pct": 2.862317145508684,
+        "peak_ws": 15388672,
+        "max_process_peak_ws": 15634432,
+        "peak_commit": 10821632,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "lexer.exe"
+        ],
+        "out": "3724777359\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.035916399967391044,
+        "cpu": 0.03125,
+        "cpu_core_pct": 87.0076066319906,
+        "cpu_machine_pct": 2.718987707249706,
+        "peak_ws": 15622144,
+        "max_process_peak_ws": 15630336,
+        "peak_commit": 10821632,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "lexer.exe"
+        ],
+        "out": "3724777359\n",
+        "err": ""
+      }
+    ],
+    "match": true,
+    "asset_check_exit": 0,
+    "saved_artifacts": {
+      "lexer.c": 141452,
+      "lexer.i": 3755747,
+      "lexer.o": 47839,
+      "lexer.s": 160053
+    },
+    "saved_artifacts_exit": 0
+  },
+  {
+    "program": "lexer",
+    "config": "msvc-O2",
+    "command": [
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe",
+      "/nologo",
+      "/std:c11",
+      "/experimental:c11atomics",
+      "/O2",
+      "/TC",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\lexer-msvc-O2\\lexer.c",
+      "/FoC:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\lexer-msvc-O2\\lexer.obj",
+      "/FeC:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\lexer-msvc-O2\\lexer.exe",
+      "/fp:precise",
+      "/wd4068",
+      "/link",
+      "/STACK:268435456",
+      "ws2_32.lib",
+      "user32.lib",
+      "gdi32.lib",
+      "winmm.lib",
+      "bcrypt.lib"
+    ],
+    "compile": {
+      "wall": 0.9133823000011034,
+      "cpu": 1.234375,
+      "cpu_core_pct": 135.5864085618414,
+      "cpu_machine_pct": 4.237075267557544,
+      "peak_ws": 88506368.0,
+      "max_process_peak_ws": 59762688.0,
+      "peak_commit": 89665536.0,
+      "memory": 88506368.0,
+      "processes": 2,
+      "observed": 2,
+      "process_names": [
+        "cl.exe",
+        "link.exe"
+      ]
+    },
+    "compile_samples": [
+      {
+        "code": 0,
+        "wall": 0.9655976999783888,
+        "cpu": 1.234375,
+        "cpu_core_pct": 127.83532935379058,
+        "cpu_machine_pct": 3.9948540423059558,
+        "peak_ws": 88731648,
+        "max_process_peak_ws": 59994112,
+        "peak_commit": 86548480,
+        "processes": 2,
+        "observed": 2,
+        "process_names": [
+          "cl.exe",
+          "link.exe"
+        ],
+        "out": "lexer.c\r\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.861166900023818,
+        "cpu": 1.234375,
+        "cpu_core_pct": 143.33748776989222,
+        "cpu_machine_pct": 4.479296492809132,
+        "peak_ws": 88281088,
+        "max_process_peak_ws": 59531264,
+        "peak_commit": 92782592,
+        "processes": 2,
+        "observed": 2,
+        "process_names": [
+          "cl.exe",
+          "link.exe"
+        ],
+        "out": "lexer.c\r\n",
+        "err": ""
+      }
+    ],
+    "assets": {
+      "lexer.c": 147632,
+      "lexer.obj": 137111,
+      "tmp\\_CL_16fedd7edaa73ece02591f3c215b12e4lk": 530,
+      "tmp\\lnk{8752CB23-D015-420F-8FCE-75EFFE053C20}.tmp": 1048576
+    },
+    "generated_c": 147632,
+    "intermediate_bytes": 1186217,
+    "build_assets": 1333849,
+    "deps": {
+      "imports": [
+        "WS2_32.dll",
+        "KERNEL32.dll"
+      ],
+      "delay": [],
+      "stack": 268435456,
+      "runtime_dlls": {},
+      "system_dlls": [
+        "WS2_32.dll",
+        "KERNEL32.dll"
+      ],
+      "binary": 202240,
+      "with_redistributable": 202240,
+      "with_all_runtimes": 202240
+    },
+    "retained": {
+      "lexer.c": 147632,
+      "lexer.obj": 137111
+    },
+    "output": "3724777359",
+    "status": "ok",
+    "execution": {
+      "wall": 0.035396500024944544,
+      "cpu": 0.140625,
+      "cpu_core_pct": 397.2850420264689,
+      "cpu_machine_pct": 12.415157563327153,
+      "peak_ws": 15519744,
+      "max_process_peak_ws": 15519744,
+      "peak_commit": 10862592,
+      "memory": 15519744,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "lexer.exe"
+      ]
+    },
+    "execution_samples": [
+      {
+        "code": 0,
+        "wall": 0.035396500024944544,
+        "cpu": 0.140625,
+        "cpu_core_pct": 397.2850420264689,
+        "cpu_machine_pct": 12.415157563327153,
+        "peak_ws": 15523840,
+        "max_process_peak_ws": 15523840,
+        "peak_commit": 10866688,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "lexer.exe"
+        ],
+        "out": "3724777359\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.03586499998345971,
+        "cpu": 0.140625,
+        "cpu_core_pct": 392.09535777179343,
+        "cpu_machine_pct": 12.252979930368545,
+        "peak_ws": 15519744,
+        "max_process_peak_ws": 15519744,
+        "peak_commit": 10862592,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "lexer.exe"
+        ],
+        "out": "3724777359\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.03371429996332154,
+        "cpu": 0.15625,
+        "cpu_core_pct": 463.4531939562367,
+        "cpu_machine_pct": 14.482912311132397,
+        "peak_ws": 15036416,
+        "max_process_peak_ws": 15507456,
+        "peak_commit": 10862592,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "lexer.exe"
+        ],
+        "out": "3724777359\n",
+        "err": ""
+      }
+    ],
+    "match": true,
+    "asset_check_exit": 0,
+    "saved_artifacts": {
+      "lexer.c": 147632,
+      "lexer.obj": 137111
+    },
+    "saved_artifacts_exit": 0
+  },
+  {
+    "program": "lexer",
+    "config": "ftlc-O3",
+    "command": [
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\ftlc.exe",
+      "-std=c11",
+      "-O3",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\lexer-ftlc-O3\\lexer.c",
+      "--cache=off",
+      "-o",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\lexer-ftlc-O3\\lexer.exe"
+    ],
+    "compile": {
+      "wall": 0.07095990001107566,
+      "cpu": 0.15625,
+      "cpu_core_pct": 233.1418555046231,
+      "cpu_machine_pct": 7.285682984519472,
+      "peak_ws": 52928512.0,
+      "max_process_peak_ws": 53075968.0,
+      "peak_commit": 381272064.0,
+      "memory": 53075968.0,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "ftlc.exe"
+      ]
+    },
+    "compile_samples": [
+      {
+        "code": 0,
+        "wall": 0.05725640000309795,
+        "cpu": 0.171875,
+        "cpu_core_pct": 300.1847828202619,
+        "cpu_machine_pct": 9.380774463133184,
+        "peak_ws": 52740096,
+        "max_process_peak_ws": 52842496,
+        "peak_commit": 381272064,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "ftlc.exe"
+        ],
+        "out": "",
+        "err": "C:/Users/Lyam/AppData/Local/Temp/bend-compiler-bench/measured/lexer-ftlc-O3/lexer.c:2521:8: warning: unused variable 'step' [-Wunused-variable]\n 2521 \u2502   u32  step = 0;\n      \u2502        ^^^^\n\nC:/Users/Lyam/AppData/Local/Temp/bend-compiler-bench/measured/lexer-ftlc-O3/lexer.c:3332:3: warning: unused variable 'wpoll' [-Wunused-variable]\n 3332 \u2502   WL_SPIN\n      \u2502   ^^^^^^^\n\n2 warnings\n"
+      },
+      {
+        "code": 0,
+        "wall": 0.08466340001905337,
+        "cpu": 0.140625,
+        "cpu_core_pct": 166.09892818898433,
+        "cpu_machine_pct": 5.19059150590576,
+        "peak_ws": 53116928,
+        "max_process_peak_ws": 53309440,
+        "peak_commit": 381272064,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "ftlc.exe"
+        ],
+        "out": "",
+        "err": "C:/Users/Lyam/AppData/Local/Temp/bend-compiler-bench/measured/lexer-ftlc-O3/lexer.c:2521:8: warning: unused variable 'step' [-Wunused-variable]\n 2521 \u2502   u32  step = 0;\n      \u2502        ^^^^\n\nC:/Users/Lyam/AppData/Local/Temp/bend-compiler-bench/measured/lexer-ftlc-O3/lexer.c:3332:3: warning: unused variable 'wpoll' [-Wunused-variable]\n 3332 \u2502   WL_SPIN\n      \u2502   ^^^^^^^\n\n2 warnings\n"
+      }
+    ],
+    "assets": {
+      "lexer.c": 141452
+    },
+    "generated_c": 141452,
+    "intermediate_bytes": 0,
+    "build_assets": 141452,
+    "deps": {
+      "imports": [
+        "KERNEL32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "ADVAPI32.dll"
+      ],
+      "delay": [],
+      "stack": 8388608,
+      "runtime_dlls": {},
+      "system_dlls": [
+        "KERNEL32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "ADVAPI32.dll"
+      ],
+      "binary": 172544,
+      "with_redistributable": 172544,
+      "with_all_runtimes": 172544
+    },
+    "retained": {
+      "lexer.c": 141452
+    },
+    "output": "",
+    "status": "runtime failed",
+    "error": "bend: fault sig=11 addr=0x6811fa0 pc=(nil) lr=(nil) sp=(nil)",
+    "exit": 3221225477,
+    "failed_run": {
+      "code": 3221225477,
+      "wall": 0.04328320000786334,
+      "cpu": 0.140625,
+      "cpu_core_pct": 324.8951093598726,
+      "cpu_machine_pct": 10.152972167496019,
+      "peak_ws": 69419008,
+      "max_process_peak_ws": 70848512,
+      "peak_commit": 90415104,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "lexer.exe"
+      ],
+      "out": "",
+      "err": "bend: fault sig=11 addr=0x6811fa0 pc=(nil) lr=(nil) sp=(nil)\n"
+    },
+    "match": false,
+    "asset_check_exit": 0,
+    "saved_artifacts": {
+      "lexer.c": 141452,
+      "lexer.o": 154224
+    },
+    "saved_artifacts_exit": 0
+  },
+  {
+    "program": "lexer",
+    "config": "clang-O0",
+    "command": [
+      "C:\\tools\\llvm\\bin\\clang.EXE",
+      "-std=c11",
+      "-O0",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\lexer-clang-O0\\lexer.c",
+      "-Wl,/STACK:268435456",
+      "-o",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\lexer-clang-O0\\lexer.exe"
+    ],
+    "compile": {
+      "wall": 0.9017948000109755,
+      "cpu": 0.7890625,
+      "cpu_core_pct": 87.71506134025816,
+      "cpu_machine_pct": 2.7410956668830675,
+      "peak_ws": 90394624.0,
+      "max_process_peak_ws": 77285376.0,
+      "peak_commit": 169170944.0,
+      "memory": 90394624.0,
+      "processes": 3,
+      "observed": 3,
+      "process_names": [
+        "clang.exe",
+        "lld-link.exe"
+      ]
+    },
+    "compile_samples": [
+      {
+        "code": 0,
+        "wall": 0.8740827000001445,
+        "cpu": 0.828125,
+        "cpu_core_pct": 94.74217942991699,
+        "cpu_machine_pct": 2.960693107184906,
+        "peak_ws": 90161152,
+        "max_process_peak_ws": 77287424,
+        "peak_commit": 169136128,
+        "processes": 3,
+        "observed": 3,
+        "process_names": [
+          "clang.exe",
+          "clang.exe",
+          "lld-link.exe"
+        ],
+        "out": "",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.9295069000218064,
+        "cpu": 0.75,
+        "cpu_core_pct": 80.68794325059932,
+        "cpu_machine_pct": 2.5214982265812287,
+        "peak_ws": 90628096,
+        "max_process_peak_ws": 77283328,
+        "peak_commit": 169205760,
+        "processes": 3,
+        "observed": 3,
+        "process_names": [
+          "clang.exe",
+          "clang.exe",
+          "lld-link.exe"
+        ],
+        "out": "",
+        "err": ""
+      }
+    ],
+    "assets": {
+      "lexer.c": 141452,
+      "tmp\\lexer-d30bbf.o": 92279,
+      "tmp\\lexer-d30bbf-53264f80.o.tmp": 0,
+      "lexer.exe.tmp94b88ed": 1,
+      "lexer.exe.tmpe528ebf": 229376
+    },
+    "generated_c": 141452,
+    "intermediate_bytes": 321656,
+    "build_assets": 463108,
+    "deps": {
+      "imports": [
+        "WS2_32.dll",
+        "KERNEL32.dll"
+      ],
+      "delay": [],
+      "stack": 268435456,
+      "runtime_dlls": {},
+      "system_dlls": [
+        "WS2_32.dll",
+        "KERNEL32.dll"
+      ],
+      "binary": 229376,
+      "with_redistributable": 229376,
+      "with_all_runtimes": 229376
+    },
+    "retained": {
+      "lexer.c": 141452
+    },
+    "output": "3724777359",
+    "status": "ok",
+    "execution": {
+      "wall": 0.1014687999850139,
+      "cpu": 0.625,
+      "cpu_core_pct": 630.2626933542684,
+      "cpu_machine_pct": 19.69570916732089,
+      "peak_ws": 15511552,
+      "max_process_peak_ws": 15519744,
+      "peak_commit": 10858496,
+      "memory": 15519744,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "lexer.exe"
+      ]
+    },
+    "execution_samples": [
+      {
+        "code": 0,
+        "wall": 0.1014687999850139,
+        "cpu": 0.5625,
+        "cpu_core_pct": 554.3575957171826,
+        "cpu_machine_pct": 17.323674866161955,
+        "peak_ws": 15511552,
+        "max_process_peak_ws": 15519744,
+        "peak_commit": 10858496,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "lexer.exe"
+        ],
+        "out": "3724777359\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.10208169999532402,
+        "cpu": 0.65625,
+        "cpu_core_pct": 642.86742876545,
+        "cpu_machine_pct": 20.08960714892031,
+        "peak_ws": 15405056,
+        "max_process_peak_ws": 15515648,
+        "peak_commit": 10850304,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "lexer.exe"
+        ],
+        "out": "3724777359\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.09916500002145767,
+        "cpu": 0.625,
+        "cpu_core_pct": 630.2626933542684,
+        "cpu_machine_pct": 19.69570916732089,
+        "peak_ws": 15540224,
+        "max_process_peak_ws": 15548416,
+        "peak_commit": 10866688,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "lexer.exe"
+        ],
+        "out": "3724777359\n",
+        "err": ""
+      }
+    ],
+    "match": true,
+    "asset_check_exit": 0,
+    "saved_artifacts": {
+      "lexer.bc": 92024,
+      "lexer.c": 141452,
+      "lexer.i": 1757584,
+      "lexer.o": 92279,
+      "lexer.s": 438028
+    },
+    "saved_artifacts_exit": 0
+  },
+  {
+    "program": "lexer",
+    "config": "gcc-O0",
+    "command": [
+      "C:\\msys64\\ucrt64\\bin\\gcc.exe",
+      "-std=c11",
+      "-O0",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\lexer-gcc-O0\\lexer.c",
+      "-Wl,--stack,268435456",
+      "-lws2_32",
+      "-luser32",
+      "-lgdi32",
+      "-lwinmm",
+      "-lbcrypt",
+      "-o",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\lexer-gcc-O0\\lexer.exe"
+    ],
+    "compile": {
+      "wall": 1.2669064999790862,
+      "cpu": 1.171875,
+      "cpu_core_pct": 92.53275390495273,
+      "cpu_machine_pct": 2.8916485595297727,
+      "peak_ws": 267184128.0,
+      "max_process_peak_ws": 261115904.0,
+      "peak_commit": 251770880.0,
+      "memory": 267184128.0,
+      "processes": 5,
+      "observed": 5,
+      "process_names": [
+        "as.exe",
+        "cc1.exe",
+        "collect2.exe",
+        "gcc.exe",
+        "ld.exe"
+      ]
+    },
+    "compile_samples": [
+      {
+        "code": 0,
+        "wall": 1.242685800010804,
+        "cpu": 1.171875,
+        "cpu_core_pct": 94.3017937430211,
+        "cpu_machine_pct": 2.946931054469409,
+        "peak_ws": 267210752,
+        "max_process_peak_ws": 261132288,
+        "peak_commit": 251785216,
+        "processes": 5,
+        "observed": 5,
+        "process_names": [
+          "gcc.exe",
+          "cc1.exe",
+          "as.exe",
+          "collect2.exe",
+          "ld.exe"
+        ],
+        "out": "",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 1.2911271999473684,
+        "cpu": 1.171875,
+        "cpu_core_pct": 90.76371406688438,
+        "cpu_machine_pct": 2.8363660645901367,
+        "peak_ws": 267157504,
+        "max_process_peak_ws": 261099520,
+        "peak_commit": 251756544,
+        "processes": 5,
+        "observed": 5,
+        "process_names": [
+          "gcc.exe",
+          "cc1.exe",
+          "as.exe",
+          "collect2.exe",
+          "ld.exe"
+        ],
+        "out": "",
+        "err": ""
+      }
+    ],
+    "assets": {
+      "lexer.c": 141452,
+      "tmp\\ccbm36BW.s": 329066,
+      "tmp\\cc1ZxMtx.o": 92691,
+      "tmp\\ccRvKATd.res": 0,
+      "tmp\\cc2DSSWQ.cdtor.o": 0,
+      "tmp\\ccwSI4u0.cdtor.c": 0
+    },
+    "generated_c": 141452,
+    "intermediate_bytes": 421757,
+    "build_assets": 563209,
+    "deps": {
+      "imports": [
+        "bcrypt.dll",
+        "KERNEL32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-private-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "libwinpthread-1.dll",
+        "WS2_32.dll"
+      ],
+      "delay": [],
+      "stack": 268435456,
+      "runtime_dlls": {
+        "ucrtbase.dll": {
+          "path": "C:\\WINDOWS\\System32\\ucrtbase.dll",
+          "size": 1399664,
+          "category": "ucrt"
+        },
+        "libwinpthread-1.dll": {
+          "path": "C:\\msys64\\ucrt64\\bin\\libwinpthread-1.dll",
+          "size": 63678,
+          "category": "redistributable"
+        }
+      },
+      "system_dlls": [
+        "bcrypt.dll",
+        "KERNEL32.dll",
+        "WS2_32.dll"
+      ],
+      "binary": 247777,
+      "with_redistributable": 311455,
+      "with_all_runtimes": 1711119
+    },
+    "retained": {
+      "lexer.c": 141452
+    },
+    "output": "3724777359",
+    "status": "ok",
+    "execution": {
+      "wall": 0.127214299980551,
+      "cpu": 0.890625,
+      "cpu_core_pct": 700.0981808933132,
+      "cpu_machine_pct": 21.878068152916036,
+      "peak_ws": 15761408,
+      "max_process_peak_ws": 15765504,
+      "peak_commit": 10891264,
+      "memory": 15765504,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "lexer.exe"
+      ]
+    },
+    "execution_samples": [
+      {
+        "code": 0,
+        "wall": 0.127214299980551,
+        "cpu": 0.890625,
+        "cpu_core_pct": 700.0981808933132,
+        "cpu_machine_pct": 21.878068152916036,
+        "peak_ws": 15790080,
+        "max_process_peak_ws": 15790080,
+        "peak_commit": 10903552,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "lexer.exe"
+        ],
+        "out": "3724777359\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.12590749998344108,
+        "cpu": 0.890625,
+        "cpu_core_pct": 707.3645335799154,
+        "cpu_machine_pct": 22.105141674372355,
+        "peak_ws": 15757312,
+        "max_process_peak_ws": 15765504,
+        "peak_commit": 10878976,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "lexer.exe"
+        ],
+        "out": "3724777359\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.12743019999470562,
+        "cpu": 0.78125,
+        "cpu_core_pct": 613.0807297112135,
+        "cpu_machine_pct": 19.158772803475422,
+        "peak_ws": 15761408,
+        "max_process_peak_ws": 15761408,
+        "peak_commit": 10891264,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "lexer.exe"
+        ],
+        "out": "3724777359\n",
+        "err": ""
+      }
+    ],
+    "match": true,
+    "asset_check_exit": 0,
+    "saved_artifacts": {
+      "lexer.c": 141452,
+      "lexer.i": 3221207,
+      "lexer.o": 92723,
+      "lexer.s": 329370
+    },
+    "saved_artifacts_exit": 0
+  },
+  {
+    "program": "lexer",
+    "config": "msvc-Od",
+    "command": [
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe",
+      "/nologo",
+      "/std:c11",
+      "/experimental:c11atomics",
+      "/Od",
+      "/TC",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\lexer-msvc-Od\\lexer.c",
+      "/FoC:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\lexer-msvc-Od\\lexer.obj",
+      "/FeC:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\lexer-msvc-Od\\lexer.exe",
+      "/fp:precise",
+      "/wd4068",
+      "/link",
+      "/STACK:268435456",
+      "ws2_32.lib",
+      "user32.lib",
+      "gdi32.lib",
+      "winmm.lib",
+      "bcrypt.lib"
+    ],
+    "compile": {
+      "wall": 0.37508684999193065,
+      "cpu": 0.390625,
+      "cpu_core_pct": 104.06323118216775,
+      "cpu_machine_pct": 3.2519759744427423,
+      "peak_ws": 59209728.0,
+      "max_process_peak_ws": 36395008.0,
+      "peak_commit": 63447040.0,
+      "memory": 59209728.0,
+      "processes": 2,
+      "observed": 2,
+      "process_names": [
+        "cl.exe",
+        "link.exe"
+      ]
+    },
+    "compile_samples": [
+      {
+        "code": 0,
+        "wall": 0.37922909995540977,
+        "cpu": 0.421875,
+        "cpu_core_pct": 111.24541867952765,
+        "cpu_machine_pct": 3.476419333735239,
+        "peak_ws": 58847232,
+        "max_process_peak_ws": 36421632,
+        "peak_commit": 63242240,
+        "processes": 2,
+        "observed": 2,
+        "process_names": [
+          "cl.exe",
+          "link.exe"
+        ],
+        "out": "lexer.c\r\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.37094460002845153,
+        "cpu": 0.359375,
+        "cpu_core_pct": 96.88104368480788,
+        "cpu_machine_pct": 3.027532615150246,
+        "peak_ws": 59572224,
+        "max_process_peak_ws": 36368384,
+        "peak_commit": 63651840,
+        "processes": 2,
+        "observed": 2,
+        "process_names": [
+          "cl.exe",
+          "link.exe"
+        ],
+        "out": "lexer.c\r\n",
+        "err": ""
+      }
+    ],
+    "assets": {
+      "lexer.c": 147632,
+      "lexer.obj": 104648,
+      "tmp\\_CL_3086592f42d7d2bbc016a0273e827e5dlk": 530,
+      "tmp\\lnk{8C84D7B5-4034-411B-8708-16BCFF08D41C}.tmp": 1048576
+    },
+    "generated_c": 147632,
+    "intermediate_bytes": 1153754,
+    "build_assets": 1301386,
+    "deps": {
+      "imports": [
+        "WS2_32.dll",
+        "KERNEL32.dll"
+      ],
+      "delay": [],
+      "stack": 268435456,
+      "runtime_dlls": {},
+      "system_dlls": [
+        "WS2_32.dll",
+        "KERNEL32.dll"
+      ],
+      "binary": 229888,
+      "with_redistributable": 229888,
+      "with_all_runtimes": 229888
+    },
+    "retained": {
+      "lexer.c": 147632,
+      "lexer.obj": 104648
+    },
+    "output": "3724777359",
+    "status": "ok",
+    "execution": {
+      "wall": 0.16255750000709668,
+      "cpu": 1.125,
+      "cpu_core_pct": 678.9927712226901,
+      "cpu_machine_pct": 21.218524100709065,
+      "peak_ws": 15544320,
+      "max_process_peak_ws": 15544320,
+      "peak_commit": 10862592,
+      "memory": 15544320,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "lexer.exe"
+      ]
+    },
+    "execution_samples": [
+      {
+        "code": 0,
+        "wall": 0.17028899997239932,
+        "cpu": 1.15625,
+        "cpu_core_pct": 678.9927712226901,
+        "cpu_machine_pct": 21.218524100709065,
+        "peak_ws": 15548416,
+        "max_process_peak_ws": 15556608,
+        "peak_commit": 10891264,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "lexer.exe"
+        ],
+        "out": "3724777359\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.15999650000594556,
+        "cpu": 1.125,
+        "cpu_core_pct": 703.1403811697096,
+        "cpu_machine_pct": 21.973136911553425,
+        "peak_ws": 15544320,
+        "max_process_peak_ws": 15544320,
+        "peak_commit": 10862592,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "lexer.exe"
+        ],
+        "out": "3724777359\n",
+        "err": ""
+      },
+      {
+        "code": 0,
+        "wall": 0.16255750000709668,
+        "cpu": 1.03125,
+        "cpu_core_pct": 634.3909078049178,
+        "cpu_machine_pct": 19.82471586890368,
+        "peak_ws": 15532032,
+        "max_process_peak_ws": 15532032,
+        "peak_commit": 10858496,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "lexer.exe"
+        ],
+        "out": "3724777359\n",
+        "err": ""
+      }
+    ],
+    "match": true,
+    "asset_check_exit": 0,
+    "saved_artifacts": {
+      "lexer.c": 147632,
+      "lexer.obj": 104648
+    },
+    "saved_artifacts_exit": 0
+  },
+  {
+    "program": "lexer",
+    "config": "ftlc-O0",
+    "command": [
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\ftlc.exe",
+      "-std=c11",
+      "-O0",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\lexer-ftlc-O0\\lexer.c",
+      "--cache=off",
+      "-o",
+      "C:\\Users\\Lyam\\AppData\\Local\\Temp\\bend-compiler-bench\\measured\\lexer-ftlc-O0\\lexer.exe"
+    ],
+    "compile": {
+      "wall": 0.03855455000302754,
+      "cpu": 0.0859375,
+      "cpu_core_pct": 221.44053197942938,
+      "cpu_machine_pct": 6.920016624357168,
+      "peak_ws": 37339136.0,
+      "max_process_peak_ws": 38342656.0,
+      "peak_commit": 381319168.0,
+      "memory": 38342656.0,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "ftlc.exe"
+      ]
+    },
+    "compile_samples": [
+      {
+        "code": 0,
+        "wall": 0.038957400014624,
+        "cpu": 0.140625,
+        "cpu_core_pct": 360.9712145759511,
+        "cpu_machine_pct": 11.280350455498471,
+        "peak_ws": 37273600,
+        "max_process_peak_ws": 38379520,
+        "peak_commit": 381276160,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "ftlc.exe"
+        ],
+        "out": "",
+        "err": "C:/Users/Lyam/AppData/Local/Temp/bend-compiler-bench/measured/lexer-ftlc-O0/lexer.c:2521:8: warning: unused variable 'step' [-Wunused-variable]\n 2521 \u2502   u32  step = 0;\n      \u2502        ^^^^\n\nC:/Users/Lyam/AppData/Local/Temp/bend-compiler-bench/measured/lexer-ftlc-O0/lexer.c:3332:3: warning: unused variable 'wpoll' [-Wunused-variable]\n 3332 \u2502   WL_SPIN\n      \u2502   ^^^^^^^\n\n2 warnings\n"
+      },
+      {
+        "code": 0,
+        "wall": 0.03815169999143109,
+        "cpu": 0.03125,
+        "cpu_core_pct": 81.90984938290767,
+        "cpu_machine_pct": 2.5596827932158646,
+        "peak_ws": 37404672,
+        "max_process_peak_ws": 38305792,
+        "peak_commit": 381362176,
+        "processes": 1,
+        "observed": 1,
+        "process_names": [
+          "ftlc.exe"
+        ],
+        "out": "",
+        "err": "C:/Users/Lyam/AppData/Local/Temp/bend-compiler-bench/measured/lexer-ftlc-O0/lexer.c:2521:8: warning: unused variable 'step' [-Wunused-variable]\n 2521 \u2502   u32  step = 0;\n      \u2502        ^^^^\n\nC:/Users/Lyam/AppData/Local/Temp/bend-compiler-bench/measured/lexer-ftlc-O0/lexer.c:3332:3: warning: unused variable 'wpoll' [-Wunused-variable]\n 3332 \u2502   WL_SPIN\n      \u2502   ^^^^^^^\n\n2 warnings\n"
+      }
+    ],
+    "assets": {
+      "lexer.c": 141452
+    },
+    "generated_c": 141452,
+    "intermediate_bytes": 0,
+    "build_assets": 141452,
+    "deps": {
+      "imports": [
+        "KERNEL32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "ADVAPI32.dll"
+      ],
+      "delay": [],
+      "stack": 8388608,
+      "runtime_dlls": {},
+      "system_dlls": [
+        "KERNEL32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "ADVAPI32.dll"
+      ],
+      "binary": 204800,
+      "with_redistributable": 204800,
+      "with_all_runtimes": 204800
+    },
+    "retained": {
+      "lexer.c": 141452
+    },
+    "output": "",
+    "status": "runtime failed",
+    "error": "bend: fault sig=11 addr=0x4b1fa8 pc=(nil) lr=(nil) sp=(nil)",
+    "exit": 3221225477,
+    "failed_run": {
+      "code": 3221225477,
+      "wall": 0.04130010004155338,
+      "cpu": 0.078125,
+      "cpu_core_pct": 189.1641906954121,
+      "cpu_machine_pct": 5.911380959231628,
+      "peak_ws": 68337664,
+      "max_process_peak_ws": 68726784,
+      "peak_commit": 88268800,
+      "processes": 1,
+      "observed": 1,
+      "process_names": [
+        "lexer.exe"
+      ],
+      "out": "",
+      "err": "bend: fault sig=11 addr=0x4b1fa8 pc=(nil) lr=(nil) sp=(nil)\n"
+    },
+    "match": false,
+    "asset_check_exit": 0,
+    "saved_artifacts": {
+      "lexer.c": 141452,
+      "lexer.o": 154224
+    },
+    "saved_artifacts_exit": 0
+  }
+]
