@@ -2,7 +2,7 @@
 import os, sys, subprocess, time, json, re, statistics, ctypes, shutil
 from pathlib import Path
 
-ROOT = Path(os.environ['TEMP']) / 'bend-compiler-bench'
+ROOT = Path(os.environ.get('BEND_BENCH_ROOT') or (Path(os.environ['TEMP']) / 'bend-compiler-bench'))
 os.chdir(ROOT)
 ctypes.windll.kernel32.SetErrorMode(0x0001 | 0x0002 | 0x8000)
 
@@ -23,8 +23,6 @@ def run(cmd, timeout=60, env=None):
 
 def msvc_env():
     cache=ROOT/'msvc-env.json'
-    if cache.exists():
-        return json.loads(cache.read_text())
     vc=r'C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat'
     p=subprocess.run('cmd.exe /d /s /c ""'+vc+'" >nul && set"',capture_output=True,text=True,errors='replace')
     env={}
@@ -33,7 +31,6 @@ def msvc_env():
             k,v=line.split('=',1); env[k.upper()]=v
     if 'INCLUDE' not in env:
         raise RuntimeError('vcvars failed: '+p.stdout+p.stderr)
-    cache.write_text(json.dumps(env))
     return env
 
 BASE=dict((k.upper(),v) for k,v in os.environ.items())
@@ -45,7 +42,7 @@ MS.pop('BENDRTS',None)
 
 CLANG=shutil.which('clang')
 GCC=r'C:\msys64\ucrt64\bin\gcc.exe'
-TCC=r'C:\tools\tcc\tcc.exe'
+TCC=os.environ.get('BEND_TCC') or (str(ROOT/'TCC'/'tcc.exe') if (ROOT/'TCC'/'tcc.exe').is_file() else r'C:\tools\tcc\tcc.exe')
 CL=r'C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\cl.exe'
 FTL=str(ROOT/'ftlc.exe')
 LIBS=['-lws2_32','-luser32','-lgdi32','-lwinmm','-lbcrypt']
@@ -64,13 +61,14 @@ def command(kind,opt,src,exe,extra=[]):
     if kind=='gcc':
         return [GCC,'-std=c11',opt,src,'-Wl,--stack,268435456']+LIBS+extra+['-o',exe]
     if kind=='tcc':
-        return [TCC,'-std=c11',src,'-Wl,--stack=268435456']+LIBS+extra+['-o',exe]
+        shim=str(ROOT/'tcc-shim')
+        return [TCC,'-std=c11','-I'+shim,'-L'+shim,src,'-Wl,--stack=268435456']+LIBS+extra+['-o',exe]
     if kind=='msvc':
         return [CL,'/nologo','/std:c11','/experimental:c11atomics',opt,'/TC',src,
                 '/Fo'+str(Path(exe).with_suffix('.obj')),'/Fe'+exe]+extra+[
                 '/link','/STACK:268435456','ws2_32.lib','user32.lib','gdi32.lib','winmm.lib','bcrypt.lib']
     if kind=='ftlc':
-        return [FTL,'-std=c11',opt,src]+extra+['-o',exe]
+        return [FTL,'-std=c11',opt,'-D__ANDROID__=1',src]+extra+['-o',exe]
     raise ValueError(kind)
 
 def report(label,r,limit=3500):

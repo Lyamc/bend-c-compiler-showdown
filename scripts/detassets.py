@@ -5,7 +5,7 @@ from tcccompat import *
 rows=json.loads((ROOT/'full-results.json').read_text())
 for r in rows:
  name=r['program']; label=r['config']; kind=label.split('-')[0]
- opt={'clang-O3':'-O3','clang-O0':'-O0','gcc-O3':'-O3','gcc-O0':'-O0','msvc-O2':'/O2','msvc-Od':'/Od','ftlc-O3':'-O3','ftlc-O0':'-O0'}[label]
+ opt={'clang-O3':'-O3','clang-O0':'-O0','gcc-O3':'-O3','gcc-O0':'-O0','msvc-O2':'/O2','msvc-Od':'/Od','ftlc-O3':'-O3','ftlc-O0':'-O0','tcc-default':''}[label]
  d=ROOT/'artifacts'/(name+'-'+label)
  if d.exists(): shutil.rmtree(d)
  d.mkdir(parents=True)
@@ -20,9 +20,14 @@ for r in rows:
  cmd=command(kind,opt,src,exe,extra)
  res=run(cmd,env=e,timeout=90)
  files={p.name:p.stat().st_size for p in d.iterdir() if p.is_file() and p!=exe}
+ if kind=='tcc':
+  obj=d/(name+'.o')
+  rr=run([TCC,'-std=c11','-I'+str(ROOT/'tcc-shim'),'-c',str(src),'-o',str(obj)],env=e,timeout=90)
+  if rr['code']!=0: raise RuntimeError(rr['out']+rr['err'])
+  if obj.exists(): files[obj.name]=obj.stat().st_size
  if kind=='ftlc':
   obj=d/(name+'.o')
-  rr=run([FTL,'--cache=off','-std=c11',opt,'-c',str(src),'-o',str(obj)],env=e,timeout=90)
+  rr=run([FTL,'--cache=off','-std=c11',opt,'-D__ANDROID__=1','-c',str(src),'-o',str(obj)],env=e,timeout=90)
   if obj.exists(): files[obj.name]=obj.stat().st_size
  r['saved_artifacts']=files
  r['saved_artifacts_exit']=res['code']

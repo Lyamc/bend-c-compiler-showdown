@@ -1,15 +1,21 @@
 # Bend <3 FTLC
 
-[FTLC](https://github.com/rysana-os/ftlc) 0.4.28 compiled Bend's generated C **18–31x faster than Clang** on Windows. Headline comparisons use FTLC, Clang, and GCC at `-O3`, and MSVC at `/O2`.
+[FTLC](https://github.com/rysana-os/ftlc) 0.4.28 compiled Bend's generated C **13.8–23.4x faster than Clang** on Windows, and with the workaround below all four programs produced the same output as Clang. Headline comparisons use FTLC, Clang, and GCC at `-O3`, MSVC at `/O2`, and TCC's default non-optimizing build. All five compilers were measured in the same fresh benchmark pass.
 
-- **18–31x faster compiles than Clang**: 58–71 ms versus 1.1–2.0 s. FTLC was also **31–37x faster than GCC** and about **12–15x faster than MSVC**.
-- **12–15% smaller binaries than Clang**: 161.5–175 KiB executables that need no extra runtime DLLs, versus 190–201 KiB for Clang.
-- **About 2x lower compile working-set RAM**: 48–52 MiB versus 95–99 MiB for Clang, and about **5.5x lower than GCC**. FTLC did reserve more committed memory during compilation: about 363 MiB, versus about 156–161 MiB for Clang.
-- **2.8x faster `hello` execution**: 8.0 ms versus 22.5 ms for Clang, with 3.2x lower working-set RAM (4.5 MiB versus 14.3 MiB). On `mandelbrot`, FTLC was **on par with Clang**: 34.7 ms versus 34.9 ms, although FTLC used more runtime memory and CPU time there.
+- **13.8–23.4x faster compiles than Clang**: 35.1–38.9 ms versus 482.8–908.9 ms. FTLC was also **25.4–28.4x faster than GCC** and **10.9–13.1x faster than MSVC**. TCC compiled fastest, **1.2–1.3x faster than FTLC** (29.1–30.9 ms).
+- **Execution versus Clang:** `hello` **3.8x faster** (3.6 ms vs 13.5 ms); `bitonic` **1.07x slower** (40.0 ms vs 37.2 ms); `mandelbrot` **1.5x faster** (16.1 ms vs 24.7 ms); `lexer` **1.6x faster** (13.2 ms vs 20.6 ms).
+- **Execution versus TCC:** FTLC was **2.2–12.6x faster** on the 3 programs that TCC ran successfully.
+- **15–16% smaller binaries than Clang**: 159.5–171.0 KiB executables that need no extra runtime DLLs, versus 190.0–201.0 KiB for Clang. TCC produced the smallest executables, at 72.0–93.5 KiB, and uses Windows' built-in `msvcrt.dll`.
+- **1.8–2.0x lower compile working-set RAM than Clang**: 48.3–54.2 MiB versus 94.9–98.8 MiB. GCC used 268.0–281.2 MiB (**5.2–5.6x** as much as FTLC), while TCC used only 13.0–13.7 MiB. FTLC reserved more committed memory during compilation: 362.6–363.6 MiB, versus 156.2–156.5 MiB for Clang.
 
-> **Current caveat:** FTLC 0.4.28's Windows x64 support is experimental. It produced correct output for `hello` and `mandelbrot`, but `bitonic` and `lexer` crashed at runtime with `bend: fault sig=11` at both `-O3` and `-O0`. A separate parallel-sum test also crashed. The crashes persisted with a 256 MiB stack, a single thread, and `-std=gnu23`. FTLC is not yet a drop-in replacement for every Bend workload on Windows.
+| Program | Clang compile ms | FTLC compile ms | TCC compile ms | Clang execute ms | FTLC execute ms | TCC execute ms |
+|---|---:|---:|---:|---:|---:|---:|
+| hello | 482.8 | 35.1 | 29.1 | 13.5 | 3.6 | crash |
+| bitonic | 599.4 | 37.8 | 30.0 | 37.2 | 40.0 | 87.6 |
+| mandelbrot | 908.9 | 38.9 | 29.8 | 24.7 | 16.1 | 203.8 |
+| lexer | 526.6 | 37.2 | 30.9 | 20.6 | 13.2 | 96.7 |
 
-Clang, GCC, and MSVC (with a compatibility shim) ran all four benchmarks correctly.
+These tests use a native Windows fork of Bend. Upstream Bend does not officially support Windows.
 
 ## Compiler status
 
@@ -18,105 +24,150 @@ Clang, GCC, and MSVC (with a compatibility shim) ran all four benchmarks correct
 | Clang 23.1.5 | Works | Baseline and Bend's default C compiler. `-std=c11 -O3 -Wl,/STACK:268435456`. |
 | GCC 15.2.0 (MSYS2 UCRT64) | Works | Compiles the generated C unchanged with `-Wl,--stack,268435456` and explicit Windows libraries. |
 | MSVC 19.44.35228 (VS 2022 + Windows SDK) | Works with shim | Fails unchanged on GNU `__attribute__` syntax, constructors, bit builtins, and one variable-length array. [scripts/compat.py](scripts/compat.py) adapts a copy of the generated C. Built with `/std:c11 /experimental:c11atomics /O2 /fp:precise /STACK:268435456`. |
-| FTLC 0.4.28 | Partial | Built with `-std=c11 -O3 --cache=off`. Two of four programs ran correctly. |
-| TCC 0.9.27 (64-bit) | Failed to compile | Fails immediately because `winsock2.h` is not found, and lacks `stdatomic.h` and `bcrypt.h`. With full Windows headers and a [partial shim](scripts/tcccompat.py), it stopped on missing polling declarations (`WSAPOLLFD`, `POLLRDNORM`). It would need a larger runtime port. |
+| FTLC 0.4.28 | Works with workaround | Built with `-std=c11 -O3 --cache=off -D__ANDROID__=1`. All four programs ran correctly at both `-O3` and `-O0`. |
+| TCC 0.9.27 (64-bit) | Partial, with shim | Installed with [Install-TCC](https://github.com/cntools/Install-TCC) and full WinAPI headers, plus the [TCC compatibility shim](scripts/tcccompat.py). All four programs compiled; three of four ran correctly. `hello` still crashed at runtime. |
 
 The tested Bend driver invokes Clang directly, so each compiler was run on C generated by `bend file.bend -o out.c`.
+
+## FTLC workaround for ignored `musttail`
+
+FTLC 0.4.28 on Windows exposes a POSIX compatibility environment: it defines `__unix__` but not `_WIN32`. Bend therefore selects its Linux interpreter path, which uses `__attribute__((musttail))` to jump between interpreter functions with eight arguments. FTLC reports `__has_attribute(musttail)` as 0, but silently ignores the attribute and emits a regular call. See [rysana-os/ftlc#408](https://github.com/rysana-os/ftlc/issues/408).
+
+In the [initial benchmark](https://github.com/Lyamc/bend-c-compiler-showdown/tree/3edb42d614beaf4130582edfe391aa0990884278), this caused `bitonic` and `lexer` to grow the C stack until they hit a guard page and crashed with `bend: fault sig=11`. A separate parallel-sum test also crashed.
+
+Defining `__ANDROID__` selects Bend's switch-based interpreter, the same path used on `_WIN32`:
+
+```powershell
+ftlc -std=c11 -O3 --cache=off -D__ANDROID__=1 program.c -o program.exe
+```
+
+All FTLC results below use this flag. FTLC's Windows x64 support is still experimental, and this is a benchmark workaround; the Bend compiler itself was not changed. A permanent fix in the Windows fork would be to select the switch-based interpreter whenever the compiler does not support `musttail`.
+
+## TCC with Install-TCC
+
+TCC 0.9.27 was installed using [cntools/Install-TCC](https://github.com/cntools/Install-TCC), with `tcc-0.9.27-win64-bin.zip` and `winapi-full-for-0.9.27.zip`. The full headers provide `windows.h` and `winsock2.h`, which were missing from the initial TCC test. Bend still needs the compatibility changes in [scripts/tcccompat.py](scripts/tcccompat.py) and [scripts/tcc-shim/](scripts/tcc-shim/):
+
+- `stdatomic.h` implements the C11 atomics used by Bend with x86-64 inline assembly, plus `clz` and `popcount` fallbacks.
+- `bcrypt.h` supplies missing declarations for BCrypt, SRW locks, condition variables, `WSAPoll`, `GetTickCount64`, `CancelIoEx`, `inet_pton`, and `strtof`. Seven `.def` files provide the import definitions.
+- The source transformation disables an unsupported `__has_attribute` condition, replaces `#pragma comment(lib, ...)` with explicit `-l` libraries, and calls GNU constructors at the start of `main`.
+
+TCC's default build compiled **16.6–30.5x faster than Clang `-O3`**, **30.6–35.7x faster than GCC `-O3`**, and **13.2–16.3x faster than MSVC `/O2`**. Its executables were **53–62% smaller than Clang's**. Because TCC does not optimize, the successful programs took **2.4–8.2x as long to execute as Clang `-O3`**.
+
+Previous investigation of the TCC `hello` crash found an access violation during the initial evaluation of the main program, after runtime setup and event-loop initialization. The immediate fault was a copy to a null destination inside `msvcrt.dll`; the underlying cause was not isolated.
 
 ## Full results
 
 Raw data: [results.csv](results.csv) and [full-results.json](full-results.json). The tables are also available in [report.md](report.md).
 
+TCC has only one default, non-optimizing build. The same TCC measurements appear in both the optimized and unoptimized tables for comparison.
+
 ### Optimized builds: time, size, and build assets
 
 | Program | Compiler | Compile ms | Execute ms | EXE KiB | EXE + required runtime DLLs KiB | Generated C KiB | Object KiB | Normal build assets KiB | Output |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|
-| hello | clang-O3 | 1104.1 | 22.5 | 190.0 | 190.0 | 115.4 | 44.1 | 349.4 | match: Hello, world! |
-| hello | gcc-O3 | 1804.0 | 23.9 | 180.9 | 243.1 | 115.4 | 37.4 | 272.7 | match: Hello, world! |
-| hello | msvc-O2 | 690.7 | 21.3 | 193.0 | 193.0 | 120.5 | 123.2 | 1268.2 | match: Hello, world! |
-| hello | ftlc-O3 | 58.1 | 8.0 | 161.5 | 161.5 | 115.4 | 127.8 | 276.9 | match: Hello, world! |
-| bitonic | clang-O3 | 1484.9 | 61.5 | 201.0 | 201.0 | 140.0 | 56.3 | 397.3 | match: 3114826323 |
-| bitonic | gcc-O3 | 2214.8 | 69.5 | 191.9 | 254.1 | 140.0 | 49.8 | 356.3 | match: 3114826323 |
-| bitonic | msvc-O2 | 901.3 | 79.3 | 199.0 | 199.0 | 146.1 | 134.7 | 1305.3 | match: 3114826323 |
-| bitonic | ftlc-O3 | 59.5 | crash | 173.5 | 173.5 | 140.0 | 152.6 | 313.5 | SIGSEGV |
-| mandelbrot | clang-O3 | 2005.3 | 34.9 | 200.0 | 200.0 | 142.9 | 55.4 | 398.3 | match: 481032205 |
-| mandelbrot | gcc-O3 | 2319.3 | 36.0 | 189.9 | 252.1 | 142.9 | 47.4 | 350.9 | match: 481032205 |
-| mandelbrot | msvc-O2 | 884.9 | 33.4 | 199.5 | 199.5 | 149.0 | 135.5 | 1309.0 | match: 481032205 |
-| mandelbrot | ftlc-O3 | 64.8 | 34.7 | 175.0 | 175.0 | 142.9 | 155.6 | 317.9 | match: 481032205 |
-| lexer | clang-O3 | 1299.5 | 37.2 | 199.0 | 199.0 | 138.1 | 53.9 | 391.1 | match: 3724777359 |
-| lexer | gcc-O3 | 2210.9 | 35.9 | 189.1 | 251.3 | 138.1 | 46.7 | 341.2 | match: 3724777359 |
-| lexer | msvc-O2 | 913.4 | 35.4 | 197.5 | 197.5 | 144.2 | 133.9 | 1302.6 | match: 3724777359 |
-| lexer | ftlc-O3 | 71.0 | crash | 168.5 | 168.5 | 138.1 | 150.6 | 306.6 | SIGSEGV |
+| hello | clang-O3 | 482.8 | 13.5 | 190.0 | 190.0 | 115.4 | 44.1 | 349.4 | match: Hello, world! |
+| hello | gcc-O3 | 890.5 | 14.4 | 180.9 | 243.1 | 115.4 | 37.4 | 272.7 | match: Hello, world! |
+| hello | msvc-O2 | 382.9 | 13.4 | 193.0 | 193.0 | 120.5 | 123.2 | 1268.3 | match: Hello, world! |
+| hello | ftlc-O3 | 35.1 | 3.6 | 159.5 | 159.5 | 115.4 | 127.7 | 274.9 | match: Hello, world! |
+| hello | tcc-default | 29.1 | crash | 72.0 | 72.0 | 115.1 | 122.8 | 115.1 | runtime failed (0xC0000005) |
+| bitonic | clang-O3 | 599.4 | 37.2 | 201.0 | 201.0 | 140.0 | 56.3 | 397.3 | match: 3114826323 |
+| bitonic | gcc-O3 | 1070.9 | 40.9 | 191.9 | 254.1 | 140.0 | 49.8 | 356.3 | match: 3114826323 |
+| bitonic | msvc-O2 | 489.8 | 47.7 | 199.0 | 199.0 | 146.1 | 134.7 | 1305.3 | match: 3114826323 |
+| bitonic | ftlc-O3 | 37.8 | 40.0 | 170.0 | 170.0 | 140.0 | 152.4 | 310.0 | match: 3114826323 |
+| bitonic | tcc-default | 30.0 | 87.6 | 92.5 | 92.5 | 139.8 | 148.1 | 139.8 | match: 3114826323 |
+| mandelbrot | clang-O3 | 908.9 | 24.7 | 200.0 | 200.0 | 142.9 | 55.4 | 398.3 | match: 481032205 |
+| mandelbrot | gcc-O3 | 1061.9 | 20.4 | 189.9 | 252.1 | 142.9 | 47.4 | 350.9 | match: 481032205 |
+| mandelbrot | msvc-O2 | 472.1 | 21.0 | 199.5 | 199.5 | 149.0 | 135.5 | 1309.1 | match: 481032205 |
+| mandelbrot | ftlc-O3 | 38.9 | 16.1 | 171.0 | 171.0 | 142.9 | 155.3 | 313.9 | match: 481032205 |
+| mandelbrot | tcc-default | 29.8 | 203.8 | 93.5 | 93.5 | 142.7 | 148.7 | 142.7 | match: 481032205 |
+| lexer | clang-O3 | 526.6 | 20.6 | 199.0 | 199.0 | 138.1 | 53.9 | 391.1 | match: 3724777359 |
+| lexer | gcc-O3 | 1029.1 | 21.8 | 189.1 | 251.3 | 138.1 | 46.7 | 341.2 | match: 3724777359 |
+| lexer | msvc-O2 | 487.1 | 21.3 | 197.5 | 197.5 | 144.2 | 133.9 | 1302.6 | match: 3724777359 |
+| lexer | ftlc-O3 | 37.2 | 13.2 | 167.0 | 167.0 | 138.1 | 150.5 | 305.1 | match: 3724777359 |
+| lexer | tcc-default | 30.9 | 96.7 | 87.0 | 87.0 | 137.9 | 142.8 | 137.9 | match: 3724777359 |
 
 ### Optimized builds: CPU and memory
 
 | Program | Compiler | Compile peak WS MiB | Compile peak commit MiB | Compile CPU ms | Compile CPU % | Execute peak WS MiB | Execute peak commit MiB | Execute CPU ms | Execute CPU % |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| hello | clang-O3 | 94.5 | 156.3 | 1031.2 | 94% | 14.3 | 8.9 | 15.6 | 69% |
-| hello | gcc-O3 | 267.9 | 248.3 | 1703.1 | 95% | 14.4 | 8.9 | 15.6 | 66% |
-| hello | msvc-O2 | 77.5 | 73.0 | 1054.7 | 153% | 14.3 | 8.9 | 15.6 | 73% |
-| hello | ftlc-O3 | 48.1 | 363.4 | 187.5 | 324% | 4.5 | 21.9 | 0.0 | 0% |
-| bitonic | clang-O3 | 98.5 | 156.2 | 1359.4 | 92% | 19.6 | 14.9 | 265.6 | 432% |
-| bitonic | gcc-O3 | 281.0 | 263.5 | 2000.0 | 90% | 20.6 | 15.9 | 312.5 | 434% |
-| bitonic | msvc-O2 | 87.9 | 87.8 | 1203.1 | 134% | 20.2 | 15.7 | 375.0 | 487% |
-| bitonic | ftlc-O3 | 51.4 | 363.7 | 218.8 | 368% | — | — | — | — |
-| mandelbrot | clang-O3 | 98.5 | 156.4 | 1835.9 | 92% | 14.8 | 10.4 | 93.8 | 269% |
-| mandelbrot | gcc-O3 | 281.7 | 264.0 | 2070.3 | 89% | 14.9 | 10.4 | 46.9 | 113% |
-| mandelbrot | msvc-O2 | 87.4 | 89.1 | 1164.1 | 132% | 14.8 | 10.4 | 125.0 | 402% |
-| mandelbrot | ftlc-O3 | 51.8 | 363.8 | 195.3 | 298% | 20.1 | 38.9 | 218.8 | 611% |
-| lexer | clang-O3 | 98.0 | 161.4 | 1210.9 | 93% | 14.8 | 10.4 | 125.0 | 336% |
-| lexer | gcc-O3 | 280.7 | 263.1 | 2039.1 | 92% | 14.9 | 10.3 | 31.2 | 92% |
-| lexer | msvc-O2 | 84.4 | 85.5 | 1234.4 | 136% | 14.8 | 10.4 | 140.6 | 397% |
-| lexer | ftlc-O3 | 50.6 | 363.6 | 156.2 | 233% | — | — | — | — |
+| hello | clang-O3 | 94.9 | 156.3 | 476.6 | 99% | 14.3 | 8.9 | 15.6 | 116% |
+| hello | gcc-O3 | 268.0 | 248.3 | 898.4 | 101% | 14.4 | 8.9 | 15.6 | 109% |
+| hello | msvc-O2 | 77.1 | 74.1 | 562.5 | 147% | 14.3 | 8.9 | 0.0 | 0% |
+| hello | ftlc-O3 | 48.3 | 363.3 | 164.1 | 466% | 4.5 | 21.9 | 0.0 | 0% |
+| hello | tcc-default | 13.0 | 10.1 | 15.6 | 54% | — | — | — | — |
+| bitonic | clang-O3 | 97.8 | 156.4 | 585.9 | 98% | 18.8 | 14.2 | 140.6 | 386% |
+| bitonic | gcc-O3 | 280.5 | 263.2 | 1062.5 | 99% | 18.9 | 14.2 | 250.0 | 585% |
+| bitonic | msvc-O2 | 86.8 | 84.5 | 726.6 | 148% | 19.4 | 14.7 | 218.8 | 439% |
+| bitonic | ftlc-O3 | 54.2 | 363.6 | 148.4 | 394% | 8.9 | 27.9 | 250.0 | 652% |
+| bitonic | tcc-default | 13.7 | 10.5 | 31.2 | 104% | 18.8 | 14.1 | 453.1 | 517% |
+| mandelbrot | clang-O3 | 98.8 | 156.5 | 921.9 | 101% | 14.8 | 10.4 | 15.6 | 63% |
+| mandelbrot | gcc-O3 | 281.2 | 263.7 | 1046.9 | 99% | 14.9 | 10.4 | 31.2 | 153% |
+| mandelbrot | msvc-O2 | 86.5 | 90.3 | 734.4 | 156% | 14.9 | 10.5 | 15.6 | 75% |
+| mandelbrot | ftlc-O3 | 53.8 | 363.6 | 109.4 | 284% | 5.1 | 24.2 | 125.0 | 775% |
+| mandelbrot | tcc-default | 13.4 | 10.3 | 31.2 | 105% | 14.8 | 10.4 | 1531.2 | 712% |
+| lexer | clang-O3 | 98.0 | 156.2 | 531.2 | 101% | 14.8 | 10.4 | 31.2 | 152% |
+| lexer | gcc-O3 | 280.7 | 263.2 | 1000.0 | 97% | 14.9 | 10.3 | 15.6 | 81% |
+| lexer | msvc-O2 | 83.3 | 87.0 | 687.5 | 141% | 14.8 | 10.4 | 125.0 | 587% |
+| lexer | ftlc-O3 | 52.2 | 362.6 | 140.6 | 377% | 5.0 | 24.1 | 15.6 | 119% |
+| lexer | tcc-default | 13.2 | 10.1 | 31.2 | 101% | 14.7 | 10.3 | 703.1 | 671% |
 
 ### Unoptimized builds: time, size, and build assets
 
 | Program | Compiler | Compile ms | Execute ms | EXE KiB | EXE + required runtime DLLs KiB | Generated C KiB | Object KiB | Normal build assets KiB | Output |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|
-| hello | clang-O0 | 873.4 | 21.2 | 209.0 | 209.0 | 115.4 | 73.7 | 398.1 | match: Hello, world! |
-| hello | gcc-O0 | 1316.9 | 24.7 | 227.8 | 290.0 | 115.4 | 76.1 | 452.9 | match: Hello, world! |
-| hello | msvc-Od | 419.3 | 22.9 | 208.0 | 208.0 | 120.5 | 82.3 | 1227.4 | match: Hello, world! |
-| hello | ftlc-O0 | 65.5 | 5.2 | 184.5 | 184.5 | 115.4 | 127.8 | 299.9 | match: Hello, world! |
-| bitonic | clang-O0 | 980.0 | 124.1 | 227.5 | 227.5 | 140.0 | 94.5 | 462.0 | match: 3114826323 |
-| bitonic | gcc-O0 | 1400.3 | 163.5 | 246.2 | 308.4 | 140.0 | 94.8 | 572.8 | match: 3114826323 |
-| bitonic | msvc-Od | 437.6 | 153.5 | 229.5 | 229.5 | 146.1 | 107.5 | 1278.1 | match: 3114826323 |
-| bitonic | ftlc-O0 | 43.7 | crash | 213.0 | 213.0 | 140.0 | 152.6 | 353.0 | SIGSEGV |
-| mandelbrot | clang-O0 | 899.4 | 177.8 | 231.0 | 231.0 | 142.9 | 97.3 | 471.2 | match: 481032205 |
-| mandelbrot | gcc-O0 | 1313.0 | 199.5 | 247.8 | 309.9 | 142.9 | 96.5 | 587.7 | match: 481032205 |
-| mandelbrot | msvc-Od | 436.6 | 421.8 | 232.5 | 232.5 | 149.0 | 110.0 | 1283.5 | match: 481032205 |
-| mandelbrot | ftlc-O0 | 39.4 | 196.5 | 223.0 | 223.0 | 142.9 | 155.6 | 365.9 | match: 481032205 |
-| lexer | clang-O0 | 901.8 | 101.5 | 224.0 | 224.0 | 138.1 | 90.1 | 452.3 | match: 3724777359 |
-| lexer | gcc-O0 | 1266.9 | 127.2 | 242.0 | 304.2 | 138.1 | 90.5 | 550.0 | match: 3724777359 |
-| lexer | msvc-Od | 375.1 | 162.6 | 224.5 | 224.5 | 144.2 | 102.2 | 1270.9 | match: 3724777359 |
-| lexer | ftlc-O0 | 38.6 | crash | 200.0 | 200.0 | 138.1 | 150.6 | 338.1 | SIGSEGV |
+| hello | clang-O0 | 351.2 | 12.2 | 209.0 | 209.0 | 115.4 | 73.7 | 398.1 | match: Hello, world! |
+| hello | gcc-O0 | 577.6 | 14.6 | 227.8 | 290.0 | 115.4 | 76.1 | 452.9 | match: Hello, world! |
+| hello | msvc-Od | 209.5 | 13.2 | 208.0 | 208.0 | 120.5 | 82.3 | 1227.4 | match: Hello, world! |
+| hello | ftlc-O0 | 21.6 | 3.9 | 183.5 | 183.5 | 115.4 | 127.7 | 298.9 | match: Hello, world! |
+| hello | tcc-default | 29.1 | crash | 72.0 | 72.0 | 115.1 | 122.8 | 115.1 | runtime failed (0xC0000005) |
+| bitonic | clang-O0 | 353.7 | 77.0 | 227.5 | 227.5 | 140.0 | 94.5 | 462.0 | match: 3114826323 |
+| bitonic | gcc-O0 | 601.1 | 96.0 | 246.2 | 308.4 | 140.0 | 94.8 | 572.8 | match: 3114826323 |
+| bitonic | msvc-Od | 218.5 | 98.8 | 229.5 | 229.5 | 146.1 | 107.5 | 1278.2 | match: 3114826323 |
+| bitonic | ftlc-O0 | 23.3 | 72.1 | 200.5 | 200.5 | 140.0 | 152.4 | 340.5 | match: 3114826323 |
+| bitonic | tcc-default | 30.0 | 87.6 | 92.5 | 92.5 | 139.8 | 148.1 | 139.8 | match: 3114826323 |
+| mandelbrot | clang-O0 | 347.2 | 118.3 | 231.0 | 231.0 | 142.9 | 97.3 | 471.2 | match: 481032205 |
+| mandelbrot | gcc-O0 | 613.7 | 135.7 | 247.8 | 309.9 | 142.9 | 96.5 | 587.7 | match: 481032205 |
+| mandelbrot | msvc-Od | 217.9 | 279.0 | 232.5 | 232.5 | 149.0 | 110.0 | 1283.6 | match: 481032205 |
+| mandelbrot | ftlc-O0 | 26.0 | 107.3 | 203.0 | 203.0 | 142.9 | 155.3 | 345.9 | match: 481032205 |
+| mandelbrot | tcc-default | 29.8 | 203.8 | 93.5 | 93.5 | 142.7 | 148.7 | 142.7 | match: 481032205 |
+| lexer | clang-O0 | 353.6 | 60.4 | 224.0 | 224.0 | 138.1 | 90.1 | 452.3 | match: 3724777359 |
+| lexer | gcc-O0 | 598.3 | 72.2 | 242.0 | 304.2 | 138.1 | 90.5 | 550.0 | match: 3724777359 |
+| lexer | msvc-Od | 217.2 | 101.8 | 224.5 | 224.5 | 144.2 | 102.2 | 1270.9 | match: 3724777359 |
+| lexer | ftlc-O0 | 23.4 | 57.2 | 196.5 | 196.5 | 138.1 | 150.5 | 334.6 | match: 3724777359 |
+| lexer | tcc-default | 30.9 | 96.7 | 87.0 | 87.0 | 137.9 | 142.8 | 137.9 | match: 3724777359 |
 
 ### Unoptimized builds: CPU and memory
 
 | Program | Compiler | Compile peak WS MiB | Compile peak commit MiB | Compile CPU ms | Compile CPU % | Execute peak WS MiB | Execute peak commit MiB | Execute CPU ms | Execute CPU % |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| hello | clang-O0 | 84.6 | 156.2 | 796.9 | 91% | 14.3 | 8.9 | 15.6 | 74% |
-| hello | gcc-O0 | 251.5 | 237.2 | 1187.5 | 90% | 14.5 | 9.0 | 15.6 | 67% |
-| hello | msvc-Od | 53.9 | 54.1 | 398.4 | 96% | 14.3 | 8.9 | 15.6 | 68% |
-| hello | ftlc-O0 | 33.9 | 363.4 | 54.7 | 87% | 4.5 | 21.9 | 0.0 | 0% |
-| bitonic | clang-O0 | 86.2 | 158.9 | 820.3 | 84% | 20.1 | 15.6 | 609.4 | 478% |
-| bitonic | gcc-O0 | 255.9 | 241.1 | 1265.6 | 90% | 20.5 | 15.6 | 828.1 | 507% |
-| bitonic | msvc-Od | 58.6 | 58.6 | 492.2 | 112% | 19.9 | 15.3 | 921.9 | 546% |
-| bitonic | ftlc-O0 | 36.8 | 363.7 | 31.2 | 72% | — | — | — | — |
-| mandelbrot | clang-O0 | 85.7 | 158.9 | 781.2 | 87% | 14.8 | 10.4 | 1140.6 | 642% |
-| mandelbrot | gcc-O0 | 256.4 | 241.5 | 1226.6 | 93% | 15.1 | 10.4 | 1375.0 | 688% |
-| mandelbrot | msvc-Od | 58.3 | 58.3 | 367.2 | 84% | 14.9 | 10.5 | 3218.8 | 770% |
-| mandelbrot | ftlc-O0 | 37.3 | 363.8 | 62.5 | 159% | 41.3 | 60.1 | 1406.2 | 717% |
-| lexer | clang-O0 | 86.2 | 161.3 | 789.1 | 88% | 14.8 | 10.4 | 625.0 | 630% |
-| lexer | gcc-O0 | 254.8 | 240.1 | 1171.9 | 93% | 15.0 | 10.4 | 890.6 | 700% |
-| lexer | msvc-Od | 56.5 | 60.5 | 390.6 | 104% | 14.8 | 10.4 | 1125.0 | 679% |
-| lexer | ftlc-O0 | 36.6 | 363.7 | 85.9 | 221% | — | — | — | — |
+| hello | clang-O0 | 83.9 | 156.5 | 335.9 | 96% | 14.3 | 8.9 | 15.6 | 118% |
+| hello | gcc-O0 | 251.5 | 237.2 | 546.9 | 95% | 14.6 | 9.0 | 15.6 | 107% |
+| hello | msvc-Od | 53.9 | 52.0 | 226.6 | 108% | 14.3 | 9.0 | 15.6 | 117% |
+| hello | ftlc-O0 | 33.9 | 360.2 | 15.6 | 72% | 4.5 | 21.9 | 0.0 | 0% |
+| hello | tcc-default | 13.0 | 10.1 | 15.6 | 54% | — | — | — | — |
+| bitonic | clang-O0 | 86.8 | 156.2 | 359.4 | 102% | 19.0 | 14.4 | 406.2 | 514% |
+| bitonic | gcc-O0 | 255.6 | 241.0 | 585.9 | 97% | 19.5 | 14.6 | 578.1 | 602% |
+| bitonic | msvc-Od | 58.9 | 60.0 | 335.9 | 154% | 19.2 | 14.7 | 640.6 | 672% |
+| bitonic | ftlc-O0 | 37.5 | 363.6 | 15.6 | 67% | 9.3 | 28.2 | 453.1 | 628% |
+| bitonic | tcc-default | 13.7 | 10.5 | 31.2 | 104% | 18.8 | 14.1 | 453.1 | 517% |
+| mandelbrot | clang-O0 | 86.3 | 156.5 | 328.1 | 94% | 14.9 | 10.5 | 765.6 | 672% |
+| mandelbrot | gcc-O0 | 256.4 | 241.6 | 609.4 | 99% | 15.1 | 10.5 | 984.4 | 702% |
+| mandelbrot | msvc-Od | 57.9 | 58.4 | 218.8 | 100% | 14.9 | 10.5 | 2093.8 | 756% |
+| mandelbrot | ftlc-O0 | 37.1 | 363.7 | 70.3 | 267% | 5.1 | 24.3 | 859.4 | 763% |
+| mandelbrot | tcc-default | 13.4 | 10.3 | 31.2 | 105% | 14.8 | 10.4 | 1531.2 | 712% |
+| lexer | clang-O0 | 86.6 | 156.3 | 367.2 | 104% | 14.8 | 10.4 | 375.0 | 620% |
+| lexer | gcc-O0 | 254.5 | 240.1 | 585.9 | 98% | 15.0 | 10.4 | 500.0 | 690% |
+| lexer | msvc-Od | 56.6 | 57.9 | 273.4 | 127% | 14.8 | 10.4 | 703.1 | 695% |
+| lexer | ftlc-O0 | 36.2 | 363.7 | 85.9 | 368% | 5.0 | 24.1 | 390.6 | 683% |
+| lexer | tcc-default | 13.2 | 10.1 | 31.2 | 101% | 14.7 | 10.3 | 703.1 | 671% |
 
 ## Runtimes and build assets
 
 - Clang, MSVC, and FTLC link their C runtimes statically and import only standard Windows system DLLs.
 - GCC additionally requires `libwinpthread-1.dll` (62.2 KiB), which is included in the "EXE + required runtime DLLs" column. GCC also uses Windows' built-in `ucrtbase.dll` (1366.9 KiB). That operating-system DLL is excluded from the Markdown tables; the CSV includes a separate column that adds it.
+- TCC needs no redistributable runtime DLLs. It dynamically links Windows' built-in `msvcrt.dll` (699.4 KiB), which is included only in the CSV column that counts all runtime DLLs.
 - Normal build assets include the generated C and compiler intermediates, but exclude the final executable and the installed compiler toolchains. Duplicate temporary copies used for atomic output writes are excluded.
-- Clang: generated C + object file + a temporary linked output of the same size as the executable. GCC: generated C + object file + assembly file. FTLC: generated C + a temporary output of the same size as the executable. MSVC: generated C + the observed compiler and linker intermediates.
+- Clang: generated C + object file + a temporary linked output of the same size as the executable. GCC: generated C + object file + assembly file. FTLC: generated C + a temporary output of the same size as the executable. MSVC: generated C + the observed compiler and linker intermediates. TCC: generated C only, because it writes the executable directly.
 - Clang, GCC, and FTLC clean up their intermediates after building. MSVC retains its `.obj` file. MSVC's larger build assets (about 1.3 MiB) are mainly due to a 1 MiB temporary linker file plus its object file.
 - The Object KiB column comes from separate builds that saved object files. Those separate builds are not included in the reported compile times.
 
@@ -124,8 +175,8 @@ Raw data: [results.csv](results.csv) and [full-results.json](full-results.json).
 
 - Platform: Windows x64, Intel Core i9-13900K (32 logical threads), tested on December 27, 2026.
 - Programs: `hello`, `bitonic` (depth 16), `mandelbrot` (fixed-point), and `lexer`. Sources are in [benchmarks/](benchmarks/), adapted from [Bend](https://github.com/bendlang/bend) with reduced input sizes.
-- Optimized builds used `-O3` for Clang, GCC, and FTLC, and `/O2` for MSVC. Unoptimized builds used `-O0` and `/Od`, respectively.
-- Compile time covers compiling and linking C into an executable. It is the median of two builds and excludes Bend's C generation (about 0.1–0.15 s) and the MSVC compatibility transformation. FTLC's cache was disabled.
+- Optimized builds used `-O3` for Clang, GCC, and FTLC, and `/O2` for MSVC. Unoptimized builds used `-O0` and `/Od`, respectively. TCC was measured in one series per program with its default non-optimizing build and is shown in both groups.
+- Compile time covers compiling and linking C into an executable. It is the median of two builds and excludes Bend's C generation (about 0.1–0.15 s) and the MSVC and TCC compatibility transformations. FTLC's cache was disabled.
 - Execution time is the median of three runs after one warmup run, measured as whole-process wall time. Programs ran on the CPU with `+RTS --gpu off --threads 8 -RTS`. Outputs were compared against Clang `-O3`.
 - CPU and memory were measured across the full process tree using Windows job objects. CPU percentages are relative to one logical core, so 100% means one fully used core. Windows CPU accounting ticks at about 15.6 ms; a recorded 0.0 ms means the CPU time was below that resolution.
 - WS is working set. The reported peak WS is the larger of the sampled peak of the summed process working sets and the largest individual process's peak working set. Peak commit is the peak committed memory of the job.
@@ -133,13 +184,15 @@ Raw data: [results.csv](results.csv) and [full-results.json](full-results.json).
 
 ## Reproducing
 
-The original benchmark scripts are preserved in [scripts/](scripts/). They were written for Windows and use the compiler paths defined in [scripts/harness.py](scripts/harness.py); adjust those paths for another machine. They require Python 3 and `psutil`, with Bend and Clang on PATH.
+The benchmark scripts are in [scripts/](scripts/). They were written for Windows and use the compiler paths defined in [scripts/harness.py](scripts/harness.py); adjust those paths for another machine. They require Python 3 and `psutil`, with Bend and Clang on PATH.
 
-The scripts work in `%TEMP%\bend-compiler-bench`. Use a new, empty directory there, because the benchmark deletes and recreates its working subdirectories.
+The scripts work in `%TEMP%\bend-compiler-bench` by default, or in the directory specified by `BEND_BENCH_ROOT`. Use a new, empty directory there, because the benchmark deletes and recreates its working subdirectories. Install TCC with the full Windows API headers using [Install-TCC](https://github.com/cntools/Install-TCC).
 
 ```powershell
 $work = Join-Path $env:TEMP "bend-compiler-bench"
 New-Item -ItemType Directory -Path $work -ErrorAction Stop
+$env:BEND_BENCH_ROOT = $work
+$env:BEND_TCC = "C:\path\to\TCC\tcc.exe"
 Copy-Item .\scripts\*.py $work
 Copy-Item .\benchmarks\*.bend $work
 Copy-Item .\scripts\tcc-shim (Join-Path $work "tcc-shim") -Recurse
@@ -156,13 +209,13 @@ python .\detassets.py
 python .\final.py
 ```
 
-- `fullbench.py` runs the timed builds and executions and records CPU and memory.
+- `fullbench.py` runs the timed builds and executions for all five compilers and records CPU and memory.
 - `fixassets.py` performs an additional build to record build assets.
 - `detassets.py` performs separate builds to measure saved object files.
 - `final.py` writes `report.md` and `results.csv`.
-- `compat.py` contains the MSVC compatibility shim. `tcccompat.py` and `tcc-shim/` contain the partial TCC shim.
+- `compat.py` contains the MSVC compatibility shim. `tcccompat.py` and `tcc-shim/` contain the TCC compatibility shim.
 
-The harness temporarily caches the Visual Studio developer environment in `msvc-env.json` inside the working directory and removes it when the benchmark finishes. That file is ignored by Git.
+The harness loads the Visual Studio developer environment into memory only.
 
 ## Benchmark source license
 

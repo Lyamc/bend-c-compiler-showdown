@@ -33,3 +33,6 @@ msvc-env.json
 __pycache__/
 *.py[cod]
 *.log
+
+TCC/
+ftlc.exe

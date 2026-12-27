@@ -1,6 +1,7 @@
 
 from metrics import *
 from compat import adapt
+from tcccompat import adapt_tcc
 import psutil
 
 configs=[
@@ -8,6 +9,7 @@ configs=[
  ('gcc-O3','gcc','-O3'),
  ('msvc-O2','msvc','/O2'),
  ('ftlc-O3','ftlc','-O3'),
+ ('tcc-default','tcc',''),
  ('clang-O0','clang','-O0'),
  ('gcc-O0','gcc','-O0'),
  ('msvc-Od','msvc','/Od'),
@@ -107,7 +109,7 @@ for name in programs:
   d.mkdir()
   tmp=d/'tmp'; tmp.mkdir()
   src=d/(name+'.c')
-  original=adapt(name) if kind=='msvc' else ROOT/(name+'.c')
+  original=adapt(name) if kind=='msvc' else adapt_tcc(name) if kind=='tcc' else ROOT/(name+'.c')
   shutil.copy2(original,src)
   exe=d/(name+'.exe')
   extra=['/fp:precise','/wd4068'] if kind=='msvc' else []
@@ -157,7 +159,7 @@ for name in programs:
     if i>0: runs.append(r)
    if not failed:
     row.update(status='ok',execution=summarize(runs),execution_samples=[{k:v for k,v in r.items() if k!='artifacts'} for r in runs])
-   if name=='mandelbrot' and label.endswith(('O3','O2')):
+   if name=='mandelbrot' and label.endswith(('O3','O2','default')):
     row['loaded_dlls']=loaded(exe,e)
   base=next((x for x in results if x['program']==name and x['config']=='clang-O3'),row)
   row['match']=row['status']=='ok' and row.get('output')==base.get('output')

@@ -1,47 +1,38 @@
+import re
+from harness import ROOT
+PROGRAMS=['hello','bitonic','mandelbrot','lexer']
 
-from metrics import *
-inc=ROOT/'tcc-winapi'/'winapi-full-for-0.9.27'/'include'/'winapi'
-tcc=str(ROOT/'tcc-full'/'tcc.exe')
-shim=ROOT/'tcc-shim'
+def prepare(name):
+ s=(ROOT/(name+'.c')).read_bytes().decode('utf8')
+ lines=s.splitlines(keepends=True)
+ idx=[i for i,l in enumerate(lines) if l.startswith('#if !_WIN32 && __has_attribute(preserve_none)')]
+ assert len(idx)==1
+ i=idx[0]
+ assert '__OPTIMIZE__' in lines[i+1]
+ end='\r\n' if lines[i].endswith('\r\n') else '\n'
+ # TCC does not support __has_attribute. This condition is always false on Windows.
+ lines[i]='#if 0 /* TCC on Windows: preserve_none/preserve_most are not used */'+end
+ lines[i+1]=end
+ # TCC treats MSVC #pragma comment(lib, ...) as required .lib files.
+ # The equivalent .def libraries are linked explicitly with -l.
+ for j,l in enumerate(lines):
+  if l.startswith('#pragma comment(lib,'):
+   lines[j]=l[len(l.rstrip('\r\n')):]
+ text=''.join(lines)
+ # This TCC Windows release does not execute GNU constructors.
+ ctors=re.findall(r'static void __attribute__\(\(constructor\)\) (\w+)\(void\) \{',text)
+ text=text.replace('static void __attribute__((constructor)) ','static void ')
+ main='int main(int argc, char** argv) {'
+ assert text.count(main)==1
+ calls=''.join('  '+c+'();\n' for c in ctors)
+ text=text.replace(main,main+'\n'+calls,1)
+ return text.encode('utf8')
 
-extra=r'''
-#ifndef TCC_WIN_EXTRA
-#define TCC_WIN_EXTRA
-typedef struct _TCC_SRWLOCK { PVOID Ptr; } TCC_SRWLOCK;
-typedef TCC_SRWLOCK SRWLOCK, *PSRWLOCK;
-typedef struct _TCC_CV { PVOID Ptr; } TCC_CV;
-typedef TCC_CV CONDITION_VARIABLE, *PCONDITION_VARIABLE;
-#define SRWLOCK_INIT {0}
-#define CONDITION_VARIABLE_INIT {0}
-__declspec(dllimport) void __stdcall AcquireSRWLockExclusive(PSRWLOCK);
-__declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(PSRWLOCK);
-__declspec(dllimport) BOOL __stdcall SleepConditionVariableSRW(PCONDITION_VARIABLE,PSRWLOCK,DWORD,ULONG);
-__declspec(dllimport) void __stdcall WakeAllConditionVariable(PCONDITION_VARIABLE);
-__declspec(dllimport) void __stdcall WakeConditionVariable(PCONDITION_VARIABLE);
-#endif
-'''
-(shim/'bcrypt.h').write_text(r'''
-typedef LONG NTSTATUS;
-#define BCRYPT_USE_SYSTEM_PREFERRED_RNG 2
-__declspec(dllimport) NTSTATUS __stdcall BCryptGenRandom(void*,unsigned char*,unsigned long,unsigned long);
-''')
-
-def tcc_source(name):
- s=(ROOT/(name+'.c')).read_text(encoding='utf8')
- s=s.replace('#include <bcrypt.h>','#include <bcrypt.h>\n'+extra,1)
- p=ROOT/(name+'-tcc.c'); p.write_text(s,encoding='utf8')
+def adapt_tcc(name):
+ p=ROOT/(name+'-tcc.c')
+ p.write_bytes(prepare(name))
  return p
 
-def tcc_cmd(name,exe):
- return [tcc,'-std=c11','-I'+str(shim),'-I'+str(inc),str(ROOT/(name+'-tcc.c')),
-         '-Wl,--stack=268435456']+LIBS+['-o',str(exe)]
-
 if __name__=='__main__':
- tcc_source('hello')
- report('tcc',run(tcc_cmd('hello',ROOT/'hello-tcc.exe'),env=BASE),5000)
- shutil.copy(ROOT/'bitonic-ftlc-O3.exe',ROOT/'ftlc-stack-test.exe')
- patch_stack(ROOT/'ftlc-stack-test.exe')
- report('ftlc patched stack',run([str(ROOT/'ftlc-stack-test.exe'),'+RTS','--gpu','off','--threads','8','-RTS'],env=BASE))
- shutil.copy(ROOT/'lexer-ftlc-O3.exe',ROOT/'ftlc-stack-test.exe')
- patch_stack(ROOT/'ftlc-stack-test.exe')
- report('ftlc lexer patched stack',run([str(ROOT/'ftlc-stack-test.exe'),'+RTS','--gpu','off','--threads','8','-RTS'],env=BASE))
+ for n in PROGRAMS:
+  adapt_tcc(n)
