@@ -27,7 +27,7 @@ for r in rows:
   if obj.exists(): files[obj.name]=obj.stat().st_size
  if kind=='ftlc':
   obj=d/(name+'.o')
-  rr=run([FTL,'--cache=off','-std=c11',opt,'-D__ANDROID__=1','-c',str(src),'-o',str(obj)],env=e,timeout=90)
+  rr=run([FTL,'--cache=off','-std=c11',opt,'-c',str(src),'-o',str(obj)],env=e,timeout=90)
   if obj.exists(): files[obj.name]=obj.stat().st_size
  r['saved_artifacts']=files
  r['saved_artifacts_exit']=res['code']

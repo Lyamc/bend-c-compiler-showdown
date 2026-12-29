@@ -68,7 +68,7 @@ def command(kind,opt,src,exe,extra=[]):
                 '/Fo'+str(Path(exe).with_suffix('.obj')),'/Fe'+exe]+extra+[
                 '/link','/STACK:268435456','ws2_32.lib','user32.lib','gdi32.lib','winmm.lib','bcrypt.lib']
     if kind=='ftlc':
-        return [FTL,'-std=c11',opt,'-D__ANDROID__=1',src]+extra+['-o',exe]
+        return [FTL,'-std=c11',opt,src]+extra+['-o',exe]
     raise ValueError(kind)
 
 def report(label,r,limit=3500):

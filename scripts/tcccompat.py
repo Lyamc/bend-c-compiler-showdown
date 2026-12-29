@@ -20,7 +20,7 @@ def prepare(name):
    lines[j]=l[len(l.rstrip('\r\n')):]
  text=''.join(lines)
  # This TCC Windows release does not execute GNU constructors.
- ctors=re.findall(r'static void __attribute__\(\(constructor\)\) (\w+)\(void\) \{',text)
+ ctors=[c for c in re.findall(r'static void __attribute__\(\(constructor\)\) (\w+)\(void\) \{',text) if c!='cuda_load_use']  # cuda_load_use is inside #ifdef BEND_CUDA in current generated C
  text=text.replace('static void __attribute__((constructor)) ','static void ')
  main='int main(int argc, char** argv) {'
  assert text.count(main)==1

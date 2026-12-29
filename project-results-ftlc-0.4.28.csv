@@ -1,0 +1,54 @@
+target,project,phase,compiler,optimization,status,runs,median_seconds,peak_working_set_mib,size_bytes,exit_code,verified,note,out,err
+bitonic,std,generate,bend,,ok,1,0.1238,83.1,152765,0,,,,
+bitonic,std,compile,ftlc-0.4.28,-O3,ok,3,0.0446,51.9,175104,0,,,,C:/Users/Lyam/AppData/Local/Temp/bend-project-benchmarks-ftlc054/generated/bitonic.c:2815:8: warning: unused variable 'step' [-Wunused-variable] |  2815 │   u32  step = 0; |       │        ^^^^ |  | C:/Users/
+bitonic,std,execute,ftlc-0.4.28,-O3,ok,3,0.0764,12.9,,0,True,,3114826323,
+bitonic,std,compile,clang,-O3,ok,3,0.5232,84.4,201728,0,,,,
+bitonic,std,execute,clang,-O3,ok,3,0.0575,15.5,,0,True,,3114826323,
+mandelbrot,std,generate,bend,,ok,1,0.138,82.5,155985,0,,,,
+mandelbrot,std,compile,ftlc-0.4.28,-O3,ok,3,0.0453,51.4,174080,0,,,,C:/Users/Lyam/AppData/Local/Temp/bend-project-benchmarks-ftlc054/generated/mandelbrot.c:2804:8: warning: unused variable 'step' [-Wunused-variable] |  2804 │   u32  step = 0; |       │        ^^^^ |  | C:/Use
+mandelbrot,std,execute,ftlc-0.4.28,-O3,ok,3,0.024,7.6,,0,True,,481032205,
+mandelbrot,std,compile,clang,-O3,ok,3,0.5234,84.4,199680,0,,,,
+mandelbrot,std,execute,clang,-O3,ok,3,0.0225,7.6,,0,True,,481032205,
+sdf-focus,bend-sdf-ui,generate,bend,,ok,1,1.8741,1219.8,1627049,0,,,,
+sdf-focus,bend-sdf-ui,compile,ftlc-0.4.28,-O3,ok,3,0.1497,240.4,798208,0,,,,C:/Users/Lyam/AppData/Local/Temp/bend-project-benchmarks-ftlc054/generated/sdf-focus.c:3283:8: warning: unused variable 'step' [-Wunused-variable] |  3283 │   u32  step = 0; |       │        ^^^^ |  | C:/User
+sdf-focus,bend-sdf-ui,execute,ftlc-0.4.28,-O3,ok,3,0.0429,21.4,,0,True,,"ok   scroll_max = content - view |  | ok   short content cannot scroll |  | ok   scroll_step advances toward target |  | ok   scroll is clamped to [0, max] |  | ok   clipped list keeps the visible row hittable |  | ok   ",
+sdf-focus,bend-sdf-ui,compile,clang,-O3,ok,3,3.9662,204.6,677888,0,,,,
+sdf-focus,bend-sdf-ui,execute,clang,-O3,ok,3,0.0337,21.2,,0,True,,"ok   scroll_max = content - view |  | ok   short content cannot scroll |  | ok   scroll_step advances toward target |  | ok   scroll is clamped to [0, max] |  | ok   clipped list keeps the visible row hittable |  | ok   ",
+bfin-cli,bfin,generate,bend,,ok,1,1.2361,852.9,547964,0,,,,
+bfin-cli,bfin,compile,ftlc-0.4.28,-O3,ok,3,0.0854,127.7,381440,0,,,,C:/Users/Lyam/AppData/Local/Temp/bend-project-benchmarks-ftlc054/generated/bfin-cli.c:3158:8: warning: unused variable 'step' [-Wunused-variable] |  3158 │   u32  step = 0; |       │        ^^^^ |  | C:/Users
+bfin-cli,bfin,execute,ftlc-0.4.28,-O3,ok,3,0.018,7.6,,2,True,,usage: bfin_cli <host:port> <user> <pw>,
+bfin-cli,bfin,compile,clang,-O3,ok,3,1.37,129.3,427008,0,,,,
+bfin-cli,bfin,execute,clang,-O3,ok,3,0.0145,7.6,,2,True,,usage: bfin_cli <host:port> <user> <pw>,
+bac-check,bac-simulate,generate,bend,,ok,1,1.9097,1316.9,4732542,0,,,,
+bac-check,bac-simulate,compile,ftlc-0.4.28,-O3,ok,3,0.6823,902.7,1927168,0,,,,C:/Users/Lyam/AppData/Local/Temp/bend-project-benchmarks-ftlc054/generated/bac-check.c:3445:8: warning: unused variable 'step' [-Wunused-variable] |  3445 │   u32  step = 0; |       │        ^^^^ |  | C:/User
+bac-check,bac-simulate,execute,ftlc-0.4.28,-O3,ok,3,0.0498,12.8,,0,True,,JSON OK | STATION OK,
+bac-check,bac-simulate,compile,clang,-O3,ok,2,8.2278,939.6,1869312,0,,,,
+bac-check,bac-simulate,execute,clang,-O3,ok,3,0.048,12.3,,0,True,,JSON OK | STATION OK,
+bread-ui,bread,generate,bend,,ok,1,2.7141,1721.1,3332454,0,,,,
+bread-ui,bread,compile,clang,-O1,ok,1,8.0977,425.9,1767424,0,,,,"C:\Build\bend\bread\windows\bread_win_host.c:176:13: warning: 'fopen' is deprecated: This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO"
+bread-ui,bread,generate-android,bend,,ok,1,2.5755,1693.7,3332454,0,,,,
+bread-ui,bread,android-patch,powershell,,ok,1,0.4323,121.3,3339964,0,,,patched android runtime handles/lifecycle/idle: C:\Users\Lyam\AppData\Local\Temp\bend-project-benchmarks-ftlc054\generated\bread-ui-android.c,
+bread-ui,bread,compile,ndk,-O1,ok,1,11.8427,446.2,1427720,0,,,,
+bplay-engine,bplay,generate,bend,,ok,1,9.8571,6148.5,9539885,0,,,,
+bplay-engine,bplay,compile,ftlc-0.4.28,-O0,ok,3,0.4499,620.0,5903360,0,,,,C:/Users/Lyam/AppData/Local/Temp/bend-project-benchmarks-ftlc054/generated/bplay-smoke.c:6755:8: warning: unused variable 'step' [-Wunused-variable] |  6755 │   u32  step = 0; |       │        ^^^^ |  | C:/Us
+bplay-engine,bplay,execute,ftlc-0.4.28,-O0,ok,3,0.0425,14.7,,0,True,,"migrated legacy TSV data into bplay.wal | REPLY {""ok"":true,""name"":""bplay-engine"",""version"":""0.3.0"",""proto"":2} | REPLY {""ok"":true,""shares"":[]} | REPLY {""ok"":true,""items"":[]} | REPLY {""ok"":true,""items"":[]} | REPL",
+bplay-engine,bplay,compile,ftlc-0.4.28,-O1,ok,3,0.6728,850.8,4069376,0,,,,C:/Users/Lyam/AppData/Local/Temp/bend-project-benchmarks-ftlc054/generated/bplay-smoke.c:6755:8: warning: unused variable 'step' [-Wunused-variable] |  6755 │   u32  step = 0; |       │        ^^^^ |  | C:/Us
+bplay-engine,bplay,execute,ftlc-0.4.28,-O1,ok,3,0.0432,14.5,,0,True,,"migrated legacy TSV data into bplay.wal | REPLY {""ok"":true,""name"":""bplay-engine"",""version"":""0.3.0"",""proto"":2} | REPLY {""ok"":true,""shares"":[]} | REPLY {""ok"":true,""items"":[]} | REPLY {""ok"":true,""items"":[]} | REPL",
+bplay-engine,bplay,compile,clang,-O0,ok,3,3.8797,619.0,6705664,0,,,,
+bplay-engine,bplay,execute,clang,-O0,ok,3,0.0198,7.6,,0,True,,"migrated legacy TSV data into bplay.wal | REPLY {""ok"":true,""name"":""bplay-engine"",""version"":""0.3.0"",""proto"":2} | REPLY {""ok"":true,""shares"":[]} | REPLY {""ok"":true,""items"":[]} | REPLY {""ok"":true,""items"":[]} | REPL",
+bplay-engine,bplay,compile,clang,-O1,ok,1,29.59,715.7,4250624,0,,,,
+bplay-engine,bplay,execute,clang,-O1,ok,3,0.0179,7.6,,0,True,,"migrated legacy TSV data into bplay.wal | REPLY {""ok"":true,""name"":""bplay-engine"",""version"":""0.3.0"",""proto"":2} | REPLY {""ok"":true,""shares"":[]} | REPLY {""ok"":true,""items"":[]} | REPLY {""ok"":true,""items"":[]} | REPL",
+bplay-engine,bplay,generate-android,bend,,ok,1,9.703,4470.2,9539885,0,,,,
+bplay-engine,bplay,compile,ndk,-O0,ok,1,7.336,496.4,6082016,0,,,,
+bplay-engine,bplay,compile,ndk,-O1,ok,1,43.0943,1015.3,4936208,0,,,,
+bac-serve,bac-simulate,generate,bend,,ok,1,17.1068,12485.5,9248951,0,,,,
+bac-serve,bac-simulate,compile,ftlc-0.4.28,-O0,ok,3,0.9086,1191.3,5985280,0,,,,C:/Users/Lyam/AppData/Local/Temp/bend-project-benchmarks-ftlc054/generated/bac-serve.c:4975:8: warning: unused variable 'step' [-Wunused-variable] |  4975 │   u32  step = 0; |       │        ^^^^ |  | C:/User
+bac-serve,bac-simulate,execute,ftlc-0.4.28,-O0,failed,1,0.0173,7.7,,2,False,,,No such file or directory
+bac-serve,bac-simulate,compile,clang,-O0,ok,1,9.0558,1247.4,6143488,0,,,,
+bac-serve,bac-simulate,execute,clang,-O0,failed,1,0.0172,7.7,,2,False,,,No such file or directory
+bac-serve,bac-simulate,compile,clang,-O1,ok,1,24.6399,1281.9,4308480,0,,,,
+bfin-main,bfin,generate,bend,,ok,1,67.5537,32928.5,65738669,0,,,,
+bfin-main,bfin,compile,ftlc-0.4.28,-O0,ok,1,3.4118,4360.5,39335936,0,,,,C:/Users/Lyam/AppData/Local/Temp/bend-project-benchmarks-ftlc054/generated/bfin-main.c:27142:8: warning: unused variable 'step' [-Wunused-variable] |  27142 │   u32  step = 0; |        │        ^^^^ |  | C:/U
+bfin-main,bfin,execute,ftlc-0.4.28,-O0,ok,3,3.3885,7.8,,0,True,,bfin is already running on port 8096; refusing a second instance,
+bfin-main,bfin,compile,clang,-O0,ok,1,51.3068,3869.4,48764416,0,,,,
+bfin-main,bfin,execute,clang,-O0,ok,3,3.4928,7.8,,0,True,,bfin is already running on port 8096; refusing a second instance,

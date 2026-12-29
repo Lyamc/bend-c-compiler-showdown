@@ -21,7 +21,7 @@ static __inline unsigned compat_clz(unsigned x) {
 
 def adapt(name):
  s=(ROOT/(name+'.c')).read_text(encoding='utf8')
- ctors=re.findall(r'static void __attribute__\(\(constructor\)\) (\w+)\(void\) \{',s)
+ ctors=[c for c in re.findall(r'static void __attribute__\(\(constructor\)\) (\w+)\(void\) \{',s) if c!='cuda_load_use']  # cuda_load_use is inside #ifdef BEND_CUDA in current generated C
  s=s.replace('__attribute__((noinline))','__declspec(noinline)')
  s=s.replace('static u64    ALC[CUBE_T][3 * NCLS_ALL] __attribute__((aligned(128)));',
              'static __declspec(align(128)) u64    ALC[CUBE_T][3 * NCLS_ALL];')
