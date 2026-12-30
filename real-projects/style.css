@@ -374,7 +374,7 @@
   .panel { flex: 1; min-height: 0; padding: 12px 24px 12px; }
   .cols, .row {
     display: grid;
-    grid-template-columns: 230px minmax(0, 1fr) 108px 137px 147px 300px;
+    grid-template-columns: 220px minmax(0, 1fr) 100px 137px 147px 325px;
     column-gap: 18px;
     align-items: center;
   }
@@ -425,8 +425,8 @@
   .speed { text-align: center; white-space: nowrap; }
   .sx { font-size: 24px; line-height: 1; font-weight: 900; letter-spacing: -0.03em; color: #34D399; }
   .sx.fail { font-size: 18px; line-height: 24px; color: #FB7185; letter-spacing: 0; }
-  .rt { display: grid; grid-template-columns: 126px 1fr; gap: 12px; align-items: center; }
-  .rline { grid-template-columns: 1fr 39px; gap: 7px; }
+  .rt { display: grid; grid-template-columns: 140px 1fr; gap: 12px; align-items: center; }
+  .rline { grid-template-columns: 1fr 48px; gap: 7px; }
   .wl-badge { margin-top: 0; white-space: nowrap; font-size: 11px; padding: 2px 7px; }
   .wl-badge.slow { background: rgba(251, 191, 36, 0.15); color: #FCD34D; }
   .wl-badge.tie { background: rgba(56, 189, 248, 0.12); color: #A5C4DC; }
@@ -435,3 +435,8 @@
   .pill-sub { color: #8190A5; }
   .footer { margin-top: 13px; padding-top: 10px; }
 
+
+  .shim { color: #34D399; font-weight: 800; font-size: 14px; line-height: 1; }
+  .rinfo { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+  .rinfo .sl { margin-top: 0; line-height: 12px; }
+  .panel-footnote { color: #8190A5; }

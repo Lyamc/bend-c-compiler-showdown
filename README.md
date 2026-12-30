@@ -119,9 +119,11 @@ FTLC 0.5.4 compiled every project target faster than 0.4.28 in this run, and muc
 
 ![Bend <3 FTLC: Real Projects](real-projects/bend-real-projects.png)
 
-In a later run on December 29, 2026, **FTLC 0.5.4 built 10 of 11 targets** across six Bend projects. On those 10 targets, it compiled **8.5–33.7× faster than Clang 23.1.5**, with a **geometric mean of 18.7×**. The combined compile time was **14.56 s for FTLC versus 246.13 s for Clang (16.9×)**.
+In a later run on December 29, 2026, **FTLC 0.5.4 built 11 of 11 targets** across six Bend projects. Across all 11 targets, it compiled **7.5–33.7× faster than Clang 23.1.5**, with a **geometric mean of 17.3×**. The combined compile time was **15.60 s for FTLC versus 252.14 s for Clang (16.2×)**.
 
-**Runtime is mixed and roughly at parity.** Across the 9 executed checks, FTLC took 1.03× as long as Clang by geometric mean. FTLC was clearly faster (by at least 10%) on 2 checks, Clang on 3, and 4 were within 10%; the largest slowdown was bplay at `-O0`. Every check that ran passed on both compilers. Binary sizes are also mixed: FTLC produced 5 smaller and 5 larger binaries, with bfin main 19.3% smaller.
+**Runtime is still mixed.** Across the 9 timed checks, FTLC was clearly faster (by at least 10%) on 4, Clang on 1 (bscada check, 86.0 ms versus FTLC's 99.0 ms), and 4 were within 10%. By geometric mean, FTLC took 0.82× as long as Clang. The short bplay smoke tests were also slightly slower with FTLC at both optimization levels. Every check that ran passed on both compilers, and bread opened a window whose screenshot was pixel-identical to the Clang build. Binary sizes are also mixed: FTLC produced 4 smaller and 7 larger binaries, with bfin main 19.3% smaller.
+
+**Windows shim and bplay runtime fix.** Bread's `ftlc-win32` shim (bread commits `381d3b8` and `23bc64a`) supplies Win32 headers, resolves Win32 APIs at runtime, and bridges FTLC's System V ABI to Microsoft x64. Initially, bplay's FTLC builds were slower because FTLC does not define `_WIN32`, so Bend's generated C used FTLC's sleep-polling `select()` instead of `WSAPoll`. Building bplay with `-D_WIN32 -I ftlc-win32` and `ftlc_win32.c` fixes this. On the 2000-repeat workload (10,000 commands), FTLC went from 17.32 s to **3.47 s** at `-O0` (Clang 7.22 s), and from 12.35 s to **1.94 s** at `-O1` (Clang 3.47 s).
 
 | Target | Opt | FTLC compile | Clang compile | Compile speedup | Peak compile RAM MiB FTLC / Clang | Binary KiB FTLC / Clang | Runtime FTLC / Clang |
 |---|---|---:|---:|---:|---:|---:|---|
@@ -131,23 +133,24 @@ In a later run on December 29, 2026, **FTLC 0.5.4 built 10 of 11 targets** acros
 | bscada check | -O3 | 1.093 s | 11.943 s | 10.9× | 885.2 / 940.4 | 1,885 / 1,826 | 99.0 / 86.0 ms |
 | bcbas CLI | -O3 | 1.173 s | 39.518 s | 33.7× | 821.9 / 799.9 | 4,345 / 3,983 | 372 / 351 ms (lint 12 synthetic programs) |
 | bcbas test suite | -O3 | 1.869 s | 57.358 s | 30.7× | 1,224.2 / 1,404.1 | 7,071 / 6,127 | 182 / 172 ms |
-| bplay engine | -O0 | 0.789 s | 7.455 s | 9.4× | 565.6 / 618.4 | 5,767 / 6,548 | 92.9 / 48.9 ms |
-| bplay engine | -O1 | 1.138 s | 35.356 s | 31.1× | 774.8 / 721.8 | 3,976 / 4,151 | 54.4 / 47.9 ms |
+| bplay engine \* | -O0 | 0.845 s | 6.329 s | 7.5× | 619.0 / 618.5 | 6,148 / 6,548 | 3.47 / 7.22 s (steady state, 2000 repeats); smoke 37.3 / 35.7 ms |
+| bplay engine \* | -O1 | 1.209 s | 31.884 s | 26.4× | 810.4 / 723.2 | 4,443 / 4,151 | 1.94 / 3.47 s (steady state, 2000 repeats); smoke 37.0 / 31.7 ms |
 | bscada serve | -O0 | 2.381 s | 20.196 s | 8.5× | 1,651.0 / 1,773.2 | 11,943 / 12,064 | 517 / 521 ms (startup to HTTP 200) |
 | bfin main (65 MB C) | -O0 | 5.529 s | 58.602 s | 10.6× | 4,098.1 / 3,869.1 | 38,416 / 47,622 | not run |
-| bread Windows UI | -O1 | failed (`windows.h` not found) | 11.597 s | — | — / 425.8 | — / 1,726 | GUI, not run |
+| bread Windows UI \* | -O1 | 0.911 s | 10.604 s | 11.6× | 369.4 / 430.1 | 1,929 / 1,726 | GUI, not timed |
+
+\* The FTLC builds of bread and bplay use the `ftlc-win32` shim. Clang builds use the real Windows headers.
 
 Caveats:
 
 - Each pair of compilers used the same optimization level, but the level differs between targets. Compile time covers C compilation and linking only and excludes Bend → C generation. FTLC's cache was disabled.
-- Compile times are the median of three runs for builds that finished within 8 s; longer builds, and bfin main, were compiled once. Runtime is the median of three runs.
-- Runtime measurements are short whole-process checks, including startup, and some vary between runs. They are not sustained throughput benchmarks. bscada serve measures startup until HTTP 200. bcbas CLI used 12 synthetic programs.
-- bfin main was not run, and bread is a GUI app that was compiled only.
-- **bread Windows UI failed with FTLC because FTLC does not provide the Win32 headers**: it could not find `windows.h`, which bread's Windows host includes. Clang built it in 11.597 s. bread is excluded from the aggregate comparisons.
-- Unlike on December 27, when Clang timed out on these two builds, **Clang completed bplay `-O0` (7.455 s) and bscada serve `-O0` (20.196 s)** in this run.
+- Compile times are the median of three runs for builds that finished within 8 s; longer builds, and bfin main, were compiled once. The updated bread and bplay builds are the median of three runs for both compilers. Runtime is the median of three runs.
+- Except for bplay's 2000-repeat steady-state workload, runtime measurements are short whole-process checks, including startup, and some vary between runs. bscada serve measures startup until HTTP 200. bcbas CLI used 12 synthetic programs.
+- bfin main was not run. bread launched and showed its window, but its GUI runtime was not timed.
+- Unlike on December 27, when Clang timed out on these two builds, **Clang completed bplay `-O0` (6.329 s) and bscada serve `-O0` (20.196 s)** in this run.
 - This run is separate from the five-project benchmarks above, so absolute times differ between the two.
 
-Raw data, the [infographic source](real-projects/bend-real-projects.html), and the [benchmark script](real-projects/bench_real.py) are in [real-projects/](real-projects/). The benchmark script uses the local Windows paths defined at its top and imports `metrics.py` from the existing benchmark harness.
+Raw data, the [infographic source](real-projects/bend-real-projects.html), and the [benchmark script](real-projects/bench_real.py) are in [real-projects/](real-projects/). The current bread and bplay results are in [results-bread-v2.csv](real-projects/results-bread-v2.csv) (a summary of the recorded medians) and [results-bplay-v2.csv](real-projects/results-bplay-v2.csv); the original `results-bread.csv` and `results-bplay.csv` are kept as history. The benchmark script uses the local Windows paths defined at its top and imports `metrics.py` from the existing benchmark harness; its original bread and bplay commands do not include the `ftlc-win32` shim.
 
 ## Full results
 

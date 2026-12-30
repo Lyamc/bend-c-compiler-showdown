@@ -1,0 +1,3 @@
+target,project,phase,compiler,optimization,status,runs,median_seconds,min_seconds,max_seconds,peak_working_set_mib,size_bytes,exit_code,verified,note,out,err,samples
+bread-ui,bread,compile,ftlc,-O1,ok,3,0.911,,,369.4,1975296,,True,ftlc-win32 shim; window opens; screenshot pixel-identical to Clang. Transcribed supplied summary.,,,
+bread-ui,bread,compile,clang,-O1,ok,3,10.604,,,430.1,1767424,,True,Transcribed supplied summary.,,,
