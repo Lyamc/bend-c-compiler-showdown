@@ -1,0 +1,118 @@
+[
+ {
+  "label": "bcbas-cli lint-synth-dir ftlc",
+  "kind": "cli",
+  "status": "ok",
+  "median": 0.3723,
+  "samples": [
+   0.3723,
+   0.3636,
+   0.3852
+  ],
+  "tail": "Checked 12 file(s), total errors: 0"
+ },
+ {
+  "label": "bcbas-test suite ftlc",
+  "kind": "cli",
+  "status": "ok",
+  "median": 0.1819,
+  "samples": [
+   0.2146,
+   0.1612,
+   0.1819
+  ],
+  "tail": "Total failures: 0"
+ },
+ {
+  "label": "bcbas-cli lint-synth-dir clang",
+  "kind": "cli",
+  "status": "ok",
+  "median": 0.3513,
+  "samples": [
+   0.347,
+   0.3798,
+   0.3513
+  ],
+  "tail": "Checked 12 file(s), total errors: 0"
+ },
+ {
+  "label": "bcbas-test suite clang",
+  "kind": "cli",
+  "status": "ok",
+  "median": 0.1715,
+  "samples": [
+   0.2152,
+   0.1715,
+   0.1403
+  ],
+  "tail": "Total failures: 0"
+ },
+ {
+  "label": "bscada-serve startup ftlc",
+  "kind": "serve-startup",
+  "status": "ok",
+  "median": 0.5173,
+  "samples": [
+   0.0713,
+   0.5418,
+   0.5173
+  ],
+  "notes": [
+   {
+    "startup": 0.07132390001788735,
+    "alive_after_1s": true,
+    "api_state": 200,
+    "out": "SERVE 127.0.0.1:47809 HTTP 127.0.0.1:18080",
+    "err": ""
+   },
+   {
+    "startup": 0.541816100012511,
+    "alive_after_1s": true,
+    "api_state": 200,
+    "out": "SERVE 127.0.0.1:47809 HTTP 127.0.0.1:18080",
+    "err": ""
+   },
+   {
+    "startup": 0.517253499943763,
+    "alive_after_1s": true,
+    "api_state": 200,
+    "out": "SERVE 127.0.0.1:47809 HTTP 127.0.0.1:18080",
+    "err": ""
+   }
+  ]
+ },
+ {
+  "label": "bscada-serve startup clang",
+  "kind": "serve-startup",
+  "status": "ok",
+  "median": 0.521,
+  "samples": [
+   0.5163,
+   0.5463,
+   0.521
+  ],
+  "notes": [
+   {
+    "startup": 0.5163425001082942,
+    "alive_after_1s": true,
+    "api_state": 200,
+    "out": "SERVE 127.0.0.1:47809 HTTP 127.0.0.1:18080",
+    "err": ""
+   },
+   {
+    "startup": 0.5462719000643119,
+    "alive_after_1s": true,
+    "api_state": 200,
+    "out": "SERVE 127.0.0.1:47809 HTTP 127.0.0.1:18080",
+    "err": ""
+   },
+   {
+    "startup": 0.5209936000173911,
+    "alive_after_1s": true,
+    "api_state": 200,
+    "out": "SERVE 127.0.0.1:47809 HTTP 127.0.0.1:18080",
+    "err": ""
+   }
+  ]
+ }
+]
